@@ -35,6 +35,9 @@
 		4558849928F7A400005CAE3B /* FirebaseRemoteConfigSwift in Frameworks */ = {isa = PBXBuildFile; productRef = 4558849828F7A400005CAE3B /* FirebaseRemoteConfigSwift */; };
 		4558849B28F7A400005CAE3B /* FirebaseStorage in Frameworks */ = {isa = PBXBuildFile; productRef = 4558849A28F7A400005CAE3B /* FirebaseStorage */; };
 		4558849D28F7A400005CAE3B /* FirebaseStorageCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = 4558849C28F7A400005CAE3B /* FirebaseStorageCombine-Community */; };
+		455884C228F8FB47005CAE3B /* LoginViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455884C128F8FB47005CAE3B /* LoginViewController.swift */; };
+		455884C428F8FB57005CAE3B /* RegistrationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455884C328F8FB57005CAE3B /* RegistrationViewController.swift */; };
+		455884C628F904B5005CAE3B /* ProfileCreationViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455884C528F904B5005CAE3B /* ProfileCreationViewController.swift */; };
 		455E876528EF91A300B62213 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455E876428EF91A300B62213 /* AppDelegate.swift */; };
 		455E876728EF91A300B62213 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455E876628EF91A300B62213 /* SceneDelegate.swift */; };
 		455E876928EF91A300B62213 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 455E876828EF91A300B62213 /* ViewController.swift */; };
@@ -46,6 +49,9 @@
 
 /* Begin PBXFileReference section */
 		4558846328F7A0A5005CAE3B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		455884C128F8FB47005CAE3B /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
+		455884C328F8FB57005CAE3B /* RegistrationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewController.swift; sourceTree = "<group>"; };
+		455884C528F904B5005CAE3B /* ProfileCreationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationViewController.swift; sourceTree = "<group>"; };
 		455E876128EF91A300B62213 /* OnTheMoov.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OnTheMoov.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		455E876428EF91A300B62213 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		455E876628EF91A300B62213 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -120,6 +126,9 @@
 				455E876A28EF91A300B62213 /* Main.storyboard */,
 				455E877028EF91A400B62213 /* Assets.xcassets */,
 				455E877228EF91A400B62213 /* LaunchScreen.storyboard */,
+				455884C128F8FB47005CAE3B /* LoginViewController.swift */,
+				455884C328F8FB57005CAE3B /* RegistrationViewController.swift */,
+				455884C528F904B5005CAE3B /* ProfileCreationViewController.swift */,
 				455E877528EF91A400B62213 /* Info.plist */,
 				455E876D28EF91A300B62213 /* OnTheMoov.xcdatamodeld */,
 				4558846328F7A0A5005CAE3B /* GoogleService-Info.plist */,
@@ -231,10 +240,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				455884C428F8FB57005CAE3B /* RegistrationViewController.swift in Sources */,
 				455E876928EF91A300B62213 /* ViewController.swift in Sources */,
 				455E876F28EF91A300B62213 /* OnTheMoov.xcdatamodeld in Sources */,
 				455E876528EF91A300B62213 /* AppDelegate.swift in Sources */,
+				455884C228F8FB47005CAE3B /* LoginViewController.swift in Sources */,
 				455E876728EF91A300B62213 /* SceneDelegate.swift in Sources */,
+				455884C628F904B5005CAE3B /* ProfileCreationViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
