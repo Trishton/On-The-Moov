@@ -209,7 +209,7 @@
                                     <constraint firstAttribute="width" constant="100" id="l3w-IC-rOf"/>
                                 </constraints>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" image="Untitled_drawing_1_100x100">
+                                <buttonConfiguration key="configuration" style="plain" image="ProfileImageIcon">
                                     <attributedString key="attributedTitle"/>
                                 </buttonConfiguration>
                             </button>
@@ -458,7 +458,7 @@
         <segue reference="ycq-oU-ZKH"/>
     </inferredMetricsTieBreakers>
     <resources>
-        <image name="Untitled_drawing_1_100x100" width="100" height="100"/>
+        <image name="ProfileImageIcon" width="100" height="100"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>
