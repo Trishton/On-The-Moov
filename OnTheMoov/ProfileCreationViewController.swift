@@ -6,24 +6,75 @@
 //
 
 import UIKit
+import FirebaseAuth
 
 class ProfileCreationViewController: UIViewController {
 
+    var isDisabledStudent = false
+    var studentYear = "First"
+    
+    @IBOutlet weak var associationLabel: UILabel!
+    @IBOutlet weak var nameField: UITextField!
+    @IBOutlet weak var associationField: UITextField!
+    @IBOutlet weak var pronounsField: UITextField!
+    @IBOutlet weak var yearCtrl: UISegmentedControl!
+    @IBOutlet weak var bioField: UITextField!
+    @IBOutlet weak var emailField: UITextField!
+    @IBOutlet weak var passwordField: UITextField!
+    @IBOutlet weak var errorMessage: UILabel!
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        if(isDisabledStudent) {
+            associationLabel.text = "Team Name:"
+        }
+    }
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        // Do any additional setup after loading the view.
+        Auth.auth().addStateDidChangeListener() {
+            auth, user in
+            if user != nil {
+                self.performSegue(withIdentifier: "RegistrationLoginSegue", sender: nil)
+                self.emailField.text = nil
+                self.passwordField.text = nil
+            }
+        }
     }
     
 
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func onYearSegmentChanged(_ sender: Any) {
+        switch yearCtrl.selectedSegmentIndex {
+        case 0:
+            studentYear = "First"
+        case 1:
+            studentYear = "Second"
+        case 2:
+            studentYear = "Third"
+        case 3:
+            studentYear = "Fourth"
+        case 4:
+            studentYear = "Other"
+        default:
+            studentYear = "Invalid"
+        }
     }
-    */
 
+    @IBAction func createProfilePressed(_ sender: Any) {
+        guard let email = emailField.text,
+              let password = passwordField.text,
+              !email.isEmpty && !password.isEmpty else {
+            errorMessage.text = "Please enter your email and password."
+            return
+        }
+        Auth.auth().createUser(withEmail: emailField.text!, password: passwordField.text!) {
+            authResult, error in
+            if let error = error as NSError? {
+                self.errorMessage.text = "\(error.localizedDescription)"
+            } else {
+                self.errorMessage.text = ""
+            }
+        }
+    }
 }

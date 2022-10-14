@@ -31,7 +31,7 @@ class LoginViewController: UIViewController {
     
     @IBAction func submitButtonPressed(_ sender: Any) {
         Auth.auth().signIn(withEmail: emailField.text!, password: passwordField.text!) {
-            (authResult, error) in // argument list, can put parentheses or omit
+            authResult, error in 
             if let error = error as NSError? {
                 // needs to use self. because closure is different scope from the outer object
                 self.errorMessage.text = "\(error.localizedDescription)"

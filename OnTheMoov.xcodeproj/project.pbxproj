@@ -52,6 +52,7 @@
 		455884C128F8FB47005CAE3B /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
 		455884C328F8FB57005CAE3B /* RegistrationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewController.swift; sourceTree = "<group>"; };
 		455884C528F904B5005CAE3B /* ProfileCreationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileCreationViewController.swift; sourceTree = "<group>"; };
+		455884C728F9B8F4005CAE3B /* OnTheMoovRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OnTheMoovRelease.entitlements; sourceTree = "<group>"; };
 		455E876128EF91A300B62213 /* OnTheMoov.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OnTheMoov.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		455E876428EF91A300B62213 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		455E876628EF91A300B62213 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -120,6 +121,7 @@
 		455E876328EF91A300B62213 /* OnTheMoov */ = {
 			isa = PBXGroup;
 			children = (
+				455884C728F9B8F4005CAE3B /* OnTheMoovRelease.entitlements */,
 				455E876428EF91A300B62213 /* AppDelegate.swift */,
 				455E876628EF91A300B62213 /* SceneDelegate.swift */,
 				455E876828EF91A300B62213 /* ViewController.swift */,
@@ -419,6 +421,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = OnTheMoov/OnTheMoovRelease.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = BMTM2T6L88;

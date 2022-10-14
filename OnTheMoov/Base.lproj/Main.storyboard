@@ -46,7 +46,7 @@
                                     <constraint firstAttribute="width" constant="200" id="7Qy-ed-2a8"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" textContentType="email"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="r2I-qd-zfd">
                                 <rect key="frame" x="145" y="289.66666666666669" width="200" height="34"/>
@@ -54,7 +54,7 @@
                                     <constraint firstAttribute="width" constant="200" id="Kpx-ga-Zj9"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" secureTextEntry="YES" textContentType="password"/>
                             </textField>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="RFp-QD-wK7">
                                 <rect key="frame" x="120" y="393.66666666666669" width="150" height="35"/>
@@ -65,7 +65,6 @@
                                 <buttonConfiguration key="configuration" style="filled" title="Submit"/>
                                 <connections>
                                     <action selector="submitButtonPressed:" destination="5Zh-aA-KB2" eventType="touchUpInside" id="ZCm-v0-MSC"/>
-                                    <segue destination="s4J-Th-g6B" kind="presentation" identifier="LoginSegue" modalPresentationStyle="fullScreen" id="8Ca-Ek-8J3"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Don't have an account?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1e7-Ce-XO7">
@@ -125,6 +124,7 @@
                         <outlet property="emailField" destination="rs4-yH-gTp" id="Fii-iP-1Uv"/>
                         <outlet property="errorMessage" destination="1nC-VS-X7z" id="Jx3-3F-O4a"/>
                         <outlet property="passwordField" destination="r2I-qd-zfd" id="qvB-ZU-bZg"/>
+                        <segue destination="s4J-Th-g6B" kind="presentation" identifier="LoginSegue" modalPresentationStyle="fullScreen" id="vFe-mw-LaB"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="DFB-dN-JoF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -156,6 +156,9 @@
                                         </fragment>
                                     </attributedString>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="disabledStudentButtonPressed:" destination="gp2-6o-kct" eventType="touchUpInside" id="qFq-2v-EB7"/>
+                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zag-zg-Aeb">
                                 <rect key="frame" x="45" y="507" width="300" height="200"/>
@@ -174,6 +177,9 @@
                                         </fragment>
                                     </attributedString>
                                 </buttonConfiguration>
+                                <connections>
+                                    <action selector="helperStudentButtonPressed:" destination="gp2-6o-kct" eventType="touchUpInside" id="uiS-Lu-kep"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="4I4-TR-8NT"/>
@@ -187,7 +193,7 @@
                     </view>
                     <navigationItem key="navigationItem" id="X4r-PH-i49"/>
                     <connections>
-                        <segue destination="VtI-Zt-xuh" kind="presentation" id="1CR-A4-qFZ"/>
+                        <segue destination="VtI-Zt-xuh" kind="presentation" identifier="CreateProfileSegue" id="1CR-A4-qFZ"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="yAK-Hv-S3G" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -291,7 +297,7 @@
                                     <constraint firstAttribute="width" constant="200" id="6tY-3c-rZt"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" textContentType="name"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="8vi-y9-hfR">
                                 <rect key="frame" x="165" y="254.33333333333337" width="200" height="34"/>
@@ -321,6 +327,9 @@
                                     <segment title="Fourth"/>
                                     <segment title="Other"/>
                                 </segments>
+                                <connections>
+                                    <action selector="onYearSegmentChanged:" destination="VtI-Zt-xuh" eventType="valueChanged" id="84W-Ag-XKZ"/>
+                                </connections>
                             </segmentedControl>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="K90-po-x0D">
                                 <rect key="frame" x="165" y="438.33333333333331" width="200" height="70"/>
@@ -337,7 +346,7 @@
                                     <constraint firstAttribute="width" constant="200" id="EN6-Eb-Gn3"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" textContentType="email"/>
                             </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="sBQ-aA-RrD">
                                 <rect key="frame" x="165" y="582.33333333333337" width="200" height="34"/>
@@ -345,7 +354,7 @@
                                     <constraint firstAttribute="width" constant="200" id="PiV-Zf-1dm"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
+                                <textInputTraits key="textInputTraits" secureTextEntry="YES" textContentType="password"/>
                             </textField>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="fvi-v9-EDh">
                                 <rect key="frame" x="88" y="693" width="214" height="42"/>
@@ -362,7 +371,7 @@
                                     </attributedString>
                                 </buttonConfiguration>
                                 <connections>
-                                    <segue destination="s4J-Th-g6B" kind="presentation" identifier="RegistrationLoginSegue" modalPresentationStyle="fullScreen" id="ycq-oU-ZKH"/>
+                                    <action selector="createProfilePressed:" destination="VtI-Zt-xuh" eventType="touchUpInside" id="Wkh-bE-Fes"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1yO-gY-34o">
@@ -414,6 +423,18 @@
                             <constraint firstItem="HZS-42-p8H" firstAttribute="centerX" secondItem="bbq-30-eWU" secondAttribute="centerX" constant="70" id="zfN-oK-egg"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="associationField" destination="8vi-y9-hfR" id="POG-Xf-nR3"/>
+                        <outlet property="associationLabel" destination="80S-Sa-b38" id="X2F-99-Bil"/>
+                        <outlet property="bioField" destination="K90-po-x0D" id="Hhr-Zh-nKH"/>
+                        <outlet property="emailField" destination="HZS-42-p8H" id="Obm-zN-OHR"/>
+                        <outlet property="errorMessage" destination="1yO-gY-34o" id="207-To-qfW"/>
+                        <outlet property="nameField" destination="JP3-k0-sLk" id="Up8-fa-9gp"/>
+                        <outlet property="passwordField" destination="sBQ-aA-RrD" id="X5B-Ua-Wqf"/>
+                        <outlet property="pronounsField" destination="Nxn-bV-2c5" id="Xfp-bw-4Ee"/>
+                        <outlet property="yearCtrl" destination="r70-R4-WB0" id="R0M-Dj-ZWf"/>
+                        <segue destination="s4J-Th-g6B" kind="presentation" identifier="RegistrationLoginSegue" modalPresentationStyle="fullScreen" id="Tg4-lt-0dO"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EX2-0q-njL" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -426,6 +447,17 @@
                     <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="NJN-Vi-TrF">
+                                <rect key="frame" x="157" y="389" width="78" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Logout"/>
+                                <connections>
+                                    <action selector="logoutButtonPressed:" destination="BYZ-38-t0r" eventType="touchUpInside" id="Iea-mg-vat"/>
+                                </connections>
+                            </button>
+                        </subviews>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
@@ -455,7 +487,7 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="ycq-oU-ZKH"/>
+        <segue reference="Tg4-lt-0dO"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="ProfileImageIcon" width="100" height="100"/>

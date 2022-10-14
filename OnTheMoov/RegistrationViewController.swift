@@ -8,11 +8,25 @@
 import UIKit
 
 class RegistrationViewController: UIViewController {
-
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
     }
 
+    @IBAction func disabledStudentButtonPressed(_ sender: Any) {
+        self.performSegue(withIdentifier: "CreateProfileSegue", sender: true)
+    }
+    
+    
+    @IBAction func helperStudentButtonPressed(_ sender: Any) {
+        self.performSegue(withIdentifier: "CreateProfileSegue", sender: true)
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if(segue.identifier == "CreateProfileSegue") {
+            let nextVC = segue.destination as! ProfileCreationViewController
+            let isDisabled = sender as! Bool
+            nextVC.isDisabledStudent = isDisabled
+        }
+    }
 }
