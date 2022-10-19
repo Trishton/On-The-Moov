@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  ProfileCreationViewController.swift
 //  OnTheMoov
 //
@@ -42,8 +47,8 @@ class ProfileCreationViewController: UIViewController {
             }
         }
     }
-    
 
+    // Changes studentYear to reflect selected segment
     @IBAction func onYearSegmentChanged(_ sender: Any) {
         switch yearCtrl.selectedSegmentIndex {
         case 0:
@@ -61,6 +66,7 @@ class ProfileCreationViewController: UIViewController {
         }
     }
 
+    // Creates user profile with provided credentials
     @IBAction func createProfilePressed(_ sender: Any) {
         guard let email = emailField.text,
               let password = passwordField.text,
@@ -74,7 +80,13 @@ class ProfileCreationViewController: UIViewController {
                 self.errorMessage.text = "\(error.localizedDescription)"
             } else {
                 self.errorMessage.text = ""
+                if(self.isDisabledStudent) {
+//                    var newTeam = Team(teamName: self.associationField.text!, name: self.nameField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!)
+                } else {
+//                    var newHelper = HelperStudent(name: self.nameField.text!, org: self.associationField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!)
+                }
             }
         }
     }
+    
 }

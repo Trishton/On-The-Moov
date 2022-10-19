@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  LoginViewController.swift
 //  OnTheMoov
 //
@@ -29,11 +34,11 @@ class LoginViewController: UIViewController {
         }
     }
     
+    // Signs in this user with credentials stored in Firebase
     @IBAction func submitButtonPressed(_ sender: Any) {
         Auth.auth().signIn(withEmail: emailField.text!, password: passwordField.text!) {
             authResult, error in 
             if let error = error as NSError? {
-                // needs to use self. because closure is different scope from the outer object
                 self.errorMessage.text = "\(error.localizedDescription)"
             } else {
                 self.errorMessage.text = ""

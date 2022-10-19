@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  RegistrationViewController.swift
 //  OnTheMoov
 //
@@ -13,15 +18,17 @@ class RegistrationViewController: UIViewController {
         super.viewDidLoad()
     }
 
+    // Activates Segue while passing Bool indicating this is a Disabled Student
     @IBAction func disabledStudentButtonPressed(_ sender: Any) {
         self.performSegue(withIdentifier: "CreateProfileSegue", sender: true)
     }
     
-    
+    // Activates Segue while passing Bool indicating this is a Student Helper
     @IBAction func helperStudentButtonPressed(_ sender: Any) {
         self.performSegue(withIdentifier: "CreateProfileSegue", sender: true)
     }
     
+    // Parses Bool and passes ProfileCreationVC to alter labels
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if(segue.identifier == "CreateProfileSegue") {
             let nextVC = segue.destination as! ProfileCreationViewController
