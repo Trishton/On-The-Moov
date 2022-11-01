@@ -461,10 +461,10 @@
             </objects>
             <point key="canvasLocation" x="22" y="714"/>
         </scene>
-        <!--View Controller-->
+        <!--Create Request Detailed View Controller-->
         <scene sceneID="F9i-Vy-NXt">
             <objects>
-                <viewController id="wRD-jL-A1N" sceneMemberID="viewController">
+                <viewController id="wRD-jL-A1N" customClass="CreateRequestDetailedViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="gox-iF-Oo8">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -557,6 +557,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Confirm"/>
                                 <connections>
+                                    <action selector="confirmButton:" destination="wRD-jL-A1N" eventType="touchUpInside" id="IPJ-Zf-zH8"/>
                                     <segue destination="16L-gX-87L" kind="show" id="0AQ-D9-00f"/>
                                 </connections>
                             </button>
@@ -613,15 +614,22 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="mh3-e2-55X"/>
+                    <connections>
+                        <outlet property="currentLoc" destination="T7b-mb-Pf9" id="p5s-bh-NWz"/>
+                        <outlet property="dropoffLoc" destination="KSd-jd-LjQ" id="D1V-8C-6Xt"/>
+                        <outlet property="dropoffTime" destination="vEH-jJ-S6o" id="jpY-1e-o6f"/>
+                        <outlet property="meetupLoc" destination="flq-wU-6yf" id="vzH-1Q-2QZ"/>
+                        <outlet property="requestTypeSeg" destination="6Gd-xD-NYj" id="igo-Tn-qfX"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="u0l-z4-1ma" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="-2268" y="-1614"/>
         </scene>
-        <!--View Controller-->
+        <!--Request Disabled View Controller-->
         <scene sceneID="9pq-bG-Yvq">
             <objects>
-                <viewController id="16L-gX-87L" sceneMemberID="viewController">
+                <viewController id="16L-gX-87L" customClass="RequestDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="YbM-ep-ecJ">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -761,6 +769,14 @@
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="cBb-j1-bqo"/>
+                    <connections>
+                        <outlet property="destLoc" destination="Vwa-iY-s2c" id="yl9-an-uTZ"/>
+                        <outlet property="meetupLoc" destination="PIz-sd-2My" id="o9d-7y-GuM"/>
+                        <outlet property="pictureLoad" destination="1ET-rZ-UD8" id="3vb-fb-Qbc"/>
+                        <outlet property="statusLabel" destination="q03-Es-hp5" id="yi9-CJ-VJn"/>
+                        <outlet property="teamName" destination="ohH-Ld-WDg" id="LFj-Qf-iZp"/>
+                        <outlet property="timeLabel" destination="2wI-1p-WMC" id="SBo-9q-o6W"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ifs-82-suy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -769,7 +785,7 @@
         <!--View Controller-->
         <scene sceneID="EJo-Od-QPc">
             <objects>
-                <viewController id="YmN-Bq-6io" sceneMemberID="viewController">
+                <viewController id="YmN-Bq-6io" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="a2l-Ov-qvk">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -920,10 +936,10 @@
             </objects>
             <point key="canvasLocation" x="-680" y="-1614"/>
         </scene>
-        <!--View Controller-->
+        <!--Request Complete Disabled View Controller-->
         <scene sceneID="v5Z-uq-Xxz">
             <objects>
-                <viewController id="2Xx-EB-kG5" sceneMemberID="viewController">
+                <viewController id="2Xx-EB-kG5" customClass="RequestCompleteDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="5BW-kx-R1z">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1069,6 +1085,13 @@
                             <constraint firstItem="TbI-Zm-oZ3" firstAttribute="top" secondItem="bEj-TF-Zbh" secondAttribute="bottom" constant="30" id="zGX-Vk-TZW"/>
                         </constraints>
                     </view>
+                    <connections>
+                        <outlet property="escortLabel" destination="bQ8-ZF-GVe" id="YPu-Jb-DUW"/>
+                        <outlet property="helperName" destination="5BW-kx-R1z" id="3YS-gG-toq"/>
+                        <outlet property="photo" destination="rPm-Yq-C4p" id="5Ew-gb-cOV"/>
+                        <outlet property="teamName" destination="5BW-kx-R1z" id="osP-zv-Bkb"/>
+                        <outlet property="timeComplete" destination="zSU-Zj-Jxs" id="jzp-b5-X0Y"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="luV-jE-yfy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -1238,10 +1261,10 @@
             </objects>
             <point key="canvasLocation" x="1897" y="1449"/>
         </scene>
-        <!--View Controller-->
+        <!--Edit Profile Helper View Controller-->
         <scene sceneID="aV6-ac-V4P">
             <objects>
-                <viewController id="5on-nc-UGV" sceneMemberID="viewController">
+                <viewController id="5on-nc-UGV" customClass="EditProfileHelperViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="WPE-ud-mps">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1255,6 +1278,9 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Change profile photo"/>
+                                <connections>
+                                    <action selector="changePhoto:" destination="5on-nc-UGV" eventType="touchUpInside" id="r37-Ys-nP3"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Name:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="TeL-uI-aS5">
                                 <rect key="frame" x="16" y="300" width="132" height="21"/>
@@ -1326,15 +1352,23 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="2Zk-1w-462"/>
+                    <connections>
+                        <outlet property="bioField" destination="TgW-vC-jpa" id="L2t-eW-JcR"/>
+                        <outlet property="nameField" destination="usu-E2-6e6" id="SAu-HG-mTA"/>
+                        <outlet property="orgField" destination="p9Q-Sx-bbC" id="a8F-1A-c1Y"/>
+                        <outlet property="profilePic" destination="7pP-da-fqc" id="c6j-ya-3dt"/>
+                        <outlet property="pronounsField" destination="EoO-hX-svQ" id="aAu-rq-TQR"/>
+                        <outlet property="yearField" destination="fhI-M0-mYG" id="ZSI-aJ-Puy"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="qhZ-rD-pZQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2863" y="1449"/>
         </scene>
-        <!--View Controller-->
+        <!--Profile Helper View Controller-->
         <scene sceneID="0Wm-am-eAy">
             <objects>
-                <viewController id="KdI-ht-CW8" sceneMemberID="viewController">
+                <viewController id="KdI-ht-CW8" customClass="ProfileHelperViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ipc-hX-ag6">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1560,10 +1594,10 @@
             </objects>
             <point key="canvasLocation" x="1897" y="2150"/>
         </scene>
-        <!--View Controller-->
+        <!--Edit Profile Disabled View Controller-->
         <scene sceneID="lOs-ys-VN3">
             <objects>
-                <viewController id="z7L-Pt-j9g" sceneMemberID="viewController">
+                <viewController id="z7L-Pt-j9g" customClass="EditProfileDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="bfu-9q-tZO">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1577,6 +1611,9 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Change profile photo"/>
+                                <connections>
+                                    <action selector="changePhoto:" destination="z7L-Pt-j9g" eventType="touchUpInside" id="6vr-YZ-09n"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Name:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Ch5-uD-0MP">
                                 <rect key="frame" x="16" y="300" width="132" height="21"/>
@@ -1647,15 +1684,23 @@
                         <viewLayoutGuide key="safeArea" id="x1C-JL-zOl"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <connections>
+                        <outlet property="accomField" destination="17v-iY-eNt" id="Mk7-hF-fH3"/>
+                        <outlet property="bioField" destination="PmC-XT-ORo" id="lLb-kt-b6o"/>
+                        <outlet property="nameField" destination="5GR-3F-EiF" id="c1f-4h-Bwu"/>
+                        <outlet property="profilePic" destination="aBE-0b-dyi" id="WDk-we-Af6"/>
+                        <outlet property="pronounsField" destination="aGl-81-m08" id="npk-tA-O23"/>
+                        <outlet property="yearField" destination="NsX-je-C3l" id="0a2-gz-N8k"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="X9i-aJ-nJB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2868" y="2150"/>
         </scene>
-        <!--View Controller-->
+        <!--Profile Disabled View Controller-->
         <scene sceneID="lNB-yP-J0n">
             <objects>
-                <viewController id="N2d-qm-ZwV" sceneMemberID="viewController">
+                <viewController id="N2d-qm-ZwV" customClass="ProfileDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="L8j-Aj-5F1">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1739,15 +1784,23 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="NLm-eY-qBj"/>
+                    <connections>
+                        <outlet property="accomLabel" destination="xef-yb-JTr" id="anh-g7-MX8"/>
+                        <outlet property="bioLabel" destination="Yje-VY-KfF" id="Pg3-W5-X6x"/>
+                        <outlet property="nameLabel" destination="zS7-ah-zLw" id="owo-cw-qFW"/>
+                        <outlet property="profilePicture" destination="gkM-RF-MQK" id="eYy-uW-wwY"/>
+                        <outlet property="pronounsLabel" destination="4b0-2N-x8n" id="zoQ-Hc-o9d"/>
+                        <outlet property="yearLabel" destination="RGF-no-eeb" id="inq-pK-Irm"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="eBC-qa-vRc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3717" y="4"/>
         </scene>
-        <!--View Controller-->
+        <!--Helper Home View Controller-->
         <scene sceneID="q8J-Y5-GAe">
             <objects>
-                <viewController id="aXI-3w-xLy" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="aXI-3w-xLy" customClass="HelperHomeViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Cdh-oq-086">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1787,6 +1840,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" image="ProfileImageIcon" title="HelpRequestDescription"/>
                                 <connections>
+                                    <action selector="viewActiveRequest:" destination="aXI-3w-xLy" eventType="touchUpInside" id="aDB-88-yYD"/>
                                     <segue destination="3k7-2r-Mfn" kind="show" id="RMB-Uk-UVR"/>
                                 </connections>
                             </button>
@@ -1804,15 +1858,18 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="scf-fL-k42"/>
+                    <connections>
+                        <outlet property="recentRequests" destination="4tF-wd-KGJ" id="Jbd-ar-RdK"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dyW-V3-bRG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2868" y="-778"/>
         </scene>
-        <!--View Controller-->
+        <!--Selected Team Detail View Controller-->
         <scene sceneID="pLx-yb-h0g">
             <objects>
-                <viewController id="ABo-Sd-j3t" sceneMemberID="viewController">
+                <viewController id="ABo-Sd-j3t" customClass="SelectedTeamDetailViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="SG7-5y-oF0">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1834,6 +1891,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="View Profile"/>
                                 <connections>
+                                    <action selector="viewProfile:" destination="ABo-Sd-j3t" eventType="touchUpInside" id="Jnz-RH-bBH"/>
                                     <segue destination="N2d-qm-ZwV" kind="show" id="sbb-O6-5Gq"/>
                                 </connections>
                             </button>
@@ -1842,6 +1900,9 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Join Team"/>
+                                <connections>
+                                    <action selector="joinTeam:" destination="ABo-Sd-j3t" eventType="touchUpInside" id="Mp1-Wl-qV0"/>
+                                </connections>
                             </button>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="41l-Xb-qU4">
                                 <rect key="frame" x="16" y="563" width="358" height="201"/>
@@ -1860,15 +1921,20 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="b4b-fB-zsb"/>
+                    <connections>
+                        <outlet property="teamImage" destination="c0x-Ar-XNQ" id="vc5-fb-wUf"/>
+                        <outlet property="teamLabel" destination="JvG-6c-JYa" id="VY3-oN-lgk"/>
+                        <outlet property="teamMembers" destination="41l-Xb-qU4" id="gdq-sd-P6W"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BYr-sm-aie" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="2863.0769230769229" y="3.5545023696682461"/>
         </scene>
-        <!--View Controller-->
+        <!--Teams Disabled View Controller-->
         <scene sceneID="Snn-Aw-a2a">
             <objects>
-                <viewController id="HqA-9k-xpe" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="HqA-9k-xpe" customClass="TeamsDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="hM2-yO-f1N">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1931,15 +1997,19 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="Z5z-Kv-yAm"/>
+                    <connections>
+                        <outlet property="myTeam" destination="XHa-94-E1K" id="bKJ-NC-Wzy"/>
+                        <outlet property="recentHelpers" destination="2ci-Yp-Dyu" id="C2D-eS-QJX"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dIE-Mf-mXW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1896.9230769230769" y="713.74407582938386"/>
         </scene>
-        <!--View Controller-->
+        <!--Recent Request Detailed View Controller-->
         <scene sceneID="wjP-dB-JY1">
             <objects>
-                <viewController id="3k7-2r-Mfn" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="3k7-2r-Mfn" customClass="RecentRequestDetailedViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="Xxj-Gy-Y4n">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1950,6 +2020,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="No"/>
                                 <connections>
+                                    <action selector="noButton:" destination="3k7-2r-Mfn" eventType="touchUpInside" id="I9F-Pg-h87"/>
                                     <segue destination="eg6-qI-xn5" kind="presentation" identifier="RequestToHomeSegue" modalPresentationStyle="fullScreen" id="E0S-Ag-uLw"/>
                                 </connections>
                             </button>
@@ -1959,6 +2030,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Yes"/>
                                 <connections>
+                                    <action selector="yesButton:" destination="3k7-2r-Mfn" eventType="touchUpInside" id="4H2-5d-IoC"/>
                                     <segue destination="bKi-H8-AeC" kind="presentation" identifier="AcceptedRequestSegue" id="oij-uP-3va"/>
                                 </connections>
                             </button>
@@ -2027,15 +2099,23 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="9HX-aQ-gnN"/>
+                    <connections>
+                        <outlet property="disabledName" destination="suz-fb-AyG" id="mtF-oy-w0s"/>
+                        <outlet property="disabledPronouns" destination="bPD-iV-qjM" id="jl1-99-PYy"/>
+                        <outlet property="fromLabel" destination="mr0-R0-Xya" id="7y4-Sp-Mgz"/>
+                        <outlet property="picture" destination="LkD-A8-NDt" id="Lsh-bC-Szg"/>
+                        <outlet property="requestType" destination="lDW-Nd-4Sr" id="Qlt-iq-QQM"/>
+                        <outlet property="toLabel" destination="Xxj-Gy-Y4n" id="qoh-xX-kyV"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="P7u-Yt-eBl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3966.1538461538462" y="-778.43601895734594"/>
         </scene>
-        <!--View Controller-->
+        <!--Active Request Detail View Controller-->
         <scene sceneID="UGo-Bb-RbY">
             <objects>
-                <viewController id="bKi-H8-AeC" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="bKi-H8-AeC" customClass="ActiveRequestDetailViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="9IZ-oV-1DR">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="787"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2124,6 +2204,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Complete"/>
                                 <connections>
+                                    <action selector="completeButton:" destination="bKi-H8-AeC" eventType="touchUpInside" id="RfQ-Lw-u20"/>
                                     <segue destination="Tqe-r9-HbT" kind="presentation" id="Ocu-dd-vuc"/>
                                 </connections>
                             </button>
@@ -2132,15 +2213,23 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="CSE-em-1AP"/>
+                    <connections>
+                        <outlet property="accomLabel" destination="9IZ-oV-1DR" id="UM3-fN-IJy"/>
+                        <outlet property="directionsView" destination="yNq-n7-Am1" id="yRQ-ZX-SdP"/>
+                        <outlet property="nameLabel" destination="cX3-lt-7G1" id="aNh-Dc-h4O"/>
+                        <outlet property="photo" destination="EYd-Wk-miE" id="Izm-uy-get"/>
+                        <outlet property="pronounsLabel" destination="9IZ-oV-1DR" id="mnj-D7-MfX"/>
+                        <outlet property="yearLabel" destination="3Ot-Sh-0IH" id="oym-f4-Get"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="8ju-tu-36V" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="4746.1538461538457" y="-778.43601895734594"/>
         </scene>
-        <!--View Controller-->
+        <!--Request Summary View Controller-->
         <scene sceneID="Vrg-rK-224">
             <objects>
-                <viewController id="Tqe-r9-HbT" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="Tqe-r9-HbT" customClass="RequestSummaryViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ZJW-Ke-y2u">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="787"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2223,15 +2312,22 @@
                         <viewLayoutGuide key="safeArea" id="QVu-ut-4Vj"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <connections>
+                        <outlet property="helpedLabel" destination="pe3-ZE-YYT" id="g0t-yZ-M55"/>
+                        <outlet property="photo" destination="XNX-1m-fWv" id="2pT-KK-2Yf"/>
+                        <outlet property="teamLabel" destination="JoF-SR-gMn" id="6Gc-Mr-GNI"/>
+                        <outlet property="timeCompletedLabel" destination="URq-sC-KGg" id="vuh-au-GFq"/>
+                        <outlet property="typeLabel" destination="s2d-Sg-Xq0" id="tDw-M5-S87"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2hn-dX-bqm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="5512.3076923076924" y="-778.43601895734594"/>
         </scene>
-        <!--View Controller-->
+        <!--Disabled Home View Controller-->
         <scene sceneID="kZG-7W-hh9">
             <objects>
-                <viewController id="ZVi-Wm-F5R" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="ZVi-Wm-F5R" customClass="DisabledHomeViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="NKM-0G-hhp">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2256,6 +2352,8 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Request help to get on the moov!"/>
                                 <connections>
+                                    <action selector="buttonPressed:" destination="6Qh-n8-Xdt" eventType="touchUpInside" id="Hcn-9X-wOR"/>
+                                    <action selector="requestHelp:" destination="6Qh-n8-Xdt" eventType="touchUpInside" id="J9S-1i-1UB"/>
                                     <segue destination="wRD-jL-A1N" kind="show" id="BTo-qB-e5v"/>
                                 </connections>
                             </button>
@@ -2287,15 +2385,20 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="3X0-Ka-9uC"/>
+                    <connections>
+                        <outlet property="activeRequest" destination="JAY-6I-qbF" id="Tec-xH-A92"/>
+                        <outlet property="recentRequests" destination="NKM-0G-hhp" id="a9E-Ic-cGg"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BKG-7g-8tM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+                <exit id="6Qh-n8-Xdt" userLabel="Exit" sceneMemberID="exit"/>
             </objects>
             <point key="canvasLocation" x="1026.1538461538462" y="-778.43601895734594"/>
         </scene>
-        <!--View Controller-->
+        <!--Teams Helper View Controller-->
         <scene sceneID="aUN-MT-Lcw">
             <objects>
-                <viewController id="tSf-2j-22K" customClass="ViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="tSf-2j-22K" customClass="TeamsHelperViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="HiL-Qm-i8w">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -2367,6 +2470,10 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="9K7-Yr-59q"/>
+                    <connections>
+                        <outlet property="availableTeams" destination="vAY-vT-K2N" id="jWT-n1-mIZ"/>
+                        <outlet property="myTeams" destination="onj-I1-6DF" id="b7y-UU-Fgn"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="auS-z1-cTM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -2449,8 +2556,8 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="GfD-cp-LBV"/>
-        <segue reference="KZv-A8-RE2"/>
+        <segue reference="aVa-Ul-n2c"/>
+        <segue reference="E0S-Ag-uLw"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="OnTheMoovLogo" width="568" height="523"/>

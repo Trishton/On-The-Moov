@@ -48,6 +48,22 @@
 		455E876F28EF91A300B62213 /* OnTheMoov.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 455E876D28EF91A300B62213 /* OnTheMoov.xcdatamodeld */; };
 		455E877128EF91A400B62213 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 455E877028EF91A400B62213 /* Assets.xcassets */; };
 		455E877428EF91A400B62213 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 455E877228EF91A400B62213 /* LaunchScreen.storyboard */; };
+		46927B4B290891BD005AAC83 /* DisabledRequestViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B4A290891BD005AAC83 /* DisabledRequestViewController.swift */; };
+		46927B762910CCD4005AAC83 /* TeamsHelperViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B752910CCD4005AAC83 /* TeamsHelperViewController.swift */; };
+		46927B782910CD3A005AAC83 /* TeamsDisabledViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B772910CD39005AAC83 /* TeamsDisabledViewController.swift */; };
+		46927B7A2910CDBE005AAC83 /* SelectedTeamDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B792910CDBE005AAC83 /* SelectedTeamDetailViewController.swift */; };
+		46927B7E2910CF5B005AAC83 /* ProfileDisabledViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B7D2910CF5B005AAC83 /* ProfileDisabledViewController.swift */; };
+		46927B802910CFC8005AAC83 /* ProfileHelperViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B7F2910CFC8005AAC83 /* ProfileHelperViewController.swift */; };
+		46927B822910D0E1005AAC83 /* EditProfileHelperViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B812910D0E1005AAC83 /* EditProfileHelperViewController.swift */; };
+		46927B842910D148005AAC83 /* EditProfileDisabledViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B832910D148005AAC83 /* EditProfileDisabledViewController.swift */; };
+		46927B862910D1D7005AAC83 /* DisabledHomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B852910D1D7005AAC83 /* DisabledHomeViewController.swift */; };
+		46927B882910D274005AAC83 /* HelperHomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B872910D274005AAC83 /* HelperHomeViewController.swift */; };
+		46927B8A2910D2F2005AAC83 /* RecentRequestDetailedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B892910D2F2005AAC83 /* RecentRequestDetailedViewController.swift */; };
+		46927B8C2910D380005AAC83 /* ActiveRequestDetailViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B8B2910D380005AAC83 /* ActiveRequestDetailViewController.swift */; };
+		46927B8E2910D420005AAC83 /* RequestSummaryViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B8D2910D420005AAC83 /* RequestSummaryViewController.swift */; };
+		46927B902910D538005AAC83 /* CreateRequestDetailedViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B8F2910D538005AAC83 /* CreateRequestDetailedViewController.swift */; };
+		46927B922910D79F005AAC83 /* RequestDisabledViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B912910D79F005AAC83 /* RequestDisabledViewController.swift */; };
+		46927B942910D8A5005AAC83 /* RequestCompleteDisabledViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46927B932910D8A5005AAC83 /* RequestCompleteDisabledViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -69,6 +85,22 @@
 		455E877028EF91A400B62213 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		455E877328EF91A400B62213 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		455E877528EF91A400B62213 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		46927B4A290891BD005AAC83 /* DisabledRequestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisabledRequestViewController.swift; sourceTree = "<group>"; };
+		46927B752910CCD4005AAC83 /* TeamsHelperViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamsHelperViewController.swift; sourceTree = "<group>"; };
+		46927B772910CD39005AAC83 /* TeamsDisabledViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamsDisabledViewController.swift; sourceTree = "<group>"; };
+		46927B792910CDBE005AAC83 /* SelectedTeamDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectedTeamDetailViewController.swift; sourceTree = "<group>"; };
+		46927B7D2910CF5B005AAC83 /* ProfileDisabledViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileDisabledViewController.swift; sourceTree = "<group>"; };
+		46927B7F2910CFC8005AAC83 /* ProfileHelperViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileHelperViewController.swift; sourceTree = "<group>"; };
+		46927B812910D0E1005AAC83 /* EditProfileHelperViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileHelperViewController.swift; sourceTree = "<group>"; };
+		46927B832910D148005AAC83 /* EditProfileDisabledViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileDisabledViewController.swift; sourceTree = "<group>"; };
+		46927B852910D1D7005AAC83 /* DisabledHomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisabledHomeViewController.swift; sourceTree = "<group>"; };
+		46927B872910D274005AAC83 /* HelperHomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelperHomeViewController.swift; sourceTree = "<group>"; };
+		46927B892910D2F2005AAC83 /* RecentRequestDetailedViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentRequestDetailedViewController.swift; sourceTree = "<group>"; };
+		46927B8B2910D380005AAC83 /* ActiveRequestDetailViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveRequestDetailViewController.swift; sourceTree = "<group>"; };
+		46927B8D2910D420005AAC83 /* RequestSummaryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestSummaryViewController.swift; sourceTree = "<group>"; };
+		46927B8F2910D538005AAC83 /* CreateRequestDetailedViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateRequestDetailedViewController.swift; sourceTree = "<group>"; };
+		46927B912910D79F005AAC83 /* RequestDisabledViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestDisabledViewController.swift; sourceTree = "<group>"; };
+		46927B932910D8A5005AAC83 /* RequestCompleteDisabledViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RequestCompleteDisabledViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -133,6 +165,22 @@
 				455E876628EF91A300B62213 /* SceneDelegate.swift */,
 				455E876828EF91A300B62213 /* ViewController.swift */,
 				455E876A28EF91A300B62213 /* Main.storyboard */,
+				46927B932910D8A5005AAC83 /* RequestCompleteDisabledViewController.swift */,
+				46927B912910D79F005AAC83 /* RequestDisabledViewController.swift */,
+				46927B8F2910D538005AAC83 /* CreateRequestDetailedViewController.swift */,
+				46927B8D2910D420005AAC83 /* RequestSummaryViewController.swift */,
+				46927B8B2910D380005AAC83 /* ActiveRequestDetailViewController.swift */,
+				46927B892910D2F2005AAC83 /* RecentRequestDetailedViewController.swift */,
+				46927B872910D274005AAC83 /* HelperHomeViewController.swift */,
+				46927B852910D1D7005AAC83 /* DisabledHomeViewController.swift */,
+				46927B832910D148005AAC83 /* EditProfileDisabledViewController.swift */,
+				46927B812910D0E1005AAC83 /* EditProfileHelperViewController.swift */,
+				46927B7F2910CFC8005AAC83 /* ProfileHelperViewController.swift */,
+				46927B7D2910CF5B005AAC83 /* ProfileDisabledViewController.swift */,
+				46927B792910CDBE005AAC83 /* SelectedTeamDetailViewController.swift */,
+				46927B772910CD39005AAC83 /* TeamsDisabledViewController.swift */,
+				46927B752910CCD4005AAC83 /* TeamsHelperViewController.swift */,
+				46927B4A290891BD005AAC83 /* DisabledRequestViewController.swift */,
 				4558852928FFA8EF005CAE3B /* README.txt */,
 				4558852728FF9CC4005CAE3B /* SettingsViewController.swift */,
 				455E877028EF91A400B62213 /* Assets.xcassets */,
@@ -254,15 +302,31 @@
 			buildActionMask = 2147483647;
 			files = (
 				455884C428F8FB57005CAE3B /* RegistrationViewController.swift in Sources */,
+				46927B942910D8A5005AAC83 /* RequestCompleteDisabledViewController.swift in Sources */,
 				455E876928EF91A300B62213 /* ViewController.swift in Sources */,
 				455E876F28EF91A300B62213 /* OnTheMoov.xcdatamodeld in Sources */,
+				46927B8C2910D380005AAC83 /* ActiveRequestDetailViewController.swift in Sources */,
+				46927B7A2910CDBE005AAC83 /* SelectedTeamDetailViewController.swift in Sources */,
+				46927B842910D148005AAC83 /* EditProfileDisabledViewController.swift in Sources */,
+				46927B802910CFC8005AAC83 /* ProfileHelperViewController.swift in Sources */,
 				4558852828FF9CC4005CAE3B /* SettingsViewController.swift in Sources */,
+				46927B8A2910D2F2005AAC83 /* RecentRequestDetailedViewController.swift in Sources */,
+				46927B8E2910D420005AAC83 /* RequestSummaryViewController.swift in Sources */,
 				455E876528EF91A300B62213 /* AppDelegate.swift in Sources */,
 				4558852428FF6DCC005CAE3B /* Team.swift in Sources */,
+				46927B902910D538005AAC83 /* CreateRequestDetailedViewController.swift in Sources */,
 				455884C228F8FB47005CAE3B /* LoginViewController.swift in Sources */,
+				46927B782910CD3A005AAC83 /* TeamsDisabledViewController.swift in Sources */,
 				455E876728EF91A300B62213 /* SceneDelegate.swift in Sources */,
 				4558852628FF6DE2005CAE3B /* HelperStudent.swift in Sources */,
+				46927B882910D274005AAC83 /* HelperHomeViewController.swift in Sources */,
+				46927B922910D79F005AAC83 /* RequestDisabledViewController.swift in Sources */,
 				455884C628F904B5005CAE3B /* ProfileCreationViewController.swift in Sources */,
+				46927B822910D0E1005AAC83 /* EditProfileHelperViewController.swift in Sources */,
+				46927B4B290891BD005AAC83 /* DisabledRequestViewController.swift in Sources */,
+				46927B7E2910CF5B005AAC83 /* ProfileDisabledViewController.swift in Sources */,
+				46927B862910D1D7005AAC83 /* DisabledHomeViewController.swift in Sources */,
+				46927B762910CCD4005AAC83 /* TeamsHelperViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
