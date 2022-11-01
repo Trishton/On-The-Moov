@@ -1451,6 +1451,13 @@
                         <viewLayoutGuide key="safeArea" id="i3g-cM-XLw"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <connections>
+                        <outlet property="bioLabel" destination="EFi-k3-coq" id="wNG-mV-qU9"/>
+                        <outlet property="nameLabel" destination="cVl-KY-At9" id="lLR-K7-ae5"/>
+                        <outlet property="orgLabel" destination="msN-fk-VDn" id="Itt-Pn-5PQ"/>
+                        <outlet property="pronounsLabel" destination="3CL-Vo-hjS" id="F1w-Ql-cgc"/>
+                        <outlet property="yearLabel" destination="cQv-Wf-ctQ" id="HGb-tM-wz8"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="zMe-Pu-Mne" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -1998,8 +2005,8 @@
                     </view>
                     <navigationItem key="navigationItem" id="Z5z-Kv-yAm"/>
                     <connections>
-                        <outlet property="myTeam" destination="XHa-94-E1K" id="bKJ-NC-Wzy"/>
-                        <outlet property="recentHelpers" destination="2ci-Yp-Dyu" id="C2D-eS-QJX"/>
+                        <outlet property="myTeam" destination="7P8-8q-b2a" id="fPG-iQ-EaQ"/>
+                        <outlet property="recentHelpers" destination="2ci-Yp-Dyu" id="FoW-Sk-URb"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dIE-Mf-mXW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2556,7 +2563,7 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="aVa-Ul-n2c"/>
+        <segue reference="GfD-cp-LBV"/>
         <segue reference="E0S-Ag-uLw"/>
     </inferredMetricsTieBreakers>
     <resources>

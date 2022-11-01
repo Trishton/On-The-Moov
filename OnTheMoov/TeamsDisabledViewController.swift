@@ -9,7 +9,7 @@ import UIKit
 
 class TeamsDisabledViewController: UIViewController {
 
-    @IBOutlet weak var myTeam: UITableViewCell!
+    @IBOutlet weak var myTeam: UITableView!
     @IBOutlet weak var recentHelpers: UITableView!
     override func viewDidLoad() {
         super.viewDidLoad()

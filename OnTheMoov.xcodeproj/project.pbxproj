@@ -85,6 +85,7 @@
 		455E877028EF91A400B62213 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		455E877328EF91A400B62213 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		455E877528EF91A400B62213 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		458A54DF2911CC7500036E6E /* OnTheMoovDebug.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OnTheMoovDebug.entitlements; sourceTree = "<group>"; };
 		46927B4A290891BD005AAC83 /* DisabledRequestViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisabledRequestViewController.swift; sourceTree = "<group>"; };
 		46927B752910CCD4005AAC83 /* TeamsHelperViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamsHelperViewController.swift; sourceTree = "<group>"; };
 		46927B772910CD39005AAC83 /* TeamsDisabledViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeamsDisabledViewController.swift; sourceTree = "<group>"; };
@@ -160,6 +161,7 @@
 		455E876328EF91A300B62213 /* OnTheMoov */ = {
 			isa = PBXGroup;
 			children = (
+				458A54DF2911CC7500036E6E /* OnTheMoovDebug.entitlements */,
 				455884C728F9B8F4005CAE3B /* OnTheMoovRelease.entitlements */,
 				455E876428EF91A300B62213 /* AppDelegate.swift */,
 				455E876628EF91A300B62213 /* SceneDelegate.swift */,
@@ -471,9 +473,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = OnTheMoov/OnTheMoovDebug.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = BMTM2T6L88;
+				DEVELOPMENT_TEAM = QF88Z6MYMD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = OnTheMoov/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -500,9 +503,10 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = OnTheMoov/OnTheMoovRelease.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = BMTM2T6L88;
+				DEVELOPMENT_TEAM = QF88Z6MYMD;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = OnTheMoov/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -517,6 +521,7 @@
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = utcs.OnTheMoov;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
