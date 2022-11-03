@@ -12,6 +12,7 @@
 
 import UIKit
 import FirebaseAuth
+import FirebaseFirestore
 
 class ProfileCreationViewController: UIViewController {
 
@@ -74,6 +75,7 @@ class ProfileCreationViewController: UIViewController {
             errorMessage.text = "Please enter your email and password."
             return
         }
+        storeUserInformation()
         Auth.auth().createUser(withEmail: emailField.text!, password: passwordField.text!) {
             authResult, error in
             if let error = error as NSError? {
@@ -86,6 +88,23 @@ class ProfileCreationViewController: UIViewController {
 //                    var newHelper = HelperStudent(name: self.nameField.text!, org: self.associationField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!)
                 }
             }
+            self.storeUserInformation()
+        }
+    }
+    
+    func storeUserInformation(){
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let firestore = Firestore.firestore()
+        
+        let userData = ["organization": self.associationField.text!, "name": self.nameField.text!, "pronoun": self.pronounsField.text!, "year": self.studentYear, "bio": self.bioField.text!, "email": self.emailField.text!, "password": self.passwordField.text!, "uid": uid]
+        
+        firestore.collection("users").document(uid).setData(userData) { err in
+            if let err = err {
+                print(err)
+                self.errorMessage.text = "\(err)"
+                return
+            }
+            print("success")
         }
     }
     
