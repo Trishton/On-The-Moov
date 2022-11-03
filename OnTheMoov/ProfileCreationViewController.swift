@@ -13,6 +13,7 @@
 import UIKit
 import FirebaseAuth
 import FirebaseFirestore
+import FirebaseMessaging
 
 class ProfileCreationViewController: UIViewController {
 
@@ -95,8 +96,17 @@ class ProfileCreationViewController: UIViewController {
     func storeUserInformation(){
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
+        let fcmtoken = Messaging.messaging().fcmToken
         
-        let userData = ["organization": self.associationField.text!, "name": self.nameField.text!, "pronoun": self.pronounsField.text!, "year": self.studentYear, "bio": self.bioField.text!, "email": self.emailField.text!, "password": self.passwordField.text!, "uid": uid]
+        let userData = [
+            "organization": self.associationField.text!,
+            "name": self.nameField.text!,
+            "pronoun": self.pronounsField.text!,
+            "year": self.studentYear,
+            "bio": self.bioField.text!,
+            "email": self.emailField.text!,
+            "uid": uid,
+            "FCMtoken": fcmtoken]
         
         firestore.collection("users").document(uid).setData(userData) { err in
             if let err = err {
