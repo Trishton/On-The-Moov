@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseFirestore
 
 class EditProfileHelperViewController: UIViewController {
 
@@ -15,23 +16,41 @@ class EditProfileHelperViewController: UIViewController {
     @IBOutlet weak var pronounsField: UITextField!
     @IBOutlet weak var nameField: UITextField!
     @IBOutlet weak var profilePic: UIImageView!
+    
+    // firebase database
+    let database = Firestore.firestore()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        
     }
+    
+    
+    // write any changes in datafields to be entered into firestore
+    func writeToFirestore(text: String) {
+        let docRef = database.document("userprofile/example")
+        docRef.setData(["text": text])
+    }
+    
+    // read from firestore to populate each of the data fields
+    func readFromFirestore() {
+        let docRef = database.document("userprofile/example")
+        docRef.getDocument {
+            snapshot, error in
+            guard let data = snapshot?.data(), error == nil else {
+                return
+            }
+            
+            print(data)
+        }
+    }
+    
     @IBAction func changePhoto(_ sender: Any) {
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    @IBAction func saveButtonPressed(_ sender: Any) {
+        // write changes to firebase storage
     }
-    */
-
 }

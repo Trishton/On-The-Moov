@@ -1116,10 +1116,10 @@
             </objects>
             <point key="canvasLocation" x="22" y="4"/>
         </scene>
-        <!--Settings View Controller-->
+        <!--Settings Helper View Controller-->
         <scene sceneID="uW9-U2-WTc">
             <objects>
-                <viewController id="ski-Hh-GyO" customClass="SettingsViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="ski-Hh-GyO" customClass="SettingsHelperViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="ZlD-ep-WSl">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1134,6 +1134,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Profile Settings   &gt;"/>
                                 <connections>
+                                    <action selector="profileSettingsButtonPressed:" destination="ski-Hh-GyO" eventType="touchUpInside" id="vjn-C3-vaS"/>
                                     <segue destination="5on-nc-UGV" kind="show" id="YFR-f7-ppT"/>
                                 </connections>
                             </button>
@@ -1154,6 +1155,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="allowTeamJoinRequestsSegmentChanged:" destination="ski-Hh-GyO" eventType="valueChanged" id="akC-Wg-x6B"/>
+                                </connections>
                             </segmentedControl>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="pDL-nd-Lba">
                                 <rect key="frame" x="38" y="360" width="315" height="32"/>
@@ -1165,6 +1169,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="colorBlindSegmentChanged:" destination="ski-Hh-GyO" eventType="valueChanged" id="McN-6u-obU"/>
+                                </connections>
                             </segmentedControl>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="1I0-gl-5v3">
                                 <rect key="frame" x="38" y="454" width="315" height="32"/>
@@ -1177,6 +1184,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="fontSizeSegmentChanged:" destination="ski-Hh-GyO" eventType="valueChanged" id="feu-Wl-aES"/>
+                                </connections>
                             </segmentedControl>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Accessibility Settings" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="X8N-v6-z9d">
                                 <rect key="frame" x="16" y="276" width="238" height="21"/>
@@ -1223,6 +1233,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="locationSharingSegmentChanged:" destination="ski-Hh-GyO" eventType="valueChanged" id="Biy-hC-a99"/>
+                                </connections>
                             </segmentedControl>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Location sharing with team" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="lqr-rd-FbM">
                                 <rect key="frame" x="16" y="615" width="205" height="21"/>
@@ -1241,6 +1254,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="pushNotificationsSegmentChanged:" destination="ski-Hh-GyO" eventType="valueChanged" id="4Pj-8v-Sxn"/>
+                                </connections>
                             </segmentedControl>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="ovz-V0-GiC">
                                 <rect key="frame" x="154" y="678" width="83" height="48"/>
@@ -1248,7 +1264,7 @@
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Logout"/>
                                 <connections>
-                                    <action selector="logoutButtonPressed:" destination="ski-Hh-GyO" eventType="touchUpInside" id="bDt-eV-zi2"/>
+                                    <action selector="logoutButtonPressed:" destination="ski-Hh-GyO" eventType="touchUpInside" id="wup-LI-EIb"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -1256,6 +1272,13 @@
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
                     <navigationItem key="navigationItem" id="yAU-uh-KSK"/>
+                    <connections>
+                        <outlet property="allowTeamJoinRequestsSegmentControl" destination="bBT-2D-nV5" id="Kfz-SJ-TMr"/>
+                        <outlet property="colorBlindSegmentControl" destination="pDL-nd-Lba" id="Wk7-Rv-oQY"/>
+                        <outlet property="fontSizeSegmentControl" destination="1I0-gl-5v3" id="KYG-pU-QFO"/>
+                        <outlet property="locationSharingSegmentControl" destination="TRn-Zz-gH9" id="Hir-Qb-3Ek"/>
+                        <outlet property="pushNotificationsSegmentControl" destination="FNi-uo-1qB" id="m2E-Ls-aKg"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nnS-Bj-jwO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -1347,6 +1370,15 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="UvO-id-nHD">
+                                <rect key="frame" x="152" y="724" width="80" height="37"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Save"/>
+                                <connections>
+                                    <action selector="saveButtonPressed:" destination="5on-nc-UGV" eventType="touchUpInside" id="7aT-NF-THi"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="iz1-Er-soT"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -1363,7 +1395,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="qhZ-rD-pZQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2863" y="1449"/>
+            <point key="canvasLocation" x="2861.5384615384614" y="1448.8151658767772"/>
         </scene>
         <!--Profile Helper View Controller-->
         <scene sceneID="0Wm-am-eAy">
@@ -1463,10 +1495,10 @@
             </objects>
             <point key="canvasLocation" x="4563" y="4"/>
         </scene>
-        <!--Settings View Controller-->
+        <!--Settings Disabled View Controller-->
         <scene sceneID="WeU-JQ-xPP">
             <objects>
-                <viewController id="Rmy-l1-Aay" customClass="SettingsViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                <viewController id="Rmy-l1-Aay" customClass="SettingsDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="U6m-7H-dkp">
                         <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
@@ -1480,6 +1512,9 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Profile Settings   &gt;"/>
+                                <connections>
+                                    <action selector="profileSettingsButtonPressed:" destination="Rmy-l1-Aay" eventType="touchUpInside" id="6mf-ft-Zfo"/>
+                                </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Push Notifications" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z1Z-rb-RiF">
                                 <rect key="frame" x="16" y="242" width="199" height="21"/>
@@ -1498,6 +1533,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="colorBlindSegmentChanged:" destination="Rmy-l1-Aay" eventType="valueChanged" id="9ML-Ib-6QX"/>
+                                </connections>
                             </segmentedControl>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="CyH-py-FT4">
                                 <rect key="frame" x="38" y="454" width="315" height="32"/>
@@ -1510,6 +1548,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="fontSizeSegmentChanged:" destination="Rmy-l1-Aay" eventType="valueChanged" id="xEf-as-cYu"/>
+                                </connections>
                             </segmentedControl>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Accessibility Settings" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="82S-Xr-ciA">
                                 <rect key="frame" x="16" y="276" width="238" height="21"/>
@@ -1542,6 +1583,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="pushNotificationsSegmentChanged:" destination="Rmy-l1-Aay" eventType="valueChanged" id="u82-Yt-Sq3"/>
+                                </connections>
                             </segmentedControl>
                             <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="mLj-FG-thZ">
                                 <rect key="frame" x="243" y="570" width="131" height="32"/>
@@ -1553,6 +1597,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="anyoneCanFindTeamSegmentChanged:" destination="Rmy-l1-Aay" eventType="valueChanged" id="xZR-J1-0nC"/>
+                                </connections>
                             </segmentedControl>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Discoverability Settings" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rBK-hz-IIm">
                                 <rect key="frame" x="16" y="520" width="214" height="26"/>
@@ -1578,6 +1625,9 @@
                                 </segments>
                                 <color key="tintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                                <connections>
+                                    <action selector="locationSharingSegmentChanged:" destination="Rmy-l1-Aay" eventType="valueChanged" id="xbC-zI-OaG"/>
+                                </connections>
                             </segmentedControl>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Location sharing with team" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4h4-r9-StK">
                                 <rect key="frame" x="16" y="624" width="205" height="21"/>
@@ -1591,11 +1641,21 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="filled" title="Logout"/>
+                                <connections>
+                                    <action selector="logoutButtonPressed:" destination="Rmy-l1-Aay" eventType="touchUpInside" id="UNp-c3-Kvd"/>
+                                </connections>
                             </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="kpA-DR-1Na"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                     </view>
+                    <connections>
+                        <outlet property="anyoneCanFindTeamSegmentControl" destination="mLj-FG-thZ" id="kbo-tV-GbV"/>
+                        <outlet property="colorBlindSegmentControl" destination="5GK-Cg-fkK" id="013-WI-l4u"/>
+                        <outlet property="fontSizeSegmentControl" destination="CyH-py-FT4" id="BCF-UT-bK4"/>
+                        <outlet property="locationSharingSegmentControl" destination="hMC-J9-mMI" id="NSS-EI-Xd7"/>
+                        <outlet property="pushNotificationsSegmentControl" destination="Nls-RN-NFu" id="Meq-n7-DzD"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="XwF-OX-G0D" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
@@ -1687,6 +1747,15 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="sBE-FR-Zq7">
+                                <rect key="frame" x="155" y="722" width="81" height="42"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Save"/>
+                                <connections>
+                                    <action selector="saveButtonPressed:" destination="z7L-Pt-j9g" eventType="touchUpInside" id="7ar-mA-YQg"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="x1C-JL-zOl"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
@@ -1702,7 +1771,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="X9i-aJ-nJB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2868" y="2150"/>
+            <point key="canvasLocation" x="2867.6923076923076" y="2149.7630331753553"/>
         </scene>
         <!--Profile Disabled View Controller-->
         <scene sceneID="lNB-yP-J0n">
