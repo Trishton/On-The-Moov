@@ -6,7 +6,10 @@
 //
 
 import UIKit
+import Foundation
 import FirebaseFirestore
+import FirebaseStorage
+import FirebaseAuth
 
 class EditProfileHelperViewController: UIViewController {
 
@@ -25,6 +28,20 @@ class EditProfileHelperViewController: UIViewController {
 
         // Do any additional setup after loading the view.
         
+        // make profile pics circular
+        profilePic.layer.masksToBounds = true
+        profilePic.layer.borderWidth = 2
+        profilePic.layer.borderColor = UIColor.lightGray.cgColor
+        profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        // set the fields data and profile photo data before showing screen
+        // fetched from firebase
+//        let ref2 = Storage.storage().reference(forURL: "gs://hungry-aaf15.appspot.com/Listings/Food/-MV04bNvewyGPHMYUkK9/MainImage")
+
+       // profilePic.setImage(with: ref2)
+        //let userImageURL = 
     }
     
     
@@ -47,10 +64,102 @@ class EditProfileHelperViewController: UIViewController {
         }
     }
     
+    
+    // change users profile photo (camera and gallery)
     @IBAction func changePhoto(_ sender: Any) {
+        presentPhotoActionSheet()
     }
     
     @IBAction func saveButtonPressed(_ sender: Any) {
         // write changes to firebase storage
+        // TODO: add all fields data into firestore update
+        
+        // save profile photo
+        print("SAVE BUTTON PRESSED\n\n\n\n\n\n\n\n\n")
+        persistImageToStorage()
+    }
+}
+
+// extension for profile photo capability
+extension EditProfileHelperViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    func presentPhotoActionSheet() {
+        let actionSheet = UIAlertController(title: "Profile Picture",
+                                            message: "How would you like to select a picture?",
+                                            preferredStyle: .actionSheet)
+        actionSheet.addAction(UIAlertAction(title: "Cancel",
+                                            style: .cancel))
+        actionSheet.addAction(UIAlertAction(title: "Take Photo",
+                                            style: .default) {
+            [weak self] _ in
+            self?.presentCamera()
+        })
+        actionSheet.addAction(UIAlertAction(title: "Choose From Gallery",
+                                            style: .default) {
+            [weak self] _ in
+            self?.presentPhotoPicker()
+        })
+        
+        // show to user now
+        present(actionSheet, animated: true)
+    }
+    
+    // let user take camera photo for profile
+    func presentCamera() {
+        let vc = UIImagePickerController()
+        vc.sourceType = .camera
+        vc.delegate = self
+        vc.allowsEditing = true  // let user crop the photo
+        present(vc, animated: true)
+    }
+    
+    // let user choose photo for profile
+    func presentPhotoPicker() {
+        let vc = UIImagePickerController()
+        vc.sourceType = .photoLibrary
+        vc.delegate = self
+        vc.allowsEditing = true  // let user crop the photo
+        present(vc, animated: true)
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
+    }
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        picker.dismiss(animated: true)
+        guard let selectedImage = info[UIImagePickerController.InfoKey.editedImage] as? UIImage else {
+            return
+        }
+        self.profilePic.image = selectedImage
+    }
+    
+    // store image into firebase storage
+    func persistImageToStorage() {
+        guard let uid = Auth.auth().currentUser?.uid else {
+            return
+        }
+        let ref = Storage.storage().reference(withPath: uid)
+        
+        // make the profile photo into a jpeg
+        guard let imageData = self.profilePic.image?.jpegData(compressionQuality: 0.5) else {
+            return
+        }
+        
+        // put into storage
+        ref.putData(imageData) {
+            metadata, err in
+            if let err = err {
+                print("Error in putting profile photo into firebase storage, \(err)")
+                return
+            }
+            ref.downloadURL {
+                url, err in
+                if let err = err {
+                    print("Error in retrieving download URL, \(err)")
+                    return
+                }
+                print("Succesfully stored photo into firebase storage with url: \(url?.absoluteString ?? "")")
+            }
+        }
     }
 }
