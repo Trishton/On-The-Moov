@@ -10,18 +10,22 @@
 //  Created by David Tang on 10/18/22.
 //
 
-class Team{
+struct Team{
     var teamName: String
     var name: String
     var pronouns: String
     var year: String
     var bio: String
+    var uid: String
+    var helperList:[HelperStudent]
     
-    init(teamName: String, name: String, pronouns: String, year: String, bio: String) {
+    init(teamName: String, name: String, pronouns: String, year: String, bio: String, uid: String) {
         self.teamName = teamName
         self.name = name
         self.pronouns = pronouns
         self.year = year
         self.bio = bio
+        self.uid = uid
+        self.helperList = []
     }
 }

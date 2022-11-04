@@ -97,24 +97,46 @@ class ProfileCreationViewController: UIViewController {
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
         let fcmtoken = Messaging.messaging().fcmToken
-        
-        let userData = [
-            "organization": self.associationField.text!,
-            "name": self.nameField.text!,
-            "pronoun": self.pronounsField.text!,
-            "year": self.studentYear,
-            "bio": self.bioField.text!,
-            "email": self.emailField.text!,
-            "uid": uid,
-            "FCMtoken": fcmtoken]
-        
-        firestore.collection("users").document(uid).setData(userData) { err in
-            if let err = err {
-                print(err)
-                self.errorMessage.text = "\(err)"
-                return
+        if (isDisabledStudent){
+            let userData = [
+                "team name": self.associationField.text!,
+                "name": self.nameField.text!,
+                "pronoun": self.pronounsField.text!,
+                "year": self.studentYear,
+                "bio": self.bioField.text!,
+                "email": self.emailField.text!,
+                "uid": uid,
+                "team": [],
+                "FCMtoken": fcmtoken] as [String : Any]
+            
+            firestore.collection("disabled").document(uid).setData(userData) { err in
+                if let err = err {
+                    print(err)
+                    self.errorMessage.text = "\(err)"
+                    return
+                }
+                print("success")
             }
-            print("success")
+        } else {
+            let userData = [
+                "organization": self.associationField.text!,
+                "name": self.nameField.text!,
+                "pronoun": self.pronounsField.text!,
+                "year": self.studentYear,
+                "bio": self.bioField.text!,
+                "email": self.emailField.text!,
+                "uid": uid,
+                "active requests": [],
+                "FCMtoken": fcmtoken] as [String : Any]
+            
+            firestore.collection("helper").document(uid).setData(userData) { err in
+                if let err = err {
+                    print(err)
+                    self.errorMessage.text = "\(err)"
+                    return
+                }
+                print("success")
+            }
         }
     }
     
