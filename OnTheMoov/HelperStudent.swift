@@ -10,20 +10,26 @@
 //  Created by David Tang on 10/18/22.
 //
 
-struct HelperStudent{
+struct HelperStudent: Codable {
     var name: String
-    var org: String
+    var organization: String
     var pronouns: String
     var year: String
     var bio: String
+    var email: String
     var uid: String
+    var active_requests: [HelpRequest]
+    var fcm_token: String
     
-    init(name: String, org: String, pronouns: String, year: String, bio: String, uid: String) {
+    init(name: String, org: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String) {
         self.name = name
-        self.org = org
+        self.organization = org
         self.pronouns = pronouns
         self.year = year
         self.bio = bio
-        self.uid = uid 
+        self.email = email
+        self.uid = uid
+        self.active_requests = []
+        self.fcm_token = fcmToken
     }
 }

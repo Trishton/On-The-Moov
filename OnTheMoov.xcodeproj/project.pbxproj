@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		452A4E43291493F200B2A46A /* HelpRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 452A4E42291493F200B2A46A /* HelpRequest.swift */; };
 		4558846428F7A0A5005CAE3B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4558846328F7A0A5005CAE3B /* GoogleService-Info.plist */; };
 		4558846928F7A400005CAE3B /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 4558846828F7A400005CAE3B /* FirebaseAnalytics */; };
 		4558846B28F7A400005CAE3B /* FirebaseAnalyticsOnDeviceConversion in Frameworks */ = {isa = PBXBuildFile; productRef = 4558846A28F7A400005CAE3B /* FirebaseAnalyticsOnDeviceConversion */; };
@@ -68,6 +69,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		452A4E42291493F200B2A46A /* HelpRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpRequest.swift; sourceTree = "<group>"; };
 		4558846328F7A0A5005CAE3B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		455884C128F8FB47005CAE3B /* LoginViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginViewController.swift; sourceTree = "<group>"; };
 		455884C328F8FB57005CAE3B /* RegistrationViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegistrationViewController.swift; sourceTree = "<group>"; };
@@ -195,6 +197,7 @@
 				455884C528F904B5005CAE3B /* ProfileCreationViewController.swift */,
 				4558852328FF6DCC005CAE3B /* Team.swift */,
 				4558852528FF6DE2005CAE3B /* HelperStudent.swift */,
+				452A4E42291493F200B2A46A /* HelpRequest.swift */,
 				455E877528EF91A400B62213 /* Info.plist */,
 				455E876D28EF91A300B62213 /* OnTheMoov.xcdatamodeld */,
 				4558846328F7A0A5005CAE3B /* GoogleService-Info.plist */,
@@ -320,6 +323,7 @@
 				455E876528EF91A300B62213 /* AppDelegate.swift in Sources */,
 				4558852428FF6DCC005CAE3B /* Team.swift in Sources */,
 				46927B902910D538005AAC83 /* CreateRequestDetailedViewController.swift in Sources */,
+				452A4E43291493F200B2A46A /* HelpRequest.swift in Sources */,
 				455884C228F8FB47005CAE3B /* LoginViewController.swift in Sources */,
 				46927B782910CD3A005AAC83 /* TeamsDisabledViewController.swift in Sources */,
 				455E876728EF91A300B62213 /* SceneDelegate.swift in Sources */,

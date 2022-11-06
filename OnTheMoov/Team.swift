@@ -10,22 +10,26 @@
 //  Created by David Tang on 10/18/22.
 //
 
-struct Team{
-    var teamName: String
+struct Team: Codable{
+    var team_name: String
     var name: String
     var pronouns: String
     var year: String
     var bio: String
+    var email: String
     var uid: String
-    var helperList:[HelperStudent]
-    
-    init(teamName: String, name: String, pronouns: String, year: String, bio: String, uid: String) {
-        self.teamName = teamName
+    var team: [HelperStudent]
+    var fcm_token: String
+        
+    init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String) {
+        self.team_name = teamName
         self.name = name
         self.pronouns = pronouns
         self.year = year
         self.bio = bio
+        self.email = email
         self.uid = uid
-        self.helperList = []
+        self.fcm_token = fcmToken
+        self.team = []
     }
 }

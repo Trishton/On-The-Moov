@@ -13,6 +13,7 @@
 import UIKit
 import FirebaseAuth
 import FirebaseFirestore
+import FirebaseFirestoreSwift
 import FirebaseMessaging
 
 class ProfileCreationViewController: UIViewController {
@@ -44,8 +45,6 @@ class ProfileCreationViewController: UIViewController {
             auth, user in
             if user != nil {
                 self.performSegue(withIdentifier: "RegistrationLoginSegue", sender: nil)
-                self.emailField.text = nil
-                self.passwordField.text = nil
             }
         }
     }
@@ -76,18 +75,12 @@ class ProfileCreationViewController: UIViewController {
             errorMessage.text = "Please enter your email and password."
             return
         }
-        storeUserInformation()
         Auth.auth().createUser(withEmail: emailField.text!, password: passwordField.text!) {
             authResult, error in
             if let error = error as NSError? {
                 self.errorMessage.text = "\(error.localizedDescription)"
             } else {
                 self.errorMessage.text = ""
-                if(self.isDisabledStudent) {
-//                    var newTeam = Team(teamName: self.associationField.text!, name: self.nameField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!)
-                } else {
-//                    var newHelper = HelperStudent(name: self.nameField.text!, org: self.associationField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!)
-                }
             }
             self.storeUserInformation()
         }
@@ -98,46 +91,21 @@ class ProfileCreationViewController: UIViewController {
         let firestore = Firestore.firestore()
         let fcmtoken = Messaging.messaging().fcmToken
         if (isDisabledStudent){
-            let userData = [
-                "team name": self.associationField.text!,
-                "name": self.nameField.text!,
-                "pronoun": self.pronounsField.text!,
-                "year": self.studentYear,
-                "bio": self.bioField.text!,
-                "email": self.emailField.text!,
-                "uid": uid,
-                "team": [],
-                "FCMtoken": fcmtoken] as [String : Any]
+            let userData = Team(teamName: self.associationField.text!, name: self.nameField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!, email: self.emailField.text!, uid: uid, fcmToken: fcmtoken!)
             
-            firestore.collection("disabled").document(uid).setData(userData) { err in
-                if let err = err {
-                    print(err)
-                    self.errorMessage.text = "\(err)"
-                    return
-                }
-                print("success")
+            do {
+                try firestore.collection("disabled").document(uid).setData(from:userData)
+            } catch let error {
+                print("Error writing user data to Firestore: \(error)")
             }
         } else {
-            let userData = [
-                "organization": self.associationField.text!,
-                "name": self.nameField.text!,
-                "pronoun": self.pronounsField.text!,
-                "year": self.studentYear,
-                "bio": self.bioField.text!,
-                "email": self.emailField.text!,
-                "uid": uid,
-                "active requests": [],
-                "FCMtoken": fcmtoken] as [String : Any]
+            let userData = HelperStudent(name: self.nameField.text!, org: self.associationField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!, email: self.emailField.text!, uid: uid, fcmToken: fcmtoken!)
             
-            firestore.collection("helper").document(uid).setData(userData) { err in
-                if let err = err {
-                    print(err)
-                    self.errorMessage.text = "\(err)"
-                    return
-                }
-                print("success")
+            do {
+                try firestore.collection("helper").document(uid).setData(from:userData)
+            } catch let error {
+                print("Error writing user data to Firestore: \(error)")
             }
         }
     }
-    
 }

@@ -25,7 +25,7 @@ class RegistrationViewController: UIViewController {
     
     // Activates Segue while passing Bool indicating this is a Student Helper
     @IBAction func helperStudentButtonPressed(_ sender: Any) {
-        self.performSegue(withIdentifier: "CreateProfileSegue", sender: true)
+        self.performSegue(withIdentifier: "CreateProfileSegue", sender: false)
     }
     
     // Parses Bool and passes ProfileCreationVC to alter labels
