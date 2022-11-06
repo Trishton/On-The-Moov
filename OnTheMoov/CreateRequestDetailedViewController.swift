@@ -46,21 +46,28 @@ class CreateRequestDetailedViewController: UIViewController {
             return
         }
 
-        let request = HelpRequest(reqType: requestType, doTime: dTime, doLoc: dLoc, muLoc: mLoc)
+        let newRequest = HelpRequest(reqType: requestType, doTime: dTime, doLoc: dLoc, muLoc: mLoc)
         
         // add request
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
         let userRef = firestore.collection("disabled").document(uid)
         
-        userRef.getDocument { (document, error) in
-            if let document = document, document.exists {
-                let dataDescription = document.data().map(String.init(describing:)) ?? "nil"
-                print("Document data: \(dataDescription)")
-            } else {
-                print("Document does not exist")
+        userRef.getDocument(as: Team.self) { result in
+         switch result {
+            case .success(let team):
+                print("Team: \(team)")
+             for member in team.team {
+                 var new_list = []
+                 for request in member.active_requests {
+                     new_list.append(request)
+                 }
+                 new_list.append(newRequest)
+                 firestore.collection("helper").document(member.uid).updateData(["active_requests" : new_list])
+             }
+            case .failure(let error):
+                print("Error decoding team: \(error)")
             }
         }
-            
     }
 }
