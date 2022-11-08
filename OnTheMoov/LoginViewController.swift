@@ -12,6 +12,7 @@
 
 import UIKit
 import FirebaseAuth
+import FirebaseFirestore
 
 class LoginViewController: UIViewController {
 
@@ -27,7 +28,17 @@ class LoginViewController: UIViewController {
         Auth.auth().addStateDidChangeListener() {
             auth, user in
             if user != nil {
-                self.performSegue(withIdentifier: "LoginSegue", sender: nil)
+                let firestore = Firestore.firestore()
+                guard let uid = Auth.auth().currentUser?.uid else { return }
+                let docRef = firestore.collection("disabled").document(uid)
+                docRef.getDocument { (document, error) in
+                    if let document = document, document.exists {
+                        self.performSegue(withIdentifier: "DisabledLoginSegue", sender: nil)
+                    } else {
+                        self.performSegue(withIdentifier: "HelperLoginSegue", sender: nil)
+                    }
+                }
+//                self.performSegue(withIdentifier: "LoginSegue", sender: nil)
                 self.emailField.text = nil
                 self.passwordField.text = nil
             }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
     <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -154,7 +154,8 @@
                         <outlet property="emailField" destination="rs4-yH-gTp" id="Fii-iP-1Uv"/>
                         <outlet property="errorMessage" destination="1nC-VS-X7z" id="Jx3-3F-O4a"/>
                         <outlet property="passwordField" destination="r2I-qd-zfd" id="qvB-ZU-bZg"/>
-                        <segue destination="eg6-qI-xn5" kind="presentation" identifier="LoginSegue" modalPresentationStyle="fullScreen" id="5LS-xm-Tjd"/>
+                        <segue destination="eg6-qI-xn5" kind="presentation" identifier="HelperLoginSegue" modalPresentationStyle="fullScreen" id="5LS-xm-Tjd"/>
+                        <segue destination="NUD-3f-vnX" kind="presentation" identifier="DisabledLoginSegue" modalPresentationStyle="fullScreen" id="30m-dF-2Q4"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="DFB-dN-JoF" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -180,7 +181,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="CuN-ul-wmD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2269" y="355"/>
+            <point key="canvasLocation" x="-2146" y="4"/>
         </scene>
         <!--Registration View Controller-->
         <scene sceneID="hUd-ws-hs7">
@@ -531,7 +532,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EX2-0q-njL" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="21.538461538461537" y="713.74407582938386"/>
+            <point key="canvasLocation" x="-958" y="1449"/>
         </scene>
         <!--Create Request Detailed View Controller-->
         <scene sceneID="F9i-Vy-NXt">
@@ -699,7 +700,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="u0l-z4-1ma" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-2269.2307692307691" y="-1614.4549763033174"/>
+            <point key="canvasLocation" x="2711" y="-837"/>
         </scene>
         <!--Request Disabled View Controller-->
         <scene sceneID="9pq-bG-Yvq">
@@ -855,7 +856,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Ifs-82-suy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-1517" y="-1614"/>
+            <point key="canvasLocation" x="3582" y="-837"/>
         </scene>
         <!--View Controller-->
         <scene sceneID="EJo-Od-QPc">
@@ -1009,7 +1010,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="QA3-N5-JFV" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="-680" y="-1614"/>
+            <point key="canvasLocation" x="4468" y="-837"/>
         </scene>
         <!--Request Complete Disabled View Controller-->
         <scene sceneID="v5Z-uq-Xxz">
@@ -1170,7 +1171,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="luV-jE-yfy" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="97" y="-1614"/>
+            <point key="canvasLocation" x="5278" y="-837"/>
         </scene>
         <!--Tab Bar Controller-->
         <scene sceneID="GDK-KO-hZi">
@@ -1359,7 +1360,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nnS-Bj-jwO" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1896.9230769230769" y="1448.8151658767772"/>
+            <point key="canvasLocation" x="1897" y="1449"/>
         </scene>
         <!--Edit Profile Helper View Controller-->
         <scene sceneID="aV6-ac-V4P">
@@ -1580,7 +1581,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="zMe-Pu-Mne" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4561.538461538461" y="3.5545023696682461"/>
+            <point key="canvasLocation" x="4235" y="714"/>
         </scene>
         <!--Settings Disabled View Controller-->
         <scene sceneID="WeU-JQ-xPP">
@@ -1738,6 +1739,7 @@
                         <viewLayoutGuide key="safeArea" id="kpA-DR-1Na"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     </view>
+                    <navigationItem key="navigationItem" id="gHY-q2-6Q2"/>
                     <connections>
                         <outlet property="anyoneCanFindTeamSegmentControl" destination="mLj-FG-thZ" id="kbo-tV-GbV"/>
                         <outlet property="colorBlindSegmentControl" destination="5GK-Cg-fkK" id="013-WI-l4u"/>
@@ -1748,7 +1750,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="XwF-OX-G0D" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1896.9230769230769" y="2149.7630331753553"/>
+            <point key="canvasLocation" x="1848" y="-1528"/>
         </scene>
         <!--Edit Profile Disabled View Controller-->
         <scene sceneID="lOs-ys-VN3">
@@ -1870,7 +1872,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="X9i-aJ-nJB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2867.6923076923076" y="2149.7630331753553"/>
+            <point key="canvasLocation" x="2711" y="-1528"/>
         </scene>
         <!--Profile Disabled View Controller-->
         <scene sceneID="lNB-yP-J0n">
@@ -1970,7 +1972,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="eBC-qa-vRc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3717" y="4"/>
+            <point key="canvasLocation" x="3542" y="714"/>
         </scene>
         <!--Helper Home View Controller-->
         <scene sceneID="q8J-Y5-GAe">
@@ -2040,7 +2042,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dyW-V3-bRG" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2867.6923076923076" y="-778.43601895734594"/>
+            <point key="canvasLocation" x="1791" y="4"/>
         </scene>
         <!--Selected Team Detail View Controller-->
         <scene sceneID="pLx-yb-h0g">
@@ -2118,73 +2120,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BYr-sm-aie" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="2863.0769230769229" y="3.5545023696682461"/>
-        </scene>
-        <!--Teams Disabled View Controller-->
-        <scene sceneID="Snn-Aw-a2a">
-            <objects>
-                <viewController id="HqA-9k-xpe" customClass="TeamsDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="hM2-yO-f1N">
-                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" sectionIndexMinimumDisplayRowCount="1" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="7P8-8q-b2a">
-                                <rect key="frame" x="16" y="444" width="358" height="283"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="XHa-94-E1K">
-                                        <rect key="frame" x="0.0" y="50" width="358" height="43.666667938232422"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="XHa-94-E1K" id="XXu-Hp-RHI">
-                                            <rect key="frame" x="0.0" y="0.0" width="358" height="43.666667938232422"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                        </tableViewCellContentView>
-                                    </tableViewCell>
-                                </prototypes>
-                            </tableView>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="2ci-Yp-Dyu">
-                                <rect key="frame" x="16" y="174" width="358" height="180"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" id="Gn2-vN-sci">
-                                        <rect key="frame" x="0.0" y="50" width="358" height="43.666667938232422"/>
-                                        <autoresizingMask key="autoresizingMask"/>
-                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="Gn2-vN-sci" id="mN6-kw-K2p">
-                                            <rect key="frame" x="0.0" y="0.0" width="358" height="43.666667938232422"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                        </tableViewCellContentView>
-                                    </tableViewCell>
-                                </prototypes>
-                            </tableView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Recent Helpers" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nxS-lE-l3r">
-                                <rect key="frame" x="16" y="145" width="125" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="HelveticaNeue-Bold" family="Helvetica Neue" pointSize="17"/>
-                                <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="My Team" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="x6d-zx-ORI">
-                                <rect key="frame" x="16" y="412" width="73" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="HelveticaNeue-Bold" family="Helvetica Neue" pointSize="17"/>
-                                <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                                <nil key="highlightedColor"/>
-                            </label>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="Ecv-8j-b99"/>
-                        <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                    </view>
-                    <navigationItem key="navigationItem" id="Z5z-Kv-yAm"/>
-                    <connections>
-                        <outlet property="myTeam" destination="7P8-8q-b2a" id="fPG-iQ-EaQ"/>
-                        <outlet property="recentHelpers" destination="2ci-Yp-Dyu" id="FoW-Sk-URb"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dIE-Mf-mXW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1896.9230769230769" y="713.74407582938386"/>
+            <point key="canvasLocation" x="2711" y="714"/>
         </scene>
         <!--Recent Request Detailed View Controller-->
         <scene sceneID="wjP-dB-JY1">
@@ -2314,7 +2250,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="P7u-Yt-eBl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="3966.1538461538462" y="-778.43601895734594"/>
+            <point key="canvasLocation" x="2712" y="4"/>
         </scene>
         <!--Active Request Detail View Controller-->
         <scene sceneID="UGo-Bb-RbY">
@@ -2430,7 +2366,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="8ju-tu-36V" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="4746.1538461538457" y="-778.43601895734594"/>
+            <point key="canvasLocation" x="3582" y="4"/>
         </scene>
         <!--Request Summary View Controller-->
         <scene sceneID="Vrg-rK-224">
@@ -2528,7 +2464,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="2hn-dX-bqm" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="5512.3076923076924" y="-778.43601895734594"/>
+            <point key="canvasLocation" x="4468" y="4"/>
         </scene>
         <!--Disabled Home View Controller-->
         <scene sceneID="kZG-7W-hh9">
@@ -2642,7 +2578,7 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BKG-7g-8tM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
                 <exit id="6Qh-n8-Xdt" userLabel="Exit" sceneMemberID="exit"/>
             </objects>
-            <point key="canvasLocation" x="1026.1538461538462" y="-778.43601895734594"/>
+            <point key="canvasLocation" x="1849" y="-837"/>
         </scene>
         <!--Teams Helper View Controller-->
         <scene sceneID="aUN-MT-Lcw">
@@ -2716,7 +2652,7 @@
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="auS-z1-cTM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1896.9230769230769" y="3.5545023696682461"/>
+            <point key="canvasLocation" x="1792" y="714"/>
         </scene>
         <!--Home-->
         <scene sceneID="Id3-8E-osp">
@@ -2735,7 +2671,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="3tr-IT-YXI" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="1896.9230769230769" y="-778.43601895734594"/>
+            <point key="canvasLocation" x="968" y="4"/>
         </scene>
         <!--Teams-->
         <scene sceneID="Cya-N1-WMF">
@@ -2754,7 +2690,7 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="fmA-18-vSb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="967.69230769230762" y="3.5545023696682461"/>
+            <point key="canvasLocation" x="968" y="714"/>
         </scene>
         <!--Settings-->
         <scene sceneID="JMx-CH-Swb">
@@ -2773,12 +2709,13 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xfB-xw-oeW" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="967.69230769230762" y="713.74407582938386"/>
+            <point key="canvasLocation" x="968" y="1449"/>
         </scene>
-        <!--Navigation Controller-->
+        <!--Home-->
         <scene sceneID="Ijy-iJ-BhX">
             <objects>
                 <navigationController automaticallyAdjustsScrollViewInsets="NO" id="kI0-jV-30W" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Home" image="house.fill" catalog="system" id="bBL-5c-xRZ"/>
                     <toolbarItems/>
                     <navigationBar key="navigationBar" contentMode="scaleToFill" id="75Z-5e-SqB">
                         <rect key="frame" x="0.0" y="47" width="390" height="44"/>
@@ -2791,7 +2728,208 @@
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="xB7-xL-g40" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
-            <point key="canvasLocation" x="96.92307692307692" y="-778.43601895734594"/>
+            <point key="canvasLocation" x="1025" y="-837"/>
+        </scene>
+        <!--Tab Bar Controller-->
+        <scene sceneID="1Rv-yL-VeQ">
+            <objects>
+                <tabBarController automaticallyAdjustsScrollViewInsets="NO" id="NUD-3f-vnX" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationItem key="navigationItem" id="GnS-o8-7c4"/>
+                    <tabBar key="tabBar" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" id="LUj-of-AxU">
+                        <autoresizingMask key="autoresizingMask"/>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    </tabBar>
+                    <connections>
+                        <segue destination="kI0-jV-30W" kind="relationship" relationship="viewControllers" id="keA-5W-zmi"/>
+                        <segue destination="Ldc-uL-TJO" kind="relationship" relationship="viewControllers" id="UJL-gS-PAd"/>
+                        <segue destination="85e-7K-EdW" kind="relationship" relationship="viewControllers" id="udW-Ad-9xa"/>
+                    </connections>
+                </tabBarController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="MQJ-b8-zPs" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="22" y="-837"/>
+        </scene>
+        <!--Settings-->
+        <scene sceneID="1u6-iQ-rbi">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="85e-7K-EdW" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Settings" image="gearshape.fill" catalog="system" id="ZDi-Uy-Jip"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="zL1-I8-270">
+                        <rect key="frame" x="0.0" y="47" width="390" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="Rmy-l1-Aay" kind="relationship" relationship="rootViewController" id="8q0-DQ-s4M"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="7t0-U4-JJl" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1025" y="-1528"/>
+        </scene>
+        <!--Selected Team Detail View Controller-->
+        <scene sceneID="rvE-aa-eKv">
+            <objects>
+                <viewController id="EAu-Y2-Qk3" customClass="SelectedTeamDetailViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="WMH-VJ-Kdj">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="ProfileImageIcon" translatesAutoresizingMaskIntoConstraints="NO" id="Nwn-qd-yN1">
+                                <rect key="frame" x="75" y="194" width="240" height="128"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qFX-WK-RsN">
+                                <rect key="frame" x="152" y="334" width="87" height="28"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain">
+                                    <attributedString key="attributedTitle">
+                                        <fragment content="View Profile">
+                                            <attributes>
+                                                <color key="NSColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                <font key="NSFont" size="12" name="HelveticaNeue"/>
+                                            </attributes>
+                                        </fragment>
+                                    </attributedString>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="viewProfile:" destination="EAu-Y2-Qk3" eventType="touchUpInside" id="wOh-IY-Ks3"/>
+                                </connections>
+                            </button>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zlg-Qf-hPI">
+                                <rect key="frame" x="145" y="373" width="102" height="35"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Join Team" cornerStyle="large">
+                                    <color key="baseBackgroundColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="joinTeam:" destination="EAu-Y2-Qk3" eventType="touchUpInside" id="cPO-ch-aYn"/>
+                                </connections>
+                            </button>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="Qap-DV-iqf">
+                                <rect key="frame" x="16" y="563" width="358" height="201"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Team Members" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0fT-96-hT3">
+                                <rect key="frame" x="16" y="534" width="122" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="TeamLabel" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Xr0-j3-d3X">
+                                <rect key="frame" x="67" y="98" width="257" height="41"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Futura-Bold" family="Futura" pointSize="35"/>
+                                <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <nil key="highlightedColor"/>
+                                <color key="shadowColor" red="0.83529412749999998" green="0.50980395079999996" blue="0.20784312490000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <size key="shadowOffset" width="-3" height="-1"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="N56-Dq-15P"/>
+                        <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="Gbj-Rr-5Hh"/>
+                    <connections>
+                        <outlet property="teamImage" destination="Nwn-qd-yN1" id="Ayc-Vd-znN"/>
+                        <outlet property="teamLabel" destination="Xr0-j3-d3X" id="oWb-Ds-oO0"/>
+                        <outlet property="teamMembers" destination="Qap-DV-iqf" id="zeC-lE-SVH"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="mrk-e6-sZ7" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="2711" y="714"/>
+        </scene>
+        <!--Selected Team Detail View Controller-->
+        <scene sceneID="KCC-iL-B1W">
+            <objects>
+                <viewController id="kmx-WV-hhO" customClass="SelectedTeamDetailViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="mNk-gt-ydu">
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="ProfileImageIcon" translatesAutoresizingMaskIntoConstraints="NO" id="5tU-10-wmK">
+                                <rect key="frame" x="75" y="194" width="240" height="128"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="dFz-WN-2Ji">
+                                <rect key="frame" x="152" y="334" width="87" height="28"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain">
+                                    <attributedString key="attributedTitle">
+                                        <fragment content="View Profile">
+                                            <attributes>
+                                                <color key="NSColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                                <font key="NSFont" size="12" name="HelveticaNeue"/>
+                                            </attributes>
+                                        </fragment>
+                                    </attributedString>
+                                </buttonConfiguration>
+                                <connections>
+                                    <action selector="viewProfile:" destination="kmx-WV-hhO" eventType="touchUpInside" id="xGN-XX-J5S"/>
+                                </connections>
+                            </button>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="M1C-Rt-Bxo">
+                                <rect key="frame" x="16" y="563" width="358" height="201"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                            </tableView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Team Members" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1GU-sA-GIU">
+                                <rect key="frame" x="16" y="534" width="122" height="21"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
+                                <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="TeamLabel" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QyU-qG-Yky">
+                                <rect key="frame" x="67" y="98" width="257" height="41"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <fontDescription key="fontDescription" name="Futura-Bold" family="Futura" pointSize="35"/>
+                                <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <nil key="highlightedColor"/>
+                                <color key="shadowColor" red="0.83529412749999998" green="0.50980395079999996" blue="0.20784312490000001" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <size key="shadowOffset" width="-3" height="-1"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="7f6-Bn-ZXg"/>
+                        <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                    </view>
+                    <navigationItem key="navigationItem" id="aRJ-hQ-mMw"/>
+                    <connections>
+                        <outlet property="teamImage" destination="5tU-10-wmK" id="Jsd-b3-6vl"/>
+                        <outlet property="teamLabel" destination="QyU-qG-Yky" id="buh-Fn-2tk"/>
+                        <outlet property="teamMembers" destination="M1C-Rt-Bxo" id="cPi-xb-zul"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="NMY-Cn-7I1" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1848" y="-2248"/>
+        </scene>
+        <!--Teams-->
+        <scene sceneID="cCM-JQ-FxW">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="Ldc-uL-TJO" sceneMemberID="viewController">
+                    <tabBarItem key="tabBarItem" title="Teams" image="figure.2.arms.open" catalog="system" id="Hh5-5k-9Kr"/>
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="Uxl-x3-R3m">
+                        <rect key="frame" x="0.0" y="47" width="390" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="kmx-WV-hhO" kind="relationship" relationship="rootViewController" id="hnU-OB-pl5"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="DMf-rA-p4G" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1025" y="-2248"/>
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
