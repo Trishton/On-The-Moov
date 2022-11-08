@@ -11,20 +11,17 @@ import FirebaseFirestore
 import FirebaseFirestoreSwift
 
 var teamList: [String] = []
-var myTeamsList: [String] = []
 class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var availableTeams: UITableView!
-    @IBOutlet weak var myTeams: UITableView!
-    let textCellIdentifier = "TextCell1"
+    @IBOutlet weak var myTeam: UIButton!
+    
     let textCellIdentifier2 = "TextCell2"
     
     override func viewDidLoad() {
         super.viewDidLoad()
         availableTeams.delegate = self
         availableTeams.dataSource = self
-        myTeams.delegate = self
-        myTeams.dataSource = self
         getAllTeams()
         // Do any additional setup after loading the view.
     }
@@ -38,7 +35,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
             if let document = document, document.exists {
                 let data = document.data()
                 let team = data!["team_name"] as? String ?? ""
-                myTeamsList.append(team)
+                self.myTeam.setTitle(team, for: .normal)
             } else {
                 print("Document does not exist")
             }
@@ -56,7 +53,6 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
                  }
                  DispatchQueue.main.async {
                      self.availableTeams.reloadData()
-                     self.myTeams.reloadData()
                  }
             }
         }
@@ -69,14 +65,6 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     
     // Cell selection
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        if tableView == myTeams {
-            let cell = myTeams.dequeueReusableCell(withIdentifier: textCellIdentifier, for: indexPath as IndexPath)
-            let row = indexPath.row
-            if row < myTeamsList.count {
-                cell.textLabel?.text = myTeamsList[row]
-            }
-            return cell
-        }
         let cell = availableTeams.dequeueReusableCell(withIdentifier: textCellIdentifier2, for: indexPath as IndexPath)
         let row = indexPath.row
         cell.textLabel?.text = teamList[row]
@@ -86,7 +74,6 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     // Post selection animation
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         availableTeams.deselectRow(at: indexPath, animated: true)
-        myTeams.deselectRow(at: indexPath, animated: true)
     }
 
 }
