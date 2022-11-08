@@ -6,12 +6,34 @@
 //
 
 import UIKit
+import FirebaseAuth
+import FirebaseFirestore
+import FirebaseFirestoreSwift
 
 class SelectedTeamDetailViewController: UIViewController {
 
     @IBOutlet weak var teamMembers: UITableView!
     @IBOutlet weak var teamImage: UIImageView!
     @IBOutlet weak var teamLabel: UILabel!
+    
+    let teamUID:String = ""
+    
+    override func viewWillAppear(_ animated: Bool) {
+        let firestore = Firestore.firestore()
+        let userRef = firestore.collection("disabled").document(teamUID)
+        userRef.getDocument(as: Team.self) { result in
+         switch result {
+            case .success(let team):
+             self.teamLabel.text = team.team_name
+//             teamImage.setImage(team.)
+             
+            case .failure(let error):
+                print("Error decoding team: \(error)")
+            }
+        }
+    }
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -22,15 +44,38 @@ class SelectedTeamDetailViewController: UIViewController {
     }
     
     @IBAction func joinTeam(_ sender: Any) {
-    }
-    /*
-    // MARK: - Navigation
+        let firestore = Firestore.firestore()
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let userRef = firestore.collection("helper").document(uid)
+        let teamRef = firestore.collection("disabled").document(teamUID)
 
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
+        teamRef.getDocument(as: Team.self) { result in
+         switch result {
+            case .success(let team):
+             print("Team: \(team)")
+             userRef.getDocument(as: HelperStudent.self) { result in
+                 switch result {
+                     case .success(let user):
+                     var new_team_list:[HelperStudent] = []
+                         for member in team.team {
+                             new_team_list.append(member)
+                         }
+                         new_team_list.append(user)
+                         do {
+                             let teamData = Team(teamName: team.team_name, name: team.name, pronouns: team.pronouns, year: team.year, bio: team.bio, email: team.email, uid: team.uid, fcmToken: team.fcm_token, teamMemberList: new_team_list)
+                             try firestore.collection("disabled").document(self.teamUID).setData(from:teamData)
+                         } catch let error {
+                             print("Error writing user data to Firestore: \(error)")
+                         }
+                     case .failure(let error):
+                         print("Error decoding user: \(error)")
+                 }
+             }
 
+             
+            case .failure(let error):
+                print("Error decoding team: \(error)")
+            }
+        }
+    }
 }

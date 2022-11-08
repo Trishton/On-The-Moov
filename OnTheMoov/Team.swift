@@ -32,4 +32,16 @@ struct Team: Codable{
         self.fcm_token = fcmToken
         self.team = []
     }
+    
+    init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, teamMemberList: [HelperStudent]) {
+        self.team_name = teamName
+        self.name = name
+        self.pronouns = pronouns
+        self.year = year
+        self.bio = bio
+        self.email = email
+        self.uid = uid
+        self.fcm_token = fcmToken
+        self.team = teamMemberList
+    }
 }
