@@ -10,6 +10,8 @@ import Foundation
 import FirebaseFirestore
 import FirebaseStorage
 import FirebaseAuth
+import FirebaseMessaging
+
 
 
 class EditProfileDisabledViewController: UIViewController {
@@ -37,6 +39,10 @@ class EditProfileDisabledViewController: UIViewController {
         
         let uid:String = getCurrentUserUID()
         updateProfilePhoto(uid: uid)
+        updateName()
+        updatePronouns()
+        updateYear()
+        updateBio()
     }
     
     private func getCurrentUserUID() -> String {
@@ -78,15 +84,117 @@ class EditProfileDisabledViewController: UIViewController {
         }
     }
     
+    func updateName() {
+        let docRef = database.collection("disabled").document(getCurrentUserUID())
+        let field = "name"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.nameField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
+    func updatePronouns() {
+        let docRef = database.collection("disabled").document(getCurrentUserUID())
+        let field = "pronouns"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.pronounsField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
+    func updateYear() {
+        let docRef = database.collection("disabled").document(getCurrentUserUID())
+        let field = "year"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.yearField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
+    func updateBio() {
+        let docRef = database.collection("disabled").document(getCurrentUserUID())
+        let field = "bio"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.bioField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
     
     @IBAction func changePhoto(_ sender: Any) {
         presentPhotoActionSheet()
     }
     
-    
     @IBAction func saveButtonPressed(_ sender: Any) {
         persistImageToStorage()
-
+        let controller = UIAlertController(
+            title: "Changes saved!",
+            message: "Updated profile settings",
+            preferredStyle: .alert)
+        
+        controller.addAction(UIAlertAction(title: "OK",
+                                           style: .default))
+        present(controller, animated: true)
+    }
+    
+    func storeUserInformation(profilePhotoURL:String){
+        let uid = getCurrentUserUID()
+        let fcmtoken = Messaging.messaging().fcmToken
+        let docRef = database.collection("disabled").document(getCurrentUserUID())
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let teamName = document.get("team_name") as! String
+                let email = document.get("email") as! String
+                
+                let userData = Team(teamName: teamName, name: self.nameField.text!, pronouns: self.pronounsField.text!, year: self.yearField.text!, bio: self.bioField.text!, email: email, uid: uid, fcmToken: fcmtoken!, profilePhotoURL: profilePhotoURL)
+                
+                do {
+                    try self.database.collection("disabled").document(uid).setData(from:userData)
+                } catch let error {
+                    print("\n\n\n\nError writing user data to Firestore: \(error)\n\n\n\n")
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
     }
 }
 
@@ -169,6 +277,10 @@ extension EditProfileDisabledViewController: UIImagePickerControllerDelegate, UI
                     return
                 }
                 print("Succesfully stored photo into firebase storage with url: \(url?.absoluteString ?? "")")
+                
+                // now store to firestore userdata
+                let profilePhotoURL:String = url?.absoluteString ?? ""
+                self.storeUserInformation(profilePhotoURL: profilePhotoURL)
             }
         }
     }

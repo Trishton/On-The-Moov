@@ -10,6 +10,8 @@ import Foundation
 import FirebaseFirestore
 import FirebaseStorage
 import FirebaseAuth
+import FirebaseMessaging
+
 
 class EditProfileHelperViewController: UIViewController {
 
@@ -36,7 +38,11 @@ class EditProfileHelperViewController: UIViewController {
         
         let uid:String = getCurrentUserUID()
         updateProfilePhoto(uid: uid)
-
+        updateName()
+        updatePronouns()
+        updateYear()
+        updateBio()
+        updateOrg()
     }
     
     private func getCurrentUserUID() -> String {
@@ -78,6 +84,95 @@ class EditProfileHelperViewController: UIViewController {
         }
     }
     
+    func updateName() {
+        let docRef = database.collection("helper").document(getCurrentUserUID())
+        let field = "name"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.nameField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
+    func updatePronouns() {
+        let docRef = database.collection("helper").document(getCurrentUserUID())
+        let field = "pronouns"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.pronounsField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
+    func updateYear() {
+        let docRef = database.collection("helper").document(getCurrentUserUID())
+        let field = "year"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.yearField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
+    func updateBio() {
+        let docRef = database.collection("helper").document(getCurrentUserUID())
+        let field = "bio"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.bioField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
+    
+    func updateOrg() {
+        let docRef = database.collection("helper").document(getCurrentUserUID())
+        let field = "organization"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let property = document.get(field) as! String
+                
+                DispatchQueue.main.async {
+                    self.orgField.text = property
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
     
     // write any changes in datafields to be entered into firestore
     func writeToFirestore(text: String) {
@@ -105,11 +200,38 @@ class EditProfileHelperViewController: UIViewController {
     
     @IBAction func saveButtonPressed(_ sender: Any) {
         // write changes to firebase storage
-        // TODO: add all fields data into firestore update
-        
-        // save profile photo
-        print("SAVE BUTTON PRESSED\n\n\n\n\n\n\n\n\n")
         persistImageToStorage()
+        let controller = UIAlertController(
+            title: "Changes saved!",
+            message: "Updated profile settings",
+            preferredStyle: .alert)
+        
+        controller.addAction(UIAlertAction(title: "OK",
+                                           style: .default))
+        present(controller, animated: true)
+    }
+    
+    func storeUserInformation(profilePhotoURL:String){
+        let uid = getCurrentUserUID()
+        let fcmtoken = Messaging.messaging().fcmToken
+        let docRef = database.collection("helper").document(getCurrentUserUID())
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                let email = document.get("email") as! String
+                
+                let userData = HelperStudent(name: self.nameField.text!, org: self.orgField.text!, pronouns: self.pronounsField.text!, year: self.yearField.text!, bio: self.bioField.text!, email: email, uid: uid, fcmToken: fcmtoken!, profilePhotoURL: profilePhotoURL)
+                
+                do {
+                    try self.database.collection("helper").document(uid).setData(from:userData)
+                } catch let error {
+                    print("\n\n\nError writing user data to Firestore: \(error)\n\n\n\n")
+                }
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
     }
 }
 
@@ -192,6 +314,10 @@ extension EditProfileHelperViewController: UIImagePickerControllerDelegate, UINa
                     return
                 }
                 print("Succesfully stored photo into firebase storage with url: \(url?.absoluteString ?? "")")
+                
+                // now store to firestore userdata
+                let profilePhotoURL:String = url?.absoluteString ?? ""
+                self.storeUserInformation(profilePhotoURL: profilePhotoURL)
             }
         }
     }

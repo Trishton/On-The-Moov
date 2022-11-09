@@ -49,12 +49,15 @@ class SettingsHelperViewController: UIViewController {
         profilePhoto.layer.cornerRadius = (profilePhoto.image?.size.width)! / 2.0
         
         // update storyboard with the right settings
-        updateProfilePhoto()
         updatePushNotifications()
         updateColorBlind()
         updateFontSize()
         updateAllowTeamJoinRequests()
         updateLocationSharing()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        updateProfilePhoto()
     }
     
     private func getCurrentUserUID() -> String {

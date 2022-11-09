@@ -41,12 +41,15 @@ class SettingsDisabledViewController: UIViewController {
         profilePhoto.layer.cornerRadius = (profilePhoto.image?.size.width)! / 2.0
         
         // update storyboard with the right settings
-        updateProfilePhoto()
         updatePushNotifications()
         updateColorBlind()
         updateFontSize()
         updateAnyoneCanFindTeam()
         updateLocationSharing()
+    }
+    
+    override func viewWillAppear(_ animated: Bool) {
+        updateProfilePhoto()
     }
     
     private func getCurrentUserUID() -> String {
@@ -149,18 +152,70 @@ class SettingsDisabledViewController: UIViewController {
     }
     
     @IBAction func pushNotificationsSegmentChanged(_ sender: Any) {
+        switch pushNotificationsSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: PUSH_NOTIFICATIONS)
+        case 1:
+            userDefaults.set(OFF, forKey: PUSH_NOTIFICATIONS)
+        default:
+            userDefaults.set(ON, forKey: PUSH_NOTIFICATIONS)
+        }
+        // update storyboard with right setting
+        updatePushNotifications()
     }
     
     @IBAction func colorBlindSegmentChanged(_ sender: Any) {
+        switch colorBlindSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: COLOR_BLIND)
+        case 1:
+            userDefaults.set(OFF, forKey: COLOR_BLIND)
+        default:
+            userDefaults.set(ON, forKey: COLOR_BLIND)
+        }
+        // update storyboard with right setting
+        updateColorBlind()
     }
     
     @IBAction func fontSizeSegmentChanged(_ sender: Any) {
+        switch fontSizeSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(PX_16, forKey: FONT_SIZE)
+        case 1:
+            userDefaults.set(PX_20, forKey: FONT_SIZE)
+        case 2:
+            userDefaults.set(PX_24, forKey: FONT_SIZE)
+        default:
+            userDefaults.set(PX_16, forKey: FONT_SIZE)
+        }
+        // update storyboard with right setting
+        updateFontSize()
     }
     
     @IBAction func anyoneCanFindTeamSegmentChanged(_ sender: Any) {
+        switch anyoneCanFindTeamSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: ANYONE_CAN_FIND_TEAM)
+        case 1:
+            userDefaults.set(OFF, forKey: ANYONE_CAN_FIND_TEAM)
+        default:
+            userDefaults.set(ON, forKey: ANYONE_CAN_FIND_TEAM)
+        }
+        // update storyboard with right setting
+        updateAnyoneCanFindTeam()
     }
     
     @IBAction func locationSharingSegmentChanged(_ sender: Any) {
+        switch locationSharingSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: LOCATION_SHARING)
+        case 1:
+            userDefaults.set(OFF, forKey: LOCATION_SHARING)
+        default:
+            userDefaults.set(ON, forKey: LOCATION_SHARING)
+        }
+        // update storyboard with right setting
+        updateLocationSharing()
     }
     
     @IBAction func logoutButtonPressed(_ sender: Any) {
