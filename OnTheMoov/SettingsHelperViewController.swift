@@ -8,50 +8,18 @@
 import UIKit
 import FirebaseAuth
 
-// settings entity constants
+// settings constants
 let ALLOW_TEAM_JOIN_REQUESTS = "allowTeamJoinRequests"
 let ANYONE_CAN_FIND_TEAM = "anyoneCanFindTeam"
 let COLOR_BLIND = "colorBlind"
 let FONT_SIZE = "fontSize"
 let LOCATION_SHARING = "locationSharing"
 let PUSH_NOTIFICATIONS = "pushNotifications"
-
-class Settings {
-    var allowTeamJoinRequests:Bool? // helper view only
-    var anyoneCanFindTeam:Bool? // disabled view only
-    var colorBlind:Bool
-    var fontSize:Int32
-    var locationSharing:Bool
-    var pushNotifications:Bool
-    
-    init (allowTeamJoinRequests:Bool, anyoneCanFindTeam:Bool, colorBlind:Bool, fontSize:Int32, locationSharing:Bool, pushNotifications:Bool) {
-        self.allowTeamJoinRequests = allowTeamJoinRequests
-        self.anyoneCanFindTeam = anyoneCanFindTeam
-        self.colorBlind = colorBlind
-        self.fontSize = fontSize
-        self.locationSharing = locationSharing
-        self.pushNotifications = pushNotifications
-    }
-    
-    func setField(field:String, value:Any) {
-        switch field {
-        case ALLOW_TEAM_JOIN_REQUESTS:
-            allowTeamJoinRequests = value as? Bool
-        case ANYONE_CAN_FIND_TEAM:
-            anyoneCanFindTeam = value as? Bool
-        case COLOR_BLIND:
-            colorBlind = value as! Bool
-        case FONT_SIZE:
-            fontSize = value as! Int32
-        case LOCATION_SHARING:
-            locationSharing = value as! Bool
-        case PUSH_NOTIFICATIONS:
-            pushNotifications = value as! Bool
-        default:
-            break
-        }
-    }
-}
+let ON = "On"
+let OFF = "Off"
+let PX_16 = "16px"
+let PX_20 = "20px"
+let PX_24 = "24px"
 
 
 class SettingsHelperViewController: UIViewController {
@@ -61,27 +29,153 @@ class SettingsHelperViewController: UIViewController {
     @IBOutlet weak var fontSizeSegmentControl: UISegmentedControl!
     @IBOutlet weak var allowTeamJoinRequestsSegmentControl: UISegmentedControl!
     @IBOutlet weak var locationSharingSegmentControl: UISegmentedControl!
+    @IBOutlet weak var profilePhoto: UIImageView!
+    
+    // user defaults reference
+    let userDefaults = UserDefaults.standard
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        // update storyboard with the right settings
+        updateProfilePhoto()
+        updatePushNotifications()
+        updateColorBlind()
+        updateFontSize()
+        updateAllowTeamJoinRequests()
+        updateLocationSharing()
     }
+    
+    private func updateProfilePhoto() {
+        
+    }
+    
+    // update the push notif segment control
+    private func updatePushNotifications() {
+        let pushNotifications = userDefaults.string(forKey: PUSH_NOTIFICATIONS)
+        if pushNotifications == ON {
+            pushNotificationsSegmentControl.selectedSegmentIndex = 0
+            // do work here for notifs
+        } else if pushNotifications == OFF {
+            pushNotificationsSegmentControl.selectedSegmentIndex = 1
+        }
+    }
+    
+    // update the color blind segment control
+    private func updateColorBlind() {
+        let colorBlind = userDefaults.string(forKey: COLOR_BLIND)
+        if colorBlind == ON {
+            colorBlindSegmentControl.selectedSegmentIndex = 0
+            // do work here for notifs
+        } else if colorBlind == OFF {
+            colorBlindSegmentControl.selectedSegmentIndex = 1
+        }
+    }
+    
+    // update the font size segment control
+    private func updateFontSize() {
+        let fontSize = userDefaults.string(forKey: FONT_SIZE)
+        if fontSize == PX_16 {
+            fontSizeSegmentControl.selectedSegmentIndex = 0
+            // do work here for notifs
+        } else if fontSize == PX_20 {
+            fontSizeSegmentControl.selectedSegmentIndex = 1
+        } else if fontSize == PX_24 {
+            fontSizeSegmentControl.selectedSegmentIndex = 2
+        }
+    }
+    
+    // update the allow team join requests segment control
+    private func updateAllowTeamJoinRequests() {
+        let allowTeamJoinRequests = userDefaults.string(forKey: ALLOW_TEAM_JOIN_REQUESTS)
+        if allowTeamJoinRequests == ON {
+            allowTeamJoinRequestsSegmentControl.selectedSegmentIndex = 0
+            // do work here for notifs
+        } else if allowTeamJoinRequests == OFF {
+            allowTeamJoinRequestsSegmentControl.selectedSegmentIndex = 1
+        }
+    }
+    
+    // update the locating sharing segment control
+    private func updateLocationSharing() {
+        let locationSharing = userDefaults.string(forKey: LOCATION_SHARING)
+        if locationSharing == ON {
+            locationSharingSegmentControl.selectedSegmentIndex = 0
+            // do work here for notifs
+        } else if locationSharing == OFF {
+            locationSharingSegmentControl.selectedSegmentIndex = 1
+        }
+    }
+    
     
     @IBAction func profileSettingsButtonPressed(_ sender: Any) {
     }
     
     @IBAction func pushNotificationsSegmentChanged(_ sender: Any) {
+        switch pushNotificationsSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: PUSH_NOTIFICATIONS)
+        case 1:
+            userDefaults.set(OFF, forKey: PUSH_NOTIFICATIONS)
+        default:
+            userDefaults.set(ON, forKey: PUSH_NOTIFICATIONS)
+        }
+        // update storyboard with right setting
+        updatePushNotifications()
     }
     
     @IBAction func colorBlindSegmentChanged(_ sender: Any) {
+        switch colorBlindSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: COLOR_BLIND)
+        case 1:
+            userDefaults.set(OFF, forKey: COLOR_BLIND)
+        default:
+            userDefaults.set(ON, forKey: COLOR_BLIND)
+        }
+        // update storyboard with right setting
+        updateColorBlind()
     }
     
     @IBAction func fontSizeSegmentChanged(_ sender: Any) {
+        switch fontSizeSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(PX_16, forKey: FONT_SIZE)
+        case 1:
+            userDefaults.set(PX_20, forKey: FONT_SIZE)
+        case 2:
+            userDefaults.set(PX_24, forKey: FONT_SIZE)
+        default:
+            userDefaults.set(PX_16, forKey: FONT_SIZE)
+        }
+        // update storyboard with right setting
+        updateFontSize()
     }
     
     @IBAction func allowTeamJoinRequestsSegmentChanged(_ sender: Any) {
+        switch allowTeamJoinRequestsSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: ALLOW_TEAM_JOIN_REQUESTS)
+        case 1:
+            userDefaults.set(OFF, forKey: ALLOW_TEAM_JOIN_REQUESTS)
+        default:
+            userDefaults.set(ON, forKey: ALLOW_TEAM_JOIN_REQUESTS)
+        }
+        // update storyboard with right setting
+        updateAllowTeamJoinRequests()
     }
     
     @IBAction func locationSharingSegmentChanged(_ sender: Any) {
+        switch locationSharingSegmentControl.selectedSegmentIndex {
+        case 0:
+            userDefaults.set(ON, forKey: LOCATION_SHARING)
+        case 1:
+            userDefaults.set(OFF, forKey: LOCATION_SHARING)
+        default:
+            userDefaults.set(ON, forKey: LOCATION_SHARING)
+        }
+        // update storyboard with right setting
+        updateLocationSharing()
     }
     
     @IBAction func logoutButtonPressed(_ sender: Any) {

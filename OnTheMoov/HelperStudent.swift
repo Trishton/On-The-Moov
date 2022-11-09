@@ -20,8 +20,9 @@ struct HelperStudent: Codable {
     var uid: String
     var active_requests: [HelpRequest]
     var fcm_token: String
+    var profilePhotoURL: String
     
-    init(name: String, org: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String) {
+    init(name: String, org: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, profilePhotoURL: String) {
         self.name = name
         self.organization = org
         self.pronouns = pronouns
@@ -31,5 +32,6 @@ struct HelperStudent: Codable {
         self.uid = uid
         self.active_requests = []
         self.fcm_token = fcmToken
+        self.profilePhotoURL = profilePhotoURL
     }
 }

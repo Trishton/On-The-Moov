@@ -23,6 +23,9 @@ class EditProfileHelperViewController: UIViewController {
     // firebase database
     let database = Firestore.firestore()
     
+    // stores the URL of the uploaded firebase storage profile photo
+    var profilePhotoURL:String?
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -33,15 +36,29 @@ class EditProfileHelperViewController: UIViewController {
         profilePic.layer.borderWidth = 2
         profilePic.layer.borderColor = UIColor.lightGray.cgColor
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
+        
+        let uid:String = getCurrentUserUID()
+        updateProfilePhoto(uid: uid)
+
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        // set the fields data and profile photo data before showing screen
-        // fetched from firebase
-//        let ref2 = Storage.storage().reference(forURL: "gs://hungry-aaf15.appspot.com/Listings/Food/-MV04bNvewyGPHMYUkK9/MainImage")
-
-       // profilePic.setImage(with: ref2)
-        //let userImageURL = 
+    private func getCurrentUserUID() -> String {
+        guard let uid = Auth.auth().currentUser?.uid else {
+            print("\n\n\nCOULD NOT RETREIVE USER ID\n\n")
+            return "NO_USER_ID"
+        }
+        return uid
+    }
+    
+    // update the profile photo with user photo in cloud storage (or keep default)
+    private func updateProfilePhoto(uid:String) {
+        
+        // first check if we can fetch an existing profile photo URL from firestore user info
+        
+        
+        
+        let ref = Storage.storage().reference(withPath: uid)
+        
     }
     
     
@@ -62,6 +79,11 @@ class EditProfileHelperViewController: UIViewController {
             
             print(data)
         }
+    }
+    
+    private func getProfilePhotoURL() -> String {
+        // get the associated user profile photo url from firestore
+        return ""
     }
     
     

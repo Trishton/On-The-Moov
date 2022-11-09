@@ -20,8 +20,9 @@ struct Team: Codable{
     var uid: String
     var team: [HelperStudent]
     var fcm_token: String
+    var profilePhotoURL: String
         
-    init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String) {
+    init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, profilePhotoURL: String) {
         self.team_name = teamName
         self.name = name
         self.pronouns = pronouns
@@ -31,6 +32,7 @@ struct Team: Codable{
         self.uid = uid
         self.fcm_token = fcmToken
         self.team = []
+        self.profilePhotoURL = profilePhotoURL
     }
     
     init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, teamMemberList: [HelperStudent]) {

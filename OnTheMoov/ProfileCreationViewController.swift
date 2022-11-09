@@ -15,6 +15,8 @@ import FirebaseAuth
 import FirebaseFirestore
 import FirebaseFirestoreSwift
 import FirebaseMessaging
+import FirebaseStorage
+
 
 class ProfileCreationViewController: UIViewController {
 
@@ -30,6 +32,8 @@ class ProfileCreationViewController: UIViewController {
     @IBOutlet weak var emailField: UITextField!
     @IBOutlet weak var passwordField: UITextField!
     @IBOutlet weak var errorMessage: UILabel!
+    @IBOutlet weak var profilePhoto: UIImageView!
+    
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -47,6 +51,12 @@ class ProfileCreationViewController: UIViewController {
                 self.performSegue(withIdentifier: "RegistrationLoginSegue", sender: nil)
             }
         }
+        
+        // make profile pics circular
+        profilePhoto.layer.masksToBounds = true
+        profilePhoto.layer.borderWidth = 2
+        profilePhoto.layer.borderColor = UIColor.lightGray.cgColor
+        profilePhoto.layer.cornerRadius = (profilePhoto.image?.size.width)! / 2.0
     }
 
     // Changes studentYear to reflect selected segment
@@ -82,16 +92,19 @@ class ProfileCreationViewController: UIViewController {
             } else {
                 self.errorMessage.text = ""
             }
-            self.storeUserInformation()
+            // upload profile photo to storage
+            let profilePhotoURL:String = self.persistImageToStorage()
+            print("\n\n\n\nProfile photo URL returned from persist image to storage: \(profilePhotoURL)")
+            self.storeUserInformation(profilePhotoURL: profilePhotoURL)
         }
     }
     
-    func storeUserInformation(){
+    func storeUserInformation(profilePhotoURL:String){
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
         let fcmtoken = Messaging.messaging().fcmToken
         if (isDisabledStudent){
-            let userData = Team(teamName: self.associationField.text!, name: self.nameField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!, email: self.emailField.text!, uid: uid, fcmToken: fcmtoken!)
+            let userData = Team(teamName: self.associationField.text!, name: self.nameField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!, email: self.emailField.text!, uid: uid, fcmToken: fcmtoken!, profilePhotoURL: profilePhotoURL)
             
             do {
                 try firestore.collection("disabled").document(uid).setData(from:userData)
@@ -99,7 +112,7 @@ class ProfileCreationViewController: UIViewController {
                 print("Error writing user data to Firestore: \(error)")
             }
         } else {
-            let userData = HelperStudent(name: self.nameField.text!, org: self.associationField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!, email: self.emailField.text!, uid: uid, fcmToken: fcmtoken!)
+            let userData = HelperStudent(name: self.nameField.text!, org: self.associationField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!, email: self.emailField.text!, uid: uid, fcmToken: fcmtoken!, profilePhotoURL: profilePhotoURL)
             
             do {
                 try firestore.collection("helper").document(uid).setData(from:userData)
@@ -108,4 +121,99 @@ class ProfileCreationViewController: UIViewController {
             }
         }
     }
+    
+    @IBAction func changeProfilePhotoButtonPressed(_ sender: Any) {
+        presentPhotoActionSheet()
+    }
 }
+
+
+
+// extension for profile photo capability
+extension ProfileCreationViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
+    func presentPhotoActionSheet() {
+        let actionSheet = UIAlertController(title: "Profile Picture",
+                                            message: "How would you like to select a picture?",
+                                            preferredStyle: .actionSheet)
+        actionSheet.addAction(UIAlertAction(title: "Cancel",
+                                            style: .cancel))
+        actionSheet.addAction(UIAlertAction(title: "Take Photo",
+                                            style: .default) {
+            [weak self] _ in
+            self?.presentCamera()
+        })
+        actionSheet.addAction(UIAlertAction(title: "Choose From Gallery",
+                                            style: .default) {
+            [weak self] _ in
+            self?.presentPhotoPicker()
+        })
+        
+        // show to user now
+        present(actionSheet, animated: true)
+    }
+    
+    // let user take camera photo for profile
+    func presentCamera() {
+        let vc = UIImagePickerController()
+        vc.sourceType = .camera
+        vc.delegate = self
+        vc.allowsEditing = true  // let user crop the photo
+        present(vc, animated: true)
+    }
+    
+    // let user choose photo for profile
+    func presentPhotoPicker() {
+        let vc = UIImagePickerController()
+        vc.sourceType = .photoLibrary
+        vc.delegate = self
+        vc.allowsEditing = true  // let user crop the photo
+        present(vc, animated: true)
+    }
+    
+    func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
+        picker.dismiss(animated: true)
+    }
+    
+    func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey : Any]) {
+        picker.dismiss(animated: true)
+        guard let selectedImage = info[UIImagePickerController.InfoKey.editedImage] as? UIImage else {
+            return
+        }
+        self.profilePhoto.image = selectedImage
+    }
+    
+    // store image into firebase storage
+    func persistImageToStorage() -> String {
+        var profilePhotoURL:String = ""
+
+        guard let uid = Auth.auth().currentUser?.uid else {
+            return profilePhotoURL
+        }
+        let ref = Storage.storage().reference(withPath: uid)
+        
+        // make the profile photo into a jpeg
+        guard let imageData = self.profilePhoto.image?.jpegData(compressionQuality: 0.5) else {
+            return profilePhotoURL
+        }
+        
+        // put into storage
+        ref.putData(imageData) {
+            metadata, err in
+            if let err = err {
+                print("\n\n\n\n\nError in putting profile photo into firebase storage, \(err)\n\n\n\n")
+                return
+            }
+            ref.downloadURL {
+                url, err in
+                if let err = err {
+                    print("\n\n\n\nError in retrieving download URL, \(err)\n\n\n\n")
+                    return
+                }
+                print("\n\n\n\nSuccesfully stored photo into firebase storage with url: \(url?.absoluteString ?? "")")
+                profilePhotoURL = url?.absoluteString ?? ""
+            }
+        }
+        return profilePhotoURL
+    }
+}
+
