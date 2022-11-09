@@ -35,7 +35,7 @@ struct Team: Codable{
         self.profilePhotoURL = profilePhotoURL
     }
     
-    init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, teamMemberList: [HelperStudent]) {
+    init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, teamMemberList: [HelperStudent], profilePhotoURL: String) {
         self.team_name = teamName
         self.name = name
         self.pronouns = pronouns
@@ -45,5 +45,6 @@ struct Team: Codable{
         self.uid = uid
         self.fcm_token = fcmToken
         self.team = teamMemberList
+        self.profilePhotoURL = profilePhotoURL
     }
 }

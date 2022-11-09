@@ -16,7 +16,7 @@ class SelectedTeamDetailViewController: UIViewController {
     @IBOutlet weak var teamImage: UIImageView!
     @IBOutlet weak var teamLabel: UILabel!
     
-    let teamUID:String = ""
+    var teamUID:String = ""
     
     override func viewWillAppear(_ animated: Bool) {
         let firestore = Firestore.firestore()
@@ -62,7 +62,7 @@ class SelectedTeamDetailViewController: UIViewController {
                          }
                          new_team_list.append(user)
                          do {
-                             let teamData = Team(teamName: team.team_name, name: team.name, pronouns: team.pronouns, year: team.year, bio: team.bio, email: team.email, uid: team.uid, fcmToken: team.fcm_token, teamMemberList: new_team_list)
+                             let teamData = Team(teamName: team.team_name, name: team.name, pronouns: team.pronouns, year: team.year, bio: team.bio, email: team.email, uid: team.uid, fcmToken: team.fcm_token, teamMemberList: new_team_list, profilePhotoURL: team.profilePhotoURL)
                              try firestore.collection("disabled").document(self.teamUID).setData(from:teamData)
                          } catch let error {
                              print("Error writing user data to Firestore: \(error)")
