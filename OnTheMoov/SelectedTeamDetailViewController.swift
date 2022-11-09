@@ -10,11 +10,13 @@ import FirebaseAuth
 import FirebaseFirestore
 import FirebaseFirestoreSwift
 
-class SelectedTeamDetailViewController: UIViewController {
+var memberList: [HelperStudent] = []
+class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var teamMembers: UITableView!
     @IBOutlet weak var teamImage: UIImageView!
     @IBOutlet weak var teamLabel: UILabel!
+    let textCellIdentifier = "TextCell"
     
     var teamUID:String = ""
     
@@ -36,8 +38,41 @@ class SelectedTeamDetailViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        teamMembers.delegate = self
+        teamMembers.dataSource = self
+        if memberList.isEmpty{
+            getMembers()
+        }
         // Do any additional setup after loading the view.
+    }
+    
+    func getMembers(){
+        let firestore = Firestore.firestore()
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let userRef = firestore.collection("helper").document(uid)
+        let teamRef = firestore.collection("disabled").document(teamUID)
+
+        teamRef.getDocument(as: Team.self) { result in
+         switch result {
+            case .success(let team):
+             print("Team: \(team)")
+             userRef.getDocument(as: HelperStudent.self) { result in
+                 switch result {
+                     case .success(let user):
+                         for member in team.team {
+                             memberList.append(member)
+                             self.teamMembers.reloadData()
+                         }
+                     case .failure(let error):
+                         print("Error decoding user: \(error)")
+                 }
+             }
+
+             
+            case .failure(let error):
+                print("Error decoding team: \(error)")
+            }
+        }
     }
     
     @IBAction func viewProfile(_ sender: Any) {
@@ -77,5 +112,24 @@ class SelectedTeamDetailViewController: UIViewController {
                 print("Error decoding team: \(error)")
             }
         }
+    }
+    
+    // Count
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return memberList.count
+    }
+    
+    // Cell selection
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = teamMembers.dequeueReusableCell(withIdentifier: textCellIdentifier, for: indexPath as IndexPath)
+        let row = indexPath.row
+        let name = memberList[row].name
+        cell.textLabel?.text = name
+        return cell
+    }
+    
+    // Post selection animation
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        teamMembers.deselectRow(at: indexPath, animated: true)
     }
 }

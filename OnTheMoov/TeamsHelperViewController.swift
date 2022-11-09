@@ -20,7 +20,6 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        self.availableTeams.reloadData()
     }
     
     override func viewDidLoad() {
@@ -28,7 +27,10 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         availableTeams.delegate = self
         availableTeams.dataSource = self
         self.myTeam.setTitle("No team yet, join a team below", for: .normal)
-        getAllTeams()
+        if teamList.isEmpty{
+            getAllTeams()
+        }
+        
         // Do any additional setup after loading the view.
     }
     
@@ -55,8 +57,8 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
                 for document in querySnapshot!.documents {
                     let data = document.data()
                     let uid = data["uid"] as? String ?? ""
-                    let userRef = firestore.collection("disabled").document(uid)
-                    userRef.getDocument(as: Team.self) { result in
+                    let teamRef = firestore.collection("disabled").document(uid)
+                    teamRef.getDocument(as: Team.self) { result in
                          switch result {
                             case .success(let team):
                                 teamList.append(team)
