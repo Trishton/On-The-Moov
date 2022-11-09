@@ -70,7 +70,7 @@ class CreateRequestDetailedViewController: UIViewController {
                             new_request_list.append(newRequest)
                             print(new_request_list)
                             do {
-                                let helperData = HelperStudent(name: member.name, org: member.organization, pronouns: member.pronouns, year: member.year, bio: member.bio, email: member.email, uid: member.uid, fcmToken: member.fcm_token, requestList: new_request_list, profilePhotoURL: member.profilePhotoURL)
+                                let helperData = HelperStudent(name: member.name, org: member.organization, pronouns: member.pronouns, year: member.year, bio: member.bio, email: member.email, uid: member.uid, fcmToken: member.fcm_token, requestList: new_request_list, profilePhotoURL: member.profilePhotoURL, myTeam: member.myTeam!)
                                 try firestore.collection("helper").document(member.uid).setData(from:helperData)
                             } catch let error {
                                 print("Error writing user data to Firestore: \(error)")

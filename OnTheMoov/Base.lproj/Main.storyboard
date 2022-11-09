@@ -1887,7 +1887,7 @@
             <objects>
                 <viewController id="N2d-qm-ZwV" customClass="ProfileDisabledViewController" customModule="OnTheMoov" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="L8j-Aj-5F1">
-                        <rect key="frame" x="0.0" y="0.0" width="390" height="787"/>
+                        <rect key="frame" x="0.0" y="0.0" width="390" height="844"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="ProfileImageIcon" translatesAutoresizingMaskIntoConstraints="NO" id="gkM-RF-MQK">
@@ -1922,13 +1922,6 @@
                                 <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Accomodations Needed:" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="hgL-28-642">
-                                <rect key="frame" x="16" y="575" width="277" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" name="HelveticaNeue-Bold" family="Helvetica Neue" pointSize="17"/>
-                                <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="PronounsLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4b0-2N-x8n">
                                 <rect key="frame" x="138" y="355" width="114" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -1950,13 +1943,6 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="AccomLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="xef-yb-JTr">
-                                <rect key="frame" x="148" y="604" width="94" height="21"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                            </label>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="ProfileNameLabel" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="zS7-ah-zLw">
                                 <rect key="frame" x="128" y="296" width="135" height="21"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -1970,10 +1956,9 @@
                     </view>
                     <navigationItem key="navigationItem" id="NLm-eY-qBj"/>
                     <connections>
-                        <outlet property="accomLabel" destination="xef-yb-JTr" id="anh-g7-MX8"/>
                         <outlet property="bioLabel" destination="Yje-VY-KfF" id="Pg3-W5-X6x"/>
                         <outlet property="nameLabel" destination="zS7-ah-zLw" id="owo-cw-qFW"/>
-                        <outlet property="profilePicture" destination="gkM-RF-MQK" id="eYy-uW-wwY"/>
+                        <outlet property="profilePic" destination="gkM-RF-MQK" id="mnq-Or-8cx"/>
                         <outlet property="pronounsLabel" destination="4b0-2N-x8n" id="zoQ-Hc-o9d"/>
                         <outlet property="yearLabel" destination="RGF-no-eeb" id="inq-pK-Irm"/>
                     </connections>
@@ -2078,10 +2063,6 @@
                                         </fragment>
                                     </attributedString>
                                 </buttonConfiguration>
-                                <connections>
-                                    <action selector="viewProfile:" destination="ABo-Sd-j3t" eventType="touchUpInside" id="Jnz-RH-bBH"/>
-                                    <segue destination="N2d-qm-ZwV" kind="show" id="sbb-O6-5Gq"/>
-                                </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="upR-3t-SSO">
                                 <rect key="frame" x="145" y="373" width="102" height="35"/>
@@ -2640,12 +2621,12 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vbg-hT-31J">
-                                <rect key="frame" x="134" y="175" width="122" height="100"/>
+                                <rect key="frame" x="47" y="175" width="292" height="100"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
                                 <buttonConfiguration key="configuration" style="plain" title="Button"/>
                                 <connections>
-                                    <segue destination="EAu-Y2-Qk3" kind="show" id="7g4-rg-yLu"/>
+                                    <action selector="teamButton:" destination="tSf-2j-22K" eventType="touchUpInside" id="uLo-Op-aqN"/>
                                 </connections>
                             </button>
                         </subviews>
@@ -2656,6 +2637,7 @@
                     <connections>
                         <outlet property="availableTeams" destination="vAY-vT-K2N" id="jWT-n1-mIZ"/>
                         <outlet property="myTeam" destination="Vbg-hT-31J" id="MCg-hc-WeS"/>
+                        <segue destination="EAu-Y2-Qk3" kind="show" identifier="MyTeamSegue" id="92K-lS-3uk"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="auS-z1-cTM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2805,7 +2787,7 @@
                                     </attributedString>
                                 </buttonConfiguration>
                                 <connections>
-                                    <action selector="viewProfile:" destination="EAu-Y2-Qk3" eventType="touchUpInside" id="wOh-IY-Ks3"/>
+                                    <segue destination="N2d-qm-ZwV" kind="show" identifier="DisabledProfileSegue" id="Jn6-WS-SAj"/>
                                 </connections>
                             </button>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="zlg-Qf-hPI">
@@ -2955,8 +2937,8 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="7g4-rg-yLu"/>
-        <segue reference="55j-OF-dHR"/>
+        <segue reference="jaB-oA-b7F"/>
+        <segue reference="E0S-Ag-uLw"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="OnTheMoovLogo" width="568" height="523"/>

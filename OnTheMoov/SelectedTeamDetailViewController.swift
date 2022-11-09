@@ -75,9 +75,6 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         }
     }
     
-    @IBAction func viewProfile(_ sender: Any) {
-    }
-    
     @IBAction func joinTeam(_ sender: Any) {
         let firestore = Firestore.firestore()
         guard let uid = Auth.auth().currentUser?.uid else { return }
@@ -102,6 +99,7 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
                          } catch let error {
                              print("Error writing user data to Firestore: \(error)")
                          }
+                     firestore.collection("helper").document(uid).updateData(["myTeam": self.teamUID])
                      case .failure(let error):
                          print("Error decoding user: \(error)")
                  }
@@ -132,4 +130,16 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         teamMembers.deselectRow(at: indexPath, animated: true)
     }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "HelperProfileSegue",
+            let nextVC = segue.destination as? ProfileHelperViewController,
+           let idx = teamMembers.indexPathForSelectedRow?.row {
+            nextVC.userUID = memberList[idx].uid
+        } else if segue.identifier == "DisabledProfileSegue",
+                  let nextVC = segue.destination as? ProfileDisabledViewController{
+                  nextVC.teamUID = teamUID
+        }
+    }
+    
 }
