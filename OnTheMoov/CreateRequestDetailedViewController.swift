@@ -54,17 +54,32 @@ class CreateRequestDetailedViewController: UIViewController {
         let userRef = firestore.collection("disabled").document(uid)
         
         userRef.getDocument(as: Team.self) { result in
-         switch result {
+            switch result {
             case .success(let team):
                 print("Team: \(team)")
-             for member in team.team {
-                 var new_list = []
-                 for request in member.active_requests {
-                     new_list.append(request)
-                 }
-                 new_list.append(newRequest)
-                 firestore.collection("helper").document(member.uid).updateData(["active_requests" : new_list])
-             }
+                for member in team.team {
+                    
+                    var new_request_list:[HelpRequest] = []
+                    let userRef = firestore.collection("helper").document(member.uid)
+                    userRef.getDocument(as: HelperStudent.self) { result in
+                        switch result {
+                        case .success(let helper):
+                            for request in helper.active_requests {
+                                new_request_list.append(request)
+                            }
+                            new_request_list.append(newRequest)
+                            print(new_request_list)
+                            do {
+                                let helperData = HelperStudent(name: member.name, org: member.organization, pronouns: member.pronouns, year: member.year, bio: member.bio, email: member.email, uid: member.uid, fcmToken: member.fcm_token, requestList: new_request_list, profilePhotoURL: member.profilePhotoURL)
+                                try firestore.collection("helper").document(member.uid).setData(from:helperData)
+                            } catch let error {
+                                print("Error writing user data to Firestore: \(error)")
+                            }
+                        case .failure(let error):
+                            print("Error decoding user: \(error)")
+                        }
+                    }
+                }
             case .failure(let error):
                 print("Error decoding team: \(error)")
             }

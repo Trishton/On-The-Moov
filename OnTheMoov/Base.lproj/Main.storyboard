@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
     <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -556,14 +556,14 @@
                                     <segue destination="16L-gX-87L" kind="show" id="0AQ-D9-00f"/>
                                 </connections>
                             </button>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" image="OnTheMoovLogo_White" translatesAutoresizingMaskIntoConstraints="NO" id="E7t-Fg-KMn">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="OnTheMoovLogo_White" translatesAutoresizingMaskIntoConstraints="NO" id="E7t-Fg-KMn">
                                 <rect key="frame" x="105" y="91" width="180" height="100"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="180" id="eP2-Xs-Zyx"/>
                                     <constraint firstAttribute="height" constant="100" id="iZI-gU-dGd"/>
                                 </constraints>
                             </imageView>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Where would you like to go?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5j6-Nt-gfa">
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Where would you like to go?" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5j6-Nt-gfa">
                                 <rect key="frame" x="70" y="199" width="250" height="22"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="250" id="Tff-99-9zc"/>
@@ -584,8 +584,8 @@
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" image="temp_map" translatesAutoresizingMaskIntoConstraints="NO" id="T7b-mb-Pf9">
                                 <rect key="frame" x="105" y="259" width="180" height="180"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="180" id="Y0g-gP-25d"/>
-                                    <constraint firstAttribute="width" constant="180" id="dqB-19-G8Z"/>
+                                    <constraint firstAttribute="height" constant="150" id="Y0g-gP-25d"/>
+                                    <constraint firstAttribute="width" constant="150" id="dqB-19-G8Z"/>
                                 </constraints>
                             </imageView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Meetup location:" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="yDN-sV-V3i">
@@ -664,7 +664,7 @@
                         <viewLayoutGuide key="safeArea" id="kCI-IL-tZ8"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
-                            <constraint firstItem="E7t-Fg-KMn" firstAttribute="top" secondItem="kCI-IL-tZ8" secondAttribute="top" constant="25" id="0bx-0M-iSD"/>
+                            <constraint firstItem="E7t-Fg-KMn" firstAttribute="top" secondItem="kCI-IL-tZ8" secondAttribute="top" id="0bx-0M-iSD"/>
                             <constraint firstItem="4uY-3N-qLT" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" constant="-75" id="365-y1-ceh"/>
                             <constraint firstItem="N24-7R-GUE" firstAttribute="top" secondItem="flq-wU-6yf" secondAttribute="bottom" constant="8" symbolic="YES" id="5Uk-Wb-3g8"/>
                             <constraint firstItem="flq-wU-6yf" firstAttribute="top" secondItem="yDN-sV-V3i" secondAttribute="bottom" constant="10" id="E8l-DQ-4tt"/>
@@ -673,7 +673,7 @@
                             <constraint firstItem="Otj-Tj-xmP" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="NLf-mK-VdT"/>
                             <constraint firstItem="4uY-3N-qLT" firstAttribute="top" secondItem="vEH-jJ-S6o" secondAttribute="bottom" constant="8" symbolic="YES" id="WpD-Ic-KMI"/>
                             <constraint firstItem="vEH-jJ-S6o" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="XWU-Qg-X2j"/>
-                            <constraint firstItem="Otj-Tj-xmP" firstAttribute="top" secondItem="5j6-Nt-gfa" secondAttribute="bottom" constant="30" id="Z3y-jP-Q8t"/>
+                            <constraint firstItem="Otj-Tj-xmP" firstAttribute="top" secondItem="5j6-Nt-gfa" secondAttribute="bottom" constant="15" id="Z3y-jP-Q8t"/>
                             <constraint firstItem="KSd-jd-LjQ" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="Z9o-tv-DKD"/>
                             <constraint firstItem="5j6-Nt-gfa" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="ZgR-5o-3CX"/>
                             <constraint firstItem="6Gd-xD-NYj" firstAttribute="top" secondItem="4uY-3N-qLT" secondAttribute="bottom" constant="8" symbolic="YES" id="bEx-ht-e06"/>
@@ -686,7 +686,7 @@
                             <constraint firstItem="dup-UZ-lky" firstAttribute="top" secondItem="6Gd-xD-NYj" secondAttribute="bottom" constant="20" id="mhB-RT-b0a"/>
                             <constraint firstItem="5j6-Nt-gfa" firstAttribute="top" secondItem="E7t-Fg-KMn" secondAttribute="bottom" constant="8" symbolic="YES" id="tLc-c4-Dhj"/>
                             <constraint firstItem="vEH-jJ-S6o" firstAttribute="top" secondItem="PF3-tj-wem" secondAttribute="bottom" constant="10" id="tjB-WL-NeH"/>
-                            <constraint firstItem="yDN-sV-V3i" firstAttribute="top" secondItem="T7b-mb-Pf9" secondAttribute="bottom" constant="20" id="vWY-sM-8n6"/>
+                            <constraint firstItem="yDN-sV-V3i" firstAttribute="top" secondItem="T7b-mb-Pf9" secondAttribute="bottom" constant="10" id="vWY-sM-8n6"/>
                             <constraint firstItem="6Gd-xD-NYj" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="wUz-gP-Y4M"/>
                             <constraint firstItem="PF3-tj-wem" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" constant="-75" id="wbJ-vo-eqY"/>
                             <constraint firstItem="flq-wU-6yf" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="zEV-Jv-yeC"/>

@@ -34,4 +34,18 @@ struct HelperStudent: Codable {
         self.fcm_token = fcmToken
         self.profilePhotoURL = profilePhotoURL
     }
+    
+    init(name: String, org: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, requestList:[HelpRequest], profilePhotoURL: String) {
+        self.name = name
+        self.organization = org
+        self.pronouns = pronouns
+        self.year = year
+        self.bio = bio
+        self.email = email
+        self.uid = uid
+        self.fcm_token = fcmToken
+        self.active_requests = requestList
+        self.profilePhotoURL = profilePhotoURL
+    }
+
 }
