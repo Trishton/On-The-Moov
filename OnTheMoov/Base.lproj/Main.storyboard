@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
     <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -1607,6 +1607,7 @@
                                 <buttonConfiguration key="configuration" style="plain" title="Profile Settings   &gt;"/>
                                 <connections>
                                     <action selector="profileSettingsButtonPressed:" destination="Rmy-l1-Aay" eventType="touchUpInside" id="6mf-ft-Zfo"/>
+                                    <segue destination="z7L-Pt-j9g" kind="show" id="PpQ-QA-bba"/>
                                 </connections>
                             </button>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Push Notifications" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="z1Z-rb-RiF">
@@ -1750,6 +1751,7 @@
                         <outlet property="colorBlindSegmentControl" destination="5GK-Cg-fkK" id="013-WI-l4u"/>
                         <outlet property="fontSizeSegmentControl" destination="CyH-py-FT4" id="BCF-UT-bK4"/>
                         <outlet property="locationSharingSegmentControl" destination="hMC-J9-mMI" id="NSS-EI-Xd7"/>
+                        <outlet property="profilePhoto" destination="Hg7-F8-rvK" id="LCb-LQ-aSa"/>
                         <outlet property="pushNotificationsSegmentControl" destination="Nls-RN-NFu" id="Meq-n7-DzD"/>
                     </connections>
                 </viewController>
@@ -1866,6 +1868,7 @@
                         <viewLayoutGuide key="safeArea" id="x1C-JL-zOl"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     </view>
+                    <navigationItem key="navigationItem" id="Zau-h2-ecp"/>
                     <connections>
                         <outlet property="accomField" destination="17v-iY-eNt" id="Mk7-hF-fH3"/>
                         <outlet property="bioField" destination="PmC-XT-ORo" id="lLb-kt-b6o"/>

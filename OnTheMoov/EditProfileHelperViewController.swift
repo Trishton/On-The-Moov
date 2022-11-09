@@ -23,9 +23,6 @@ class EditProfileHelperViewController: UIViewController {
     // firebase database
     let database = Firestore.firestore()
     
-    // stores the URL of the uploaded firebase storage profile photo
-    var profilePhotoURL:String?
-    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -100,12 +97,6 @@ class EditProfileHelperViewController: UIViewController {
             print(data)
         }
     }
-    
-    private func getProfilePhotoURL() -> String {
-        // get the associated user profile photo url from firestore
-        return ""
-    }
-    
     
     // change users profile photo (camera and gallery)
     @IBAction func changePhoto(_ sender: Any) {
