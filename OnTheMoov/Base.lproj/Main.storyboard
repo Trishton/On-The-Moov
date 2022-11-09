@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
     <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
@@ -531,6 +531,7 @@
                         <outlet property="pronounsField" destination="Nxn-bV-2c5" id="Xfp-bw-4Ee"/>
                         <outlet property="yearCtrl" destination="r70-R4-WB0" id="R0M-Dj-ZWf"/>
                         <segue destination="eg6-qI-xn5" kind="presentation" identifier="RegistrationLoginSegue" modalPresentationStyle="fullScreen" id="55j-OF-dHR"/>
+                        <segue destination="NUD-3f-vnX" kind="presentation" identifier="RegistrationDisabledSegue" modalPresentationStyle="fullScreen" id="UDc-BX-CgK"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="EX2-0q-njL" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2938,7 +2939,8 @@
     </scenes>
     <inferredMetricsTieBreakers>
         <segue reference="jaB-oA-b7F"/>
-        <segue reference="E0S-Ag-uLw"/>
+        <segue reference="UDc-BX-CgK"/>
+        <segue reference="55j-OF-dHR"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="OnTheMoovLogo" width="568" height="523"/>
