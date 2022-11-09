@@ -85,6 +85,9 @@ class ProfileCreationViewController: UIViewController {
             errorMessage.text = "Please enter your email and password."
             return
         }
+        
+        
+        // create auth user now
         Auth.auth().createUser(withEmail: emailField.text!, password: passwordField.text!) {
             authResult, error in
             if let error = error as NSError? {
@@ -92,10 +95,8 @@ class ProfileCreationViewController: UIViewController {
             } else {
                 self.errorMessage.text = ""
             }
-            // upload profile photo to storage
-            let profilePhotoURL:String = self.persistImageToStorage()
-            print("\n\n\n\nProfile photo URL returned from persist image to storage: \(profilePhotoURL)")
-            self.storeUserInformation(profilePhotoURL: profilePhotoURL)
+            // upload profile photo to storage and upload user info
+            self.persistImageToStorage()
         }
     }
     
@@ -109,7 +110,7 @@ class ProfileCreationViewController: UIViewController {
             do {
                 try firestore.collection("disabled").document(uid).setData(from:userData)
             } catch let error {
-                print("Error writing user data to Firestore: \(error)")
+                print("\n\n\n\nError writing user data to Firestore: \(error)\n\n\n\n")
             }
         } else {
             let userData = HelperStudent(name: self.nameField.text!, org: self.associationField.text!, pronouns: self.pronounsField.text!, year: self.studentYear, bio: self.bioField.text!, email: self.emailField.text!, uid: uid, fcmToken: fcmtoken!, profilePhotoURL: profilePhotoURL)
@@ -117,7 +118,7 @@ class ProfileCreationViewController: UIViewController {
             do {
                 try firestore.collection("helper").document(uid).setData(from:userData)
             } catch let error {
-                print("Error writing user data to Firestore: \(error)")
+                print("\n\n\nError writing user data to Firestore: \(error)\n\n\n\n")
             }
         }
     }
@@ -183,20 +184,17 @@ extension ProfileCreationViewController: UIImagePickerControllerDelegate, UINavi
     }
     
     // store image into firebase storage
-    func persistImageToStorage() -> String {
-        var profilePhotoURL:String = ""
-
+    func persistImageToStorage() {
         guard let uid = Auth.auth().currentUser?.uid else {
-            return profilePhotoURL
+            return
         }
         let ref = Storage.storage().reference(withPath: uid)
         
         // make the profile photo into a jpeg
         guard let imageData = self.profilePhoto.image?.jpegData(compressionQuality: 0.5) else {
-            return profilePhotoURL
+            return
         }
         
-        // put into storage
         ref.putData(imageData) {
             metadata, err in
             if let err = err {
@@ -209,11 +207,13 @@ extension ProfileCreationViewController: UIImagePickerControllerDelegate, UINavi
                     print("\n\n\n\nError in retrieving download URL, \(err)\n\n\n\n")
                     return
                 }
-                print("\n\n\n\nSuccesfully stored photo into firebase storage with url: \(url?.absoluteString ?? "")")
-                profilePhotoURL = url?.absoluteString ?? ""
+                print("\n\n\n\nSuccesfully stored photo into firebase storage with url: \(url?.absoluteString ?? "")\n\n\n\n")
+                
+                // now store to firestore userdata
+                let profilePhotoURL:String = url?.absoluteString ?? ""
+                self.storeUserInformation(profilePhotoURL: profilePhotoURL)
             }
         }
-        return profilePhotoURL
     }
 }
 

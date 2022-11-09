@@ -7,6 +7,8 @@
 
 import UIKit
 import FirebaseAuth
+import FirebaseFirestore
+
 
 // settings constants
 let ALLOW_TEAM_JOIN_REQUESTS = "allowTeamJoinRequests"
@@ -34,8 +36,17 @@ class SettingsHelperViewController: UIViewController {
     // user defaults reference
     let userDefaults = UserDefaults.standard
     
+    // firestore
+    let database = Firestore.firestore()
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        // make profile pics circular
+        profilePhoto.layer.masksToBounds = true
+        profilePhoto.layer.borderWidth = 2
+        profilePhoto.layer.borderColor = UIColor.lightGray.cgColor
+        profilePhoto.layer.cornerRadius = (profilePhoto.image?.size.width)! / 2.0
         
         // update storyboard with the right settings
         updateProfilePhoto()
@@ -46,8 +57,42 @@ class SettingsHelperViewController: UIViewController {
         updateLocationSharing()
     }
     
+    private func getCurrentUserUID() -> String {
+        guard let uid = Auth.auth().currentUser?.uid else {
+            print("\n\n\nCOULD NOT RETREIVE USER ID\n\n")
+            return "NO_USER_ID"
+        }
+        return uid
+    }
+    
     private func updateProfilePhoto() {
+        // get the photo url of this user
+        let docRef = database.collection("helper").document(getCurrentUserUID())
+        let field = "profilePhotoURL"
         
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                // get the photo url from firestore
+                let profilePhotoURL = document.get(field) as! String
+                print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
+                guard let url = URL(string: profilePhotoURL) else { return }
+                
+                // download profile photo from firestorage and display to image view
+                let task = URLSession.shared.dataTask(with: url) {
+                    data, _, err in
+                    guard let data = data, err == nil else { return }
+                    
+                    DispatchQueue.main.async {
+                        let image = UIImage(data: data)
+                        self.profilePhoto.image = image
+                    }
+                }
+                task.resume()
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
     }
     
     // update the push notif segment control
