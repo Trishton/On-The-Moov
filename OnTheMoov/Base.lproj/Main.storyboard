@@ -2625,10 +2625,13 @@
                                 <nil key="highlightedColor"/>
                             </label>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Vbg-hT-31J">
-                                <rect key="frame" x="47" y="175" width="292" height="100"/>
+                                <rect key="frame" x="49" y="224" width="292" height="100"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Button"/>
+                                <buttonConfiguration key="configuration" style="filled" title="Button" cornerStyle="large">
+                                    <color key="baseForegroundColor" red="0.80000000000000004" green="0.40000000000000002" blue="0.0" alpha="1" colorSpace="calibratedRGB"/>
+                                    <color key="baseBackgroundColor" red="0.94901961089999998" green="0.74901962280000001" blue="0.50196081400000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                </buttonConfiguration>
                                 <connections>
                                     <action selector="teamButton:" destination="tSf-2j-22K" eventType="touchUpInside" id="uLo-Op-aqN"/>
                                 </connections>
@@ -2933,7 +2936,7 @@
         </scene>
     </scenes>
     <inferredMetricsTieBreakers>
-        <segue reference="jaB-oA-b7F"/>
+        <segue reference="92K-lS-3uk"/>
         <segue reference="30m-dF-2Q4"/>
         <segue reference="5LS-xm-Tjd"/>
         <segue reference="TcL-FH-b2T"/>

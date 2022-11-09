@@ -57,9 +57,11 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         userRef.getDocument(as: HelperStudent.self) { result in
              switch result {
                 case .success(let helper):
-                 if let _ = helper.myTeam {
+                 if let teamUID = helper.myTeam, teamUID != "" {
                      self.myTeam.setTitle("View My Team", for: .normal)
                      self.myTeamId = helper.myTeam!
+                 } else {
+                     self.myTeam.setTitle("No team yet, join a team below", for: .normal)
                  }
                 case .failure(let error):
                     print("Error decoding team: \(error)")
