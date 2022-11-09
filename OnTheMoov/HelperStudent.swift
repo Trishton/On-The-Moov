@@ -12,6 +12,7 @@
 
 struct HelperStudent: Codable {
     var name: String
+    var myTeam: String?
     var organization: String
     var pronouns: String
     var year: String
@@ -33,9 +34,10 @@ struct HelperStudent: Codable {
         self.active_requests = []
         self.fcm_token = fcmToken
         self.profilePhotoURL = profilePhotoURL
+        self.myTeam = nil
     }
     
-    init(name: String, org: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, requestList:[HelpRequest], profilePhotoURL: String) {
+    init(name: String, org: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, requestList:[HelpRequest], profilePhotoURL: String, myTeam: String) {
         self.name = name
         self.organization = org
         self.pronouns = pronouns
@@ -46,6 +48,7 @@ struct HelperStudent: Codable {
         self.fcm_token = fcmToken
         self.active_requests = requestList
         self.profilePhotoURL = profilePhotoURL
+        self.myTeam = myTeam
     }
 
 }

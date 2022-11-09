@@ -6,30 +6,41 @@
 //
 
 import UIKit
+import FirebaseAuth
+import FirebaseFirestore
+import FirebaseFirestoreSwift
 
 class ProfileDisabledViewController: UIViewController {
 
+    
     @IBOutlet weak var profilePic: UIImageView!
-    @IBOutlet weak var accomLabel: UILabel!
     @IBOutlet weak var bioLabel: UILabel!
     @IBOutlet weak var yearLabel: UILabel!
     @IBOutlet weak var pronounsLabel: UILabel!
     @IBOutlet weak var nameLabel: UILabel!
+    
+    var teamUID:String = ""
     override func viewDidLoad() {
         super.viewDidLoad()
-
+        getUserInfo()
         // Do any additional setup after loading the view.
     }
     
 
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    func getUserInfo(){
+        let firestore = Firestore.firestore()
+        let teamRef = firestore.collection("disabled").document(teamUID)
+        teamRef.getDocument(as: Team.self) { result in
+            switch result {
+            case .success(let user):
+                self.nameLabel.text = user.name
+                self.pronounsLabel.text = user.pronouns
+                self.yearLabel.text = user.year
+                self.bioLabel.text = user.bio
+            case .failure(let error):
+                print("Error decoding user: \(error)")
+            }
+        }
     }
-    */
 
 }

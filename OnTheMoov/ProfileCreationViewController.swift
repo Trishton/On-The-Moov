@@ -18,7 +18,7 @@ import FirebaseMessaging
 import FirebaseStorage
 
 
-class ProfileCreationViewController: UIViewController {
+class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
 
     var isDisabledStudent = false
     var studentYear = "First"
@@ -44,6 +44,14 @@ class ProfileCreationViewController: UIViewController {
     }
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        // remove keyboard when tapping
+        nameField.delegate = self
+        associationField.delegate = self
+        pronounsField.delegate = self
+        bioField.delegate = self
+        emailField.delegate = self
+        passwordField.delegate = self
 
         Auth.auth().addStateDidChangeListener() {
             auth, user in
@@ -63,7 +71,16 @@ class ProfileCreationViewController: UIViewController {
         profilePhoto.layer.borderColor = UIColor.lightGray.cgColor
         profilePhoto.layer.cornerRadius = (profilePhoto.image?.size.width)! / 2.0
     }
-
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
+    
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        self.view.endEditing(true)
+    }
+    
     // Changes studentYear to reflect selected segment
     @IBAction func onYearSegmentChanged(_ sender: Any) {
         switch yearCtrl.selectedSegmentIndex {

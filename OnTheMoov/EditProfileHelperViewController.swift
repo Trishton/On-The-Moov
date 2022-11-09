@@ -13,7 +13,7 @@ import FirebaseAuth
 import FirebaseMessaging
 
 
-class EditProfileHelperViewController: UIViewController {
+class EditProfileHelperViewController: UIViewController, UITextFieldDelegate {
 
     @IBOutlet weak var bioField: UITextField!
     @IBOutlet weak var orgField: UITextField!
@@ -29,6 +29,11 @@ class EditProfileHelperViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        bioField.delegate = self
+        orgField.delegate = self
+        yearField.delegate = self
+        pronounsField.delegate = self
+        nameField.delegate = self
         
         // make profile pics circular
         profilePic.layer.masksToBounds = true
@@ -43,6 +48,15 @@ class EditProfileHelperViewController: UIViewController {
         updateYear()
         updateBio()
         updateOrg()
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
+    
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        self.view.endEditing(true)
     }
     
     private func getCurrentUserUID() -> String {

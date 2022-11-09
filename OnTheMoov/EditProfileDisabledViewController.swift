@@ -14,7 +14,7 @@ import FirebaseMessaging
 
 
 
-class EditProfileDisabledViewController: UIViewController {
+class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
     
     @IBOutlet weak var yearField: UITextField!
     @IBOutlet weak var accomField: UITextField!
@@ -30,6 +30,11 @@ class EditProfileDisabledViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        yearField.delegate = self
+        accomField.delegate = self
+        bioField.delegate = self
+        pronounsField.delegate = self
+        nameField.delegate = self
         
         // make profile pics circular
         profilePic.layer.masksToBounds = true
@@ -43,6 +48,15 @@ class EditProfileDisabledViewController: UIViewController {
         updatePronouns()
         updateYear()
         updateBio()
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
+    
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        self.view.endEditing(true)
     }
     
     private func getCurrentUserUID() -> String {

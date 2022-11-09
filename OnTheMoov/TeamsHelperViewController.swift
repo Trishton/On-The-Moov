@@ -17,9 +17,11 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     @IBOutlet weak var myTeam: UIButton!
     
     let textCellIdentifier2 = "TextCell2"
+    var myTeamId = ""
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        getMyTeam()
     }
     
     override func viewDidLoad() {
@@ -30,25 +32,45 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         if teamList.isEmpty{
             getAllTeams()
         }
-        
         // Do any additional setup after loading the view.
+    }
+    
+    @IBAction func teamButton(_ sender: Any) {
+        if myTeam.titleLabel?.text == "No team yet, join a team below" {
+            let controller = UIAlertController(
+                title: "You are not in a team",
+                message: "Browse the teams below to join one",
+                preferredStyle: .alert)
+            
+            controller.addAction(UIAlertAction(title: "OK", style: .default))
+            present(controller, animated: true)
+        } else {
+            performSegue(withIdentifier: "MyTeamSegue", sender: nil)
+        }
+    }
+    
+    func getMyTeam(){
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let firestore = Firestore.firestore()
+        let userRef = firestore.collection("helper").document(uid)
+        // Get my team
+        userRef.getDocument(as: HelperStudent.self) { result in
+             switch result {
+                case .success(let helper):
+                 if let _ = helper.myTeam {
+                     self.myTeam.setTitle("View My Team", for: .normal)
+                     self.myTeamId = helper.myTeam!
+                 }
+                case .failure(let error):
+                    print("Error decoding team: \(error)")
+            }
+        }
     }
     
     func getAllTeams(){
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
         let userRef = firestore.collection("disabled").document(uid)
-        // Get my team
-        userRef.getDocument { (document, error) in
-            if let document = document, document.exists {
-                let data = document.data()
-                let team_name = data!["team_name"] as? String ?? ""
-                self.myTeam.setTitle(team_name, for: .normal)
-            } else {
-                print("Document does not exist")
-            }
-        }
-        
         // Get all available teams
         firestore.collection("disabled").getDocuments() { (querySnapshot, err) in
             if let err = err {
@@ -96,6 +118,9 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
             let nextVC = segue.destination as? SelectedTeamDetailViewController,
            let idx = availableTeams.indexPathForSelectedRow?.row {
             nextVC.teamUID = teamList[idx].uid
+        } else if segue.identifier == "MyTeamSegue",
+                  let nextVC = segue.destination as? SelectedTeamDetailViewController{
+            nextVC.teamUID = myTeamId
         }
     }
 }

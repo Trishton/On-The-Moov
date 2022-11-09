@@ -9,7 +9,7 @@ import UIKit
 import FirebaseFirestore
 import FirebaseAuth
 
-class CreateRequestDetailedViewController: UIViewController {
+class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate {
 
     @IBOutlet weak var requestTypeSeg: UISegmentedControl!
     @IBOutlet weak var dropoffTime: UITextField!
@@ -23,6 +23,18 @@ class CreateRequestDetailedViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        dropoffTime.delegate = self
+        dropoffLoc.delegate = self
+        meetupLoc.delegate = self
+    }
+    
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
+    
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        self.view.endEditing(true)
     }
     
     @IBAction func onReqSegmentChanged(_ sender:Any) {
@@ -70,7 +82,7 @@ class CreateRequestDetailedViewController: UIViewController {
                             new_request_list.append(newRequest)
                             print(new_request_list)
                             do {
-                                let helperData = HelperStudent(name: member.name, org: member.organization, pronouns: member.pronouns, year: member.year, bio: member.bio, email: member.email, uid: member.uid, fcmToken: member.fcm_token, requestList: new_request_list, profilePhotoURL: member.profilePhotoURL)
+                                let helperData = HelperStudent(name: member.name, org: member.organization, pronouns: member.pronouns, year: member.year, bio: member.bio, email: member.email, uid: member.uid, fcmToken: member.fcm_token, requestList: new_request_list, profilePhotoURL: member.profilePhotoURL, myTeam: member.myTeam!)
                                 try firestore.collection("helper").document(member.uid).setData(from:helperData)
                             } catch let error {
                                 print("Error writing user data to Firestore: \(error)")
