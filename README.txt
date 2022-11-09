@@ -1,25 +1,30 @@
 Contributions:
-David Tang (30%)
-• Majority of the Login path setup with Firebase
-• Team detailed view
-• Disabled Student Help Request Screen path
-• Setup and merging of Storyboards with a demo-able user path
+David Tang (25%)
+• Help request creation implementation and storage into Firestore
+• Push notification setup for help request reception (incomplete)
+• Joining teams functionality
+• Setup for teams and helper users within Firestore
 
-Alisha Rawal (25%)
-• Login and Registration Screens
-• Data Structure design for Teams and StudentHelpers
+Alisha Rawal (20%)
+• UI color and font
+• Storyboard updates
 
 Trishton Chang (25%)
-• Home Screens
-• Teams Tab Screens
-• Helper Request Acceptance Screens
+• Updated all teams tab tableviews
+• Created segues for each member of a team to their profile
+• Passed information through segues for team profile and disabled profiles
 
-Josh Cho (20%)
-• Settings Screens
-• Profile Editing Screens
+Josh Cho (30%)
+• Stored user profile settings into Firestore, dynamically displays changes in-app
+• Added support for profile photo changes using gallery/camera, stored into Cloud Storage
+• Settings stored into user defaults
+• Keyboard dismissal for every text field entry
 • Profile Detailed View Screens
 
 Deviations:
-• Login path is functional in this phase for the purposes of demo, initially was planned that no screens were functional.
-• Additional buttons temporarily added in this phase for viewing screens that are otherwise not yet accessible (e.g. "See disabled student team tab"), will be removed in Beta.
+• Settings (non-user profile) are not functional but stored into user defaults. Color-blind and font-size changes were out of scope for this release due to mass UI overhaul.
+• Push notifications cloud function almost complete, missing the function on Firebase backend to send notification to other users.
+• UI overhaul added to this phase as some team members had time to implement this.
+• For this release, we limited users to only joining one team at a time for simplicity.
+
 
