@@ -10,7 +10,6 @@ import FirebaseAuth
 import FirebaseFirestore
 import FirebaseFirestoreSwift
 
-var memberList: [HelperStudent] = []
 class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var teamMembers: UITableView!
@@ -19,6 +18,7 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     let textCellIdentifier = "TextCell"
     
     var teamUID:String = ""
+    var memberList: [HelperStudent] = []
     
     override func viewWillAppear(_ animated: Bool) {
         let firestore = Firestore.firestore()
@@ -33,16 +33,19 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
                 print("Error decoding team: \(error)")
             }
         }
+        memberList = []
+        if memberList.isEmpty{
+            getMembers()
+        }
+        self.teamMembers.reloadData()
     }
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        var memberList: [HelperStudent] = []
         teamMembers.delegate = self
         teamMembers.dataSource = self
-        if memberList.isEmpty{
-            getMembers()
-        }
         // Do any additional setup after loading the view.
     }
     
@@ -60,7 +63,7 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
                  switch result {
                      case .success(let user):
                          for member in team.team {
-                             memberList.append(member)
+                             self.memberList.append(member)
                              self.teamMembers.reloadData()
                          }
                      case .failure(let error):

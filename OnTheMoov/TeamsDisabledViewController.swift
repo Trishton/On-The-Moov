@@ -28,15 +28,13 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
          switch result {
             case .success(let team):
              self.teamLabel.text = team.team_name
-//             teamImage.setImage(team.)
-             
             case .failure(let error):
                 print("Error decoding team: \(error)")
             }
         }
+        memberList = []
         if memberList.isEmpty{
             getMembers()
-            print(memberList)
         }
         teamMembers.reloadData()
     }
@@ -57,9 +55,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
          switch result {
             case .success(let team):
              print("Team: \(team)")
-             
              for member in team.team {
-                 print(member)
                  self.memberList.append(member)
                  self.teamMembers.reloadData()
              }
