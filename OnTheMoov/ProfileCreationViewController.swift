@@ -48,7 +48,12 @@ class ProfileCreationViewController: UIViewController {
         Auth.auth().addStateDidChangeListener() {
             auth, user in
             if user != nil {
-                self.performSegue(withIdentifier: "RegistrationLoginSegue", sender: nil)
+                if(self.isDisabledStudent) {
+                    self.performSegue(withIdentifier: "RegistrationDisabledSegue", sender: nil)
+                } else {
+                    self.performSegue(withIdentifier: "RegistrationLoginSegue", sender: nil)
+                }
+                
             }
         }
         
