@@ -221,7 +221,7 @@ class SettingsDisabledViewController: UIViewController {
     @IBAction func logoutButtonPressed(_ sender: Any) {
         do {
             try Auth.auth().signOut()
-            self.dismiss(animated: true)
+            performSegue(withIdentifier: "DisabledLogoutSegue", sender: nil)
         } catch {
             print("Sign out error")
         }

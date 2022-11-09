@@ -18,6 +18,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
     @IBOutlet weak var currentLoc: UIImageView!
     
     var requestType = "Escort"
+    var teamName = ""
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -69,6 +70,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
             switch result {
             case .success(let team):
                 print("Team: \(team)")
+                self.teamName = team.team_name
                 for member in team.team {
                     
                     var new_request_list:[HelpRequest] = []
@@ -82,7 +84,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
                             new_request_list.append(newRequest)
                             print(new_request_list)
                             do {
-                                let helperData = HelperStudent(name: member.name, org: member.organization, pronouns: member.pronouns, year: member.year, bio: member.bio, email: member.email, uid: member.uid, fcmToken: member.fcm_token, requestList: new_request_list, profilePhotoURL: member.profilePhotoURL, myTeam: member.myTeam!)
+                                let helperData = HelperStudent(name: member.name, org: member.organization, pronouns: member.pronouns, year: member.year, bio: member.bio, email: member.email, uid: member.uid, fcmToken: member.fcm_token, requestList: new_request_list, profilePhotoURL: member.profilePhotoURL, myTeam: member.myTeam ?? "")
                                 try firestore.collection("helper").document(member.uid).setData(from:helperData)
                             } catch let error {
                                 print("Error writing user data to Firestore: \(error)")
@@ -95,6 +97,27 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
             case .failure(let error):
                 print("Error decoding team: \(error)")
             }
+        }
+        performSegue(withIdentifier: "CreateRequestSegue", sender: nil)
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "CreateRequestSegue" {
+            let nextVC = segue.destination as! RequestDisabledViewController
+            
+            guard let dTime = dropoffTime.text,
+                  let dLoc = dropoffLoc.text,
+                  let mLoc = meetupLoc.text,
+                  !dTime.isEmpty && !dLoc.isEmpty &&
+                  !mLoc.isEmpty else {
+                return
+            }
+            nextVC.tName = teamName
+            nextVC.meetup = mLoc
+            nextVC.dest = dLoc
+            nextVC.time = dTime
+            nextVC.status = "Pending"
+            
         }
     }
 }

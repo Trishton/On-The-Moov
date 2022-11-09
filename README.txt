@@ -24,6 +24,7 @@ Josh Cho (30%)
 Deviations:
 • Settings (non-user profile) are not functional but stored into user defaults. Color-blind and font-size changes were out of scope for this release due to mass UI overhaul.
 • Push notifications cloud function almost complete, missing the function on Firebase backend to send notification to other users.
+• Request retrieval and detailed request view display delayed to Final to be implemented with Confirm Received Request and Confirm Help Received functionality.
 • UI overhaul added to this phase as some team members had time to implement this.
 • For this release, we limited users to only joining one team at a time for simplicity.
 

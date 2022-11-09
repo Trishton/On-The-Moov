@@ -15,10 +15,25 @@ class RequestDisabledViewController: UIViewController {
     @IBOutlet weak var meetupLoc: UILabel!
     @IBOutlet weak var pictureLoad: UIActivityIndicatorView!
     @IBOutlet weak var statusLabel: UILabel!
+    
+    var tName:String = ""
+    var time:String = ""
+    var dest:String = ""
+    var meetup:String = ""
+    var status:String = ""
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        
+        teamName.text = tName
+        timeLabel.text = time
+        destLoc.text = dest
+        meetupLoc.text = meetup
+        statusLabel.text = status
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
     }
     
 
