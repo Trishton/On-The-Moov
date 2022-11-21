@@ -11,12 +11,15 @@ class RequestDisabledViewController: UIViewController {
 
     @IBOutlet weak var teamName: UILabel!
     @IBOutlet weak var timeLabel: UILabel!
+    @IBOutlet weak var submitTimeLabel: UILabel!
     @IBOutlet weak var destLoc: UILabel!
     @IBOutlet weak var meetupLoc: UILabel!
     @IBOutlet weak var pictureLoad: UIActivityIndicatorView!
     @IBOutlet weak var statusLabel: UILabel!
     
+
     var tName:String = ""
+    var reqTime:String = ""
     var time:String = ""
     var dest:String = ""
     var meetup:String = ""
@@ -27,6 +30,7 @@ class RequestDisabledViewController: UIViewController {
         
         teamName.text = tName
         timeLabel.text = time
+        submitTimeLabel.text = reqTime
         destLoc.text = dest
         meetupLoc.text = meetup
         statusLabel.text = status

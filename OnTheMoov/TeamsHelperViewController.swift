@@ -29,10 +29,8 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         availableTeams.delegate = self
         availableTeams.dataSource = self
         self.myTeam.setTitle("No team yet, join a team below", for: .normal)
-        if teamList.isEmpty{
-            getAllTeams()
-        }
-        // Do any additional setup after loading the view.
+        teamList = []
+        getAllTeams()
     }
     
     @IBAction func teamButton(_ sender: Any) {
@@ -57,9 +55,9 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         userRef.getDocument(as: HelperStudent.self) { result in
              switch result {
                 case .success(let helper):
-                 if let teamUID = helper.myTeam, teamUID != "" {
+                 if let teamUID = helper.my_team, teamUID != "" {
                      self.myTeam.setTitle("View My Team", for: .normal)
-                     self.myTeamId = helper.myTeam!
+                     self.myTeamId = helper.my_team!
                  } else {
                      self.myTeam.setTitle("No team yet, join a team below", for: .normal)
                  }

@@ -15,6 +15,7 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     @IBOutlet weak var teamMembers: UITableView!
     @IBOutlet weak var teamImage: UIImageView!
     @IBOutlet weak var teamLabel: UILabel!
+    @IBOutlet weak var joinTeamButton: UIButton!
     let textCellIdentifier = "TextCell"
     
     var teamUID:String = ""
@@ -23,10 +24,16 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     override func viewWillAppear(_ animated: Bool) {
         let firestore = Firestore.firestore()
         let userRef = firestore.collection("disabled").document(teamUID)
+        guard let uid = Auth.auth().currentUser?.uid else { return }
         userRef.getDocument(as: Team.self) { result in
          switch result {
             case .success(let team):
              self.teamLabel.text = team.team_name
+             print("TEAM.TEAM: ", team.team)
+             print("UID: ", uid)
+             if team.team.contains(uid) {
+                 self.joinTeamButton.isHidden = true
+             }
 //             teamImage.setImage(team.)
              
             case .failure(let error):
@@ -34,16 +41,13 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
             }
         }
         memberList = []
-        if memberList.isEmpty{
-            getMembers()
-        }
+        getMembers()
         self.teamMembers.reloadData()
     }
     
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        var memberList: [HelperStudent] = []
         teamMembers.delegate = self
         teamMembers.dataSource = self
         // Do any additional setup after loading the view.
@@ -51,26 +55,26 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     
     func getMembers(){
         let firestore = Firestore.firestore()
-        guard let uid = Auth.auth().currentUser?.uid else { return }
-        let userRef = firestore.collection("helper").document(uid)
         let teamRef = firestore.collection("disabled").document(teamUID)
 
         teamRef.getDocument(as: Team.self) { result in
          switch result {
             case .success(let team):
              print("Team: \(team)")
-             userRef.getDocument(as: HelperStudent.self) { result in
-                 switch result {
-                     case .success(let user):
-                         for member in team.team {
+             if !team.team.isEmpty {
+                 let teamQuery = firestore.collection("helper").whereField("uid", in: team.team)
+                 teamQuery.getDocuments() { (querySnapshot, err) in
+                     if let err = err {
+                         print("Error getting documents: \(err)")
+                     } else {
+                         for document in querySnapshot!.documents {
+                             let member = HelperStudent(snapshot: document)
                              self.memberList.append(member)
                              self.teamMembers.reloadData()
                          }
-                     case .failure(let error):
-                         print("Error decoding user: \(error)")
+                     }
                  }
              }
-
              
             case .failure(let error):
                 print("Error decoding team: \(error)")
@@ -88,25 +92,8 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
          switch result {
             case .success(let team):
              print("Team: \(team)")
-             userRef.getDocument(as: HelperStudent.self) { result in
-                 switch result {
-                     case .success(let user):
-                     var new_team_list:[HelperStudent] = []
-                         for member in team.team {
-                             new_team_list.append(member)
-                         }
-                         new_team_list.append(user)
-                         do {
-                             let teamData = Team(teamName: team.team_name, name: team.name, pronouns: team.pronouns, year: team.year, bio: team.bio, email: team.email, uid: team.uid, fcmToken: team.fcm_token, teamMemberList: new_team_list, profilePhotoURL: team.profilePhotoURL)
-                             try firestore.collection("disabled").document(self.teamUID).setData(from:teamData)
-                         } catch let error {
-                             print("Error writing user data to Firestore: \(error)")
-                         }
-                     firestore.collection("helper").document(uid).updateData(["myTeam": self.teamUID])
-                     case .failure(let error):
-                         print("Error decoding user: \(error)")
-                 }
-             }
+             teamRef.updateData(["team": FieldValue.arrayUnion([uid])])
+             userRef.updateData(["my_team": self.teamUID])
 
              
             case .failure(let error):

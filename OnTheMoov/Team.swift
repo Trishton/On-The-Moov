@@ -10,6 +10,8 @@
 //  Created by David Tang on 10/18/22.
 //
 
+import FirebaseFirestore
+
 struct Team: Codable{
     var team_name: String
     var name: String
@@ -18,8 +20,9 @@ struct Team: Codable{
     var bio: String
     var email: String
     var uid: String
-    var team: [HelperStudent]
+    var team: [String]
     var fcm_token: String
+    var active_request: String?
     var profilePhotoURL: String
         
     init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, profilePhotoURL: String) {
@@ -32,19 +35,23 @@ struct Team: Codable{
         self.uid = uid
         self.fcm_token = fcmToken
         self.team = []
+        self.active_request = nil
         self.profilePhotoURL = profilePhotoURL
     }
     
-    init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, teamMemberList: [HelperStudent], profilePhotoURL: String) {
-        self.team_name = teamName
-        self.name = name
-        self.pronouns = pronouns
-        self.year = year
-        self.bio = bio
-        self.email = email
-        self.uid = uid
-        self.fcm_token = fcmToken
-        self.team = teamMemberList
-        self.profilePhotoURL = profilePhotoURL
+    init(snapshot: QueryDocumentSnapshot) {
+        let snapshotValue = snapshot.data()
+        self.team_name = snapshotValue["team_name"] as! String
+        self.name = snapshotValue["name"] as! String
+        self.pronouns = snapshotValue["pronouns"] as! String
+        self.year = snapshotValue["year"] as! String
+        self.bio = snapshotValue["bio"] as! String
+        self.email = snapshotValue["email"] as! String
+        self.uid = snapshotValue["uid"] as! String
+        self.fcm_token = snapshotValue["fcm_token"] as! String
+        self.team = snapshotValue["team"] as! [String]
+        self.active_request = snapshotValue["active_request"] as? String
+        self.profilePhotoURL = snapshotValue["profilePhotoURL"] as! String
     }
+    
 }

@@ -55,11 +55,19 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
          switch result {
             case .success(let team):
              print("Team: \(team)")
-             for member in team.team {
-                 self.memberList.append(member)
-                 self.teamMembers.reloadData()
+             if(!team.team.isEmpty) {
+                 let teamQuery = firestore.collection("helper").whereField("uid", in: team.team)
+                 teamQuery.getDocuments() { (querySnapshot, err) in
+                     if let err = err {
+                         print("Error getting documents: \(err)")
+                     } else {
+                         for document in querySnapshot!.documents {
+                             let member = HelperStudent(snapshot: document)
+                             self.memberList.append(member)
+                         }
+                     }
+                 }
              }
-
              
             case .failure(let error):
                 print("Error decoding team: \(error)")

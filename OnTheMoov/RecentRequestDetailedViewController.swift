@@ -9,12 +9,29 @@ import UIKit
 
 class RecentRequestDetailedViewController: UIViewController {
 
-    @IBOutlet var toLabel: UIView!
     @IBOutlet weak var fromLabel: UILabel!
+    @IBOutlet weak var toLabel: UILabel!
     @IBOutlet weak var disabledPronouns: UILabel!
     @IBOutlet weak var requestType: UILabel!
-    @IBOutlet weak var disabledName: UILabel!
+    @IBOutlet weak var studentName: UILabel!
     @IBOutlet weak var picture: UIImageView!
+    @IBOutlet weak var meetupTimeLabel: UILabel!
+    @IBOutlet weak var dropoffTimeLabel: UILabel!
+    
+    var request:HelpRequest? = nil
+    
+    override func viewWillAppear(_ animated: Bool) {
+        guard let helpReq = request else {
+            return
+        }
+        
+        fromLabel.text = helpReq.meetupLoc
+        toLabel.text = helpReq.dropoffLoc
+        disabledPronouns.text = helpReq.requestType
+//        meetupTimeLabel.text = helpReq.
+    }
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 

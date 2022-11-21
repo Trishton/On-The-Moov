@@ -5,18 +5,46 @@
 //  Created by David Tang on 11/3/22.
 //
 
+import FirebaseFirestore
+
 class HelpRequest: Codable {
     var requestType: String
     var dropoffTime: String
+    var requestedTime: String
     var dropoffLoc: String
     var meetupLoc: String
+    var teamName: String
+    var requestedBy: String
+    var acceptedBy: String?
     var status: String
+    var uid: String?
     
-    init(reqType: String, doTime: String, doLoc: String, muLoc: String) {
+    init(reqType: String, doTime: String, reqTime: String, doLoc: String, muLoc: String, requester: String, team: String) {
         self.requestType = reqType
         self.dropoffTime = doTime
+        self.requestedTime = reqTime
         self.dropoffLoc = doLoc
         self.meetupLoc = muLoc
+        self.teamName = team
+        self.requestedBy = requester
         self.status = "Pending"
+    }
+    
+    init(snapshot: QueryDocumentSnapshot) {
+        let snapshotValue = snapshot.data()
+        self.requestType = snapshotValue["requestType"] as! String
+        self.dropoffTime = snapshotValue["dropoffTime"] as! String
+        self.requestedTime = snapshotValue["requestedTime"] as! String
+        self.dropoffLoc = snapshotValue["dropoffLoc"] as! String
+        self.meetupLoc = snapshotValue["meetupLoc"] as! String
+        self.teamName = snapshotValue["testName"] as! String
+        self.requestedBy = snapshotValue["requestedBy"] as! String
+        self.status = snapshotValue["status"] as! String
+        self.uid = snapshotValue["uid"] as? String
+        self.acceptedBy = snapshotValue["acceptedBy"] as? String
+    }
+    
+    func setUID(uid: String) {
+        self.uid = uid
     }
 }
