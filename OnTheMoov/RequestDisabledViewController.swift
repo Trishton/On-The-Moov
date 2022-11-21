@@ -18,37 +18,23 @@ class RequestDisabledViewController: UIViewController {
     @IBOutlet weak var statusLabel: UILabel!
     
 
-    var tName:String = ""
-    var reqTime:String = ""
-    var time:String = ""
-    var dest:String = ""
-    var meetup:String = ""
-    var status:String = ""
+    var helpRequest: HelpRequest? = nil
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        
-        teamName.text = tName
-        timeLabel.text = time
-        submitTimeLabel.text = reqTime
-        destLoc.text = dest
-        meetupLoc.text = meetup
-        statusLabel.text = status
+        guard let helpReq = helpRequest else {
+            return
+        }
+        teamName.text = helpReq.teamName
+        timeLabel.text = helpReq.dropoffTime
+        submitTimeLabel.text = helpReq.requestedTime
+        destLoc.text = helpReq.dropoffLoc
+        meetupLoc.text = helpReq.meetupLoc
+        statusLabel.text = helpReq.status
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
     }
-    
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
 
 }

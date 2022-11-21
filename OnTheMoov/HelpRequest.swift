@@ -15,11 +15,15 @@ class HelpRequest: Codable {
     var meetupLoc: String
     var teamName: String
     var requestedBy: String
+    var requestedUID: String
+    var reqPronouns: String
     var acceptedBy: String?
+    var acceptedUID: String?
     var status: String
+    var completionTime: String?
     var uid: String?
     
-    init(reqType: String, doTime: String, reqTime: String, doLoc: String, muLoc: String, requester: String, team: String) {
+    init(reqType: String, doTime: String, reqTime: String, doLoc: String, muLoc: String, requester: String, requesterUID:String, pronouns: String, team: String) {
         self.requestType = reqType
         self.dropoffTime = doTime
         self.requestedTime = reqTime
@@ -27,6 +31,8 @@ class HelpRequest: Codable {
         self.meetupLoc = muLoc
         self.teamName = team
         self.requestedBy = requester
+        self.requestedUID = requesterUID
+        self.reqPronouns = pronouns
         self.status = "Pending"
     }
     
@@ -39,9 +45,13 @@ class HelpRequest: Codable {
         self.meetupLoc = snapshotValue["meetupLoc"] as! String
         self.teamName = snapshotValue["testName"] as! String
         self.requestedBy = snapshotValue["requestedBy"] as! String
+        self.requestedUID = snapshotValue["requestedUID"] as! String
+        self.reqPronouns = snapshotValue["reqPronouns"] as! String
         self.status = snapshotValue["status"] as! String
         self.uid = snapshotValue["uid"] as? String
         self.acceptedBy = snapshotValue["acceptedBy"] as? String
+        self.acceptedUID = snapshotValue["acceptedUID"] as? String
+        self.completionTime = snapshotValue["completionTime"] as? String
     }
     
     func setUID(uid: String) {

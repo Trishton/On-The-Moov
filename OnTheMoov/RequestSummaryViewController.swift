@@ -14,6 +14,9 @@ class RequestSummaryViewController: UIViewController {
     @IBOutlet weak var helpedLabel: UILabel!
     @IBOutlet weak var timeCompletedLabel: UILabel!
     @IBOutlet weak var photo: UIImageView!
+    
+    var helpRequest: HelpRequest? = nil
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 

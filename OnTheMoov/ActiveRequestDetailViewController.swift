@@ -6,32 +6,91 @@
 //
 
 import UIKit
+import FirebaseAuth
+import FirebaseFirestore
 
 class ActiveRequestDetailViewController: UIViewController {
-
-    @IBOutlet var accomLabel: UIView!
-    @IBOutlet weak var yearLabel: UILabel!
-    @IBOutlet var pronounsLabel: UIView!
-    @IBOutlet weak var nameLabel: UILabel!
     @IBOutlet weak var photo: UIImageView!
     @IBOutlet weak var directionsView: UIImageView!
+    @IBOutlet weak var nameLabel: UILabel!
+    @IBOutlet weak var pronounsLabel: UILabel!
+    @IBOutlet weak var typeLabel: UILabel!
+    @IBOutlet weak var fromLabel: UILabel!
+    @IBOutlet weak var toLabel: UILabel!
+    @IBOutlet weak var dropoffLabel: UILabel!
+    
+    var helpRequest: HelpRequest? = nil
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        guard let helpReq = helpRequest else {
+            return
+        }
+        
+        nameLabel.text = helpReq.requestedBy
+        pronounsLabel.text = helpReq.reqPronouns
+        typeLabel.text = helpReq.requestType
+        fromLabel.text = helpReq.meetupLoc
+        toLabel.text = helpReq.dropoffLoc
+        dropoffLabel.text = helpReq.dropoffTime
+    }
+    
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
     }
     
-
+    func formatTime(date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.timeStyle = .short
+        formatter.dateStyle = .none
+        return formatter.string(from: date)
+    }
+    
     @IBAction func completeButton(_ sender: Any) {
+        guard let helpReq = helpRequest else {
+            return
+        }
+        let firestore = Firestore.firestore()
+        let batch = firestore.batch()
+        
+        
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let userRef = firestore.collection("helper").document(uid)
+        let requesterRef = firestore.collection("disabled").document(helpReq.requestedUID)
+        let requestRef = firestore.collection("requests").document(helpReq.uid!)
+        
+        let currentTime = Date()
+        
+        batch.updateData(["status": "Complete", "completionTime": formatTime(date:currentTime)], forDocument: requestRef)
+        batch.updateData([
+            "active_request": FieldValue.delete()], forDocument: userRef)
+        batch.updateData([
+            "active_request": FieldValue.delete()], forDocument: requesterRef)
+        batch.updateData(["completed_requests": FieldValue.arrayUnion([helpReq.uid!])], forDocument: userRef)
+        batch.updateData(["completed_requests": FieldValue.arrayUnion([helpReq.uid!])], forDocument: requesterRef)
+        
+        batch.commit() { err in
+            if let err = err {
+                print("Error writing batch \(err)")
+            } else {
+                print("Batch write succeeded.")
+            }
+        }
+        
+        performSegue(withIdentifier: "CompleteRequestSegue", sender: helpReq)
     }
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
+    
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        if segue.identifier == "CompleteRequestSegue" {
+            let nextVC = segue.destination as! RequestSummaryViewController
+            let request = sender as! HelpRequest
+
+            nextVC.helpRequest = request
+        }
     }
-    */
 
 }

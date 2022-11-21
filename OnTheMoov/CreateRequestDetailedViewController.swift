@@ -88,7 +88,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
             case .success(let team):
                 print("Team: \(team)")
                 let currentDateTime = Date()
-                let newRequest = HelpRequest(reqType: self.requestType, doTime: dTime, reqTime: self.formatTime(date:currentDateTime), doLoc: dLoc, muLoc: mLoc, requester: team.name, team: team.team_name)
+                let newRequest = HelpRequest(reqType: self.requestType, doTime: dTime, reqTime: self.formatTime(date:currentDateTime), doLoc: dLoc, muLoc: mLoc, requester: team.name, requesterUID: team.uid, pronouns: team.pronouns, team: team.team_name)
                 var newRequestRef: DocumentReference? = nil
                 do {
                     newRequestRef = try self.firestore.collection("requests").addDocument(from: newRequest)
@@ -115,12 +115,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         if segue.identifier == "CreateRequestSegue" {
             let nextVC = segue.destination as! RequestDisabledViewController
             let request = sender as! HelpRequest
-            nextVC.tName = request.teamName
-            nextVC.meetup = request.meetupLoc
-            nextVC.dest = request.dropoffLoc
-            nextVC.time = request.dropoffTime
-            nextVC.reqTime = request.requestedTime
-            nextVC.status = request.status
+            nextVC.helpRequest = request
             
         }
     }

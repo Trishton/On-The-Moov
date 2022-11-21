@@ -23,6 +23,7 @@ struct Team: Codable{
     var team: [String]
     var fcm_token: String
     var active_request: String?
+    var completed_requests: [String]?
     var profilePhotoURL: String
         
     init(teamName: String, name: String, pronouns: String, year: String, bio: String, email:String, uid: String, fcmToken: String, profilePhotoURL: String) {
@@ -51,6 +52,7 @@ struct Team: Codable{
         self.fcm_token = snapshotValue["fcm_token"] as! String
         self.team = snapshotValue["team"] as! [String]
         self.active_request = snapshotValue["active_request"] as? String
+        self.completed_requests = snapshotValue["completed_requests"] as? [String]
         self.profilePhotoURL = snapshotValue["profilePhotoURL"] as! String
     }
     

@@ -6,6 +6,8 @@
 //
 
 import UIKit
+import FirebaseAuth
+import FirebaseFirestore
 
 class RecentRequestDetailedViewController: UIViewController {
 
@@ -15,7 +17,7 @@ class RecentRequestDetailedViewController: UIViewController {
     @IBOutlet weak var requestType: UILabel!
     @IBOutlet weak var studentName: UILabel!
     @IBOutlet weak var picture: UIImageView!
-    @IBOutlet weak var meetupTimeLabel: UILabel!
+    @IBOutlet weak var requestedTimeLabel: UILabel!
     @IBOutlet weak var dropoffTimeLabel: UILabel!
     
     var request:HelpRequest? = nil
@@ -27,8 +29,11 @@ class RecentRequestDetailedViewController: UIViewController {
         
         fromLabel.text = helpReq.meetupLoc
         toLabel.text = helpReq.dropoffLoc
-        disabledPronouns.text = helpReq.requestType
-//        meetupTimeLabel.text = helpReq.
+        disabledPronouns.text = helpReq.reqPronouns
+        requestedTimeLabel.text = helpReq.requestedTime
+        studentName.text = helpReq.requestedBy
+        requestType.text = helpReq.requestType
+        dropoffTimeLabel.text = helpReq.dropoffTime
     }
     
     
@@ -42,15 +47,33 @@ class RecentRequestDetailedViewController: UIViewController {
     }
     
     @IBAction func yesButton(_ sender: Any) {
+        guard let helpReq = request else {
+            return
+        }
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        
+        let firestore = Firestore.firestore()
+        
+        let userRef = firestore.collection("helper").document(uid)
+        userRef.getDocument(as: HelperStudent.self) { result in
+            switch result {
+            case .success(let helper):
+                let reqRef = firestore.collection("requests").document(helpReq.uid!)
+                reqRef.updateData(["status": "Accepted", "acceptedBy": helper.name, "acceptedUID": uid])
+            case .failure(let error):
+                print("Error decoding user: \(error)")
+            }
+        }
+        performSegue(withIdentifier: "AcceptRequestSegue", sender: helpReq)
     }
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
+    
+    
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+        if segue.identifier == "AcceptRequestSegue" {
+            let nextVC = segue.destination as! ActiveRequestDetailViewController
+            let request = sender as! HelpRequest
+            nextVC.helpRequest = request
+        }
     }
-    */
 
 }
