@@ -82,6 +82,8 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         // add request
         guard let uid = Auth.auth().currentUser?.uid else { return }
         
+        let batch = firestore.batch()
+        
         let userRef = firestore.collection("disabled").document(uid)
         userRef.getDocument(as: Team.self) { result in
             switch result {
@@ -95,11 +97,18 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
                     let newRequestId = newRequestRef!.documentID
                     for member in team.team {
                         let memberRef = self.firestore.collection("helper").document(member)
-                        memberRef.updateData(["active_request": newRequestId])
+                        batch.updateData(["active_request": newRequestId], forDocument: memberRef)
                     }
-                    userRef.updateData(["active_request": newRequestId])
-                    newRequestRef?.updateData(["uid": newRequestId])
+                    batch.updateData(["active_request": newRequestId], forDocument: userRef)
+                    batch.updateData(["uid": newRequestId], forDocument: newRequestRef!)
                     newRequest.setUID(uid: uid)
+                    batch.commit() { err in
+                        if let err = err {
+                            print("Error writing batch \(err)")
+                        } else {
+                            print("Batch write succeeded.")
+                        }
+                    }
                     self.performSegue(withIdentifier: "CreateRequestSegue", sender: newRequest)
                 } catch let err {
                     print("Error adding document: \(err)")

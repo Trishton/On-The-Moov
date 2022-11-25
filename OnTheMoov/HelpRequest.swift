@@ -18,6 +18,7 @@ class HelpRequest: Codable {
     var requestedUID: String
     var reqPronouns: String
     var acceptedBy: String?
+    var accPronouns: String?
     var acceptedUID: String?
     var status: String
     var completionTime: String?
@@ -36,20 +37,22 @@ class HelpRequest: Codable {
         self.status = "Pending"
     }
     
-    init(snapshot: QueryDocumentSnapshot) {
-        let snapshotValue = snapshot.data()
+    init(snapshot: DocumentSnapshot) {
+        let snapshotValue = snapshot.data()!
         self.requestType = snapshotValue["requestType"] as! String
         self.dropoffTime = snapshotValue["dropoffTime"] as! String
         self.requestedTime = snapshotValue["requestedTime"] as! String
         self.dropoffLoc = snapshotValue["dropoffLoc"] as! String
         self.meetupLoc = snapshotValue["meetupLoc"] as! String
-        self.teamName = snapshotValue["testName"] as! String
+        self.teamName = snapshotValue["teamName"] as! String
         self.requestedBy = snapshotValue["requestedBy"] as! String
         self.requestedUID = snapshotValue["requestedUID"] as! String
         self.reqPronouns = snapshotValue["reqPronouns"] as! String
         self.status = snapshotValue["status"] as! String
         self.uid = snapshotValue["uid"] as? String
         self.acceptedBy = snapshotValue["acceptedBy"] as? String
+        self.accPronouns =
+            snapshotValue["accPronouns"] as? String
         self.acceptedUID = snapshotValue["acceptedUID"] as? String
         self.completionTime = snapshotValue["completionTime"] as? String
     }

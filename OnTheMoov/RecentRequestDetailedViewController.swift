@@ -20,10 +20,10 @@ class RecentRequestDetailedViewController: UIViewController {
     @IBOutlet weak var requestedTimeLabel: UILabel!
     @IBOutlet weak var dropoffTimeLabel: UILabel!
     
-    var request:HelpRequest? = nil
+    var helpRequest:HelpRequest? = nil
     
     override func viewWillAppear(_ animated: Bool) {
-        guard let helpReq = request else {
+        guard let helpReq = helpRequest else {
             return
         }
         
@@ -47,7 +47,7 @@ class RecentRequestDetailedViewController: UIViewController {
     }
     
     @IBAction func yesButton(_ sender: Any) {
-        guard let helpReq = request else {
+        guard let helpReq = helpRequest else {
             return
         }
         guard let uid = Auth.auth().currentUser?.uid else { return }
@@ -59,7 +59,21 @@ class RecentRequestDetailedViewController: UIViewController {
             switch result {
             case .success(let helper):
                 let reqRef = firestore.collection("requests").document(helpReq.uid!)
-                reqRef.updateData(["status": "Accepted", "acceptedBy": helper.name, "acceptedUID": uid])
+                reqRef.updateData(["status": "Accepted", "acceptedBy": helper.name, "accPronouns": helper.pronouns, "acceptedUID": uid])
+                let teamRef = firestore.collection("disabled").document(helper.my_team!)
+                teamRef.getDocument(as: Team.self) { result in
+                    switch result {
+                    case .success(let team):
+                        for member in team.team {
+                            if member != uid {
+                                let memberRef = firestore.collection("helper").document(member)
+                                memberRef.updateData(["active_request": FieldValue.delete()])
+                            }
+                        }
+                    case .failure(let error):
+                        print("Error decoding user: \(error)")
+                    }
+                }
             case .failure(let error):
                 print("Error decoding user: \(error)")
             }

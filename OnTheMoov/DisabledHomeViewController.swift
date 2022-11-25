@@ -59,7 +59,34 @@ class DisabledHomeViewController: UIViewController {
             controller.addAction(UIAlertAction(title: "OK", style: .default))
             present(controller, animated: true)
         } else {
-            performSegue(withIdentifier: "DetailedRequestSegue", sender: nil)
+            let helpReqRef = firestore.collection("requests").document(request_uid!)
+            helpReqRef.getDocument(as: HelpRequest.self) { result in
+                switch result {
+                case .success(let request):
+                    if request.status == "Pending" {
+                        self.performSegue(withIdentifier: "DetailedRequestSegue", sender: request)
+                    } else if request.status == "Accepted" {
+                        self.performSegue(withIdentifier: "AcceptedRequestSegue", sender: request)
+                    } else {
+                        print("Error illegal status of request: \(request.status)")
+                    }
+
+                case .failure(let error):
+                    print("Error decoding team: \(error)")
+                }
+            }
+        }
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "DetailedRequestSegue" {
+            let nextVC = segue.destination as! RequestDisabledViewController
+            let request = sender as! HelpRequest
+            nextVC.helpRequest = request
+        } else if segue.identifier == "AcceptedRequestSegue" {
+            let nextVC = segue.destination as! RequestAcceptedDisabledViewController
+            let request = sender as! HelpRequest
+            nextVC.helpRequest = request
         }
     }
 }

@@ -35,12 +35,8 @@ class ActiveRequestDetailViewController: UIViewController {
         dropoffLabel.text = helpReq.dropoffTime
     }
     
-    
-    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
     }
     
     func formatTime(date: Date) -> String {
@@ -80,6 +76,8 @@ class ActiveRequestDetailViewController: UIViewController {
                 print("Batch write succeeded.")
             }
         }
+        
+        helpReq.completionTime = formatTime(date:currentTime)
         
         performSegue(withIdentifier: "CompleteRequestSegue", sender: helpReq)
     }

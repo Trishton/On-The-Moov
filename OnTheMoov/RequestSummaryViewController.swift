@@ -9,13 +9,31 @@ import UIKit
 
 class RequestSummaryViewController: UIViewController {
 
-    @IBOutlet weak var typeLabel: UILabel!
-    @IBOutlet weak var teamLabel: UILabel!
-    @IBOutlet weak var helpedLabel: UILabel!
+    @IBOutlet weak var timeReqLabel: UILabel!
     @IBOutlet weak var timeCompletedLabel: UILabel!
+    @IBOutlet weak var helpedLabel: UILabel!
+    @IBOutlet weak var teamLabel: UILabel!
+    @IBOutlet weak var typeLabel: UILabel!
+    @IBOutlet weak var fromLabel: UILabel!
+    @IBOutlet weak var toLabel: UILabel!
     @IBOutlet weak var photo: UIImageView!
     
     var helpRequest: HelpRequest? = nil
+    
+    override func viewWillAppear(_ animated: Bool) {
+        guard let helpReq = helpRequest else {
+            return
+        }
+        
+        timeReqLabel.text = helpReq.requestedTime
+        timeCompletedLabel.text = helpReq.completionTime
+        helpedLabel.text = helpReq.requestedBy
+        teamLabel.text = helpReq.teamName
+        typeLabel.text = helpReq.requestType
+        fromLabel.text = helpReq.meetupLoc
+        toLabel.text = helpReq.dropoffLoc
+    }
+    
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -23,15 +41,4 @@ class RequestSummaryViewController: UIViewController {
         // Do any additional setup after loading the view.
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
-    }
-    */
-
 }

@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseFirestore
 
 class RequestDisabledViewController: UIViewController {
 
@@ -25,16 +26,50 @@ class RequestDisabledViewController: UIViewController {
         guard let helpReq = helpRequest else {
             return
         }
+        print(helpReq.status)
         teamName.text = helpReq.teamName
         timeLabel.text = helpReq.dropoffTime
         submitTimeLabel.text = helpReq.requestedTime
         destLoc.text = helpReq.dropoffLoc
         meetupLoc.text = helpReq.meetupLoc
-        statusLabel.text = helpReq.status
+        statusLabel.text = "Status: " + helpReq.status
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
+    }
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        guard let helpReq = helpRequest else {
+            return
+        }
+        if helpReq.status != "Pending" {
+            self.performSegue(withIdentifier: "AcceptedRequestSegue", sender: helpReq)
+        } else {
+            let firestore = Firestore.firestore()
+            firestore.collection("requests").document(helpReq.uid!).addSnapshotListener {
+                documentSnapshot, error in
+                guard let document = documentSnapshot else {
+                    print("Error fetching document: \(error!)")
+                    return
+                }
+                if document.exists {
+                    let helpRequestDoc = HelpRequest(snapshot: document)
+                    if helpRequestDoc.status != "Pending" {
+                        self.performSegue(withIdentifier: "AcceptedRequestSegue", sender: helpRequestDoc)
+                    }
+                }
+            }
+        }
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "AcceptedRequestSegue" {
+            let nextVC = segue.destination as! RequestAcceptedDisabledViewController
+            let request = sender as! HelpRequest
+            nextVC.helpRequest = request
+        }
     }
 
 }

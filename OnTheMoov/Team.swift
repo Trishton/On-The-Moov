@@ -40,8 +40,8 @@ struct Team: Codable{
         self.profilePhotoURL = profilePhotoURL
     }
     
-    init(snapshot: QueryDocumentSnapshot) {
-        let snapshotValue = snapshot.data()
+    init(snapshot: DocumentSnapshot) {
+        let snapshotValue = snapshot.data()!
         self.team_name = snapshotValue["team_name"] as! String
         self.name = snapshotValue["name"] as! String
         self.pronouns = snapshotValue["pronouns"] as! String

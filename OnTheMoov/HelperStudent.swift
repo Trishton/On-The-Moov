@@ -41,8 +41,8 @@ struct HelperStudent: Codable {
         self.my_team = nil
     }
     
-    init(snapshot: QueryDocumentSnapshot) {
-        let snapshotValue = snapshot.data()
+    init(snapshot: DocumentSnapshot) {
+        let snapshotValue = snapshot.data()!
         self.name = snapshotValue["name"] as! String
         self.organization = snapshotValue["organization"] as! String
         self.pronouns = snapshotValue["pronouns"] as! String

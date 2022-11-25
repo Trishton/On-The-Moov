@@ -57,7 +57,13 @@ class HelperHomeViewController: UIViewController {
             requestRef.getDocument(as: HelpRequest.self) { result in
                 switch result {
                 case .success(let request):
-                    self.performSegue(withIdentifier: "RequestDetailedSegue", sender: request)
+                    print("VIEW ACTIVE REQUEST STATUS:", request.status)
+                    if request.status == "Pending" {
+                        self.performSegue(withIdentifier: "RequestDetailedSegue", sender: request)
+                    } else if request.status == "Accepted" {
+                        self.performSegue(withIdentifier: "AcceptedRequestSegue", sender: request)
+                    }
+
                 case .failure(let error):
                     print("Error decoding request: \(error)")
                 }
@@ -69,7 +75,11 @@ class HelperHomeViewController: UIViewController {
         if segue.identifier == "RequestDetailedSegue" {
             let nextVC = segue.destination as! RecentRequestDetailedViewController
             let request = sender as! HelpRequest
-            nextVC.request = request
+            nextVC.helpRequest = request
+        } else if segue.identifier == "AcceptedRequestSegue" {
+            let nextVC = segue.destination as! ActiveRequestDetailViewController
+            let request = sender as! HelpRequest
+            nextVC.helpRequest = request
         }
     }
 

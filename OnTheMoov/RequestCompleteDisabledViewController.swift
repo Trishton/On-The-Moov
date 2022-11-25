@@ -9,26 +9,32 @@ import UIKit
 
 class RequestCompleteDisabledViewController: UIViewController {
 
-    @IBOutlet weak var escortLabel: UILabel!
-    @IBOutlet var teamName: UIView!
-    @IBOutlet var helperName: UIView!
-    @IBOutlet weak var timeComplete: UILabel!
-    @IBOutlet weak var photo: UIImageView!
-    override func viewDidLoad() {
-        super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+    @IBOutlet weak var statusLabel: UILabel!
+    @IBOutlet weak var completedTimeLabel: UILabel!
+    @IBOutlet weak var helperNameLabel: UILabel!
+    @IBOutlet weak var teamNameLabel: UILabel!
+    @IBOutlet weak var requestTypeLabel: UILabel!
+    @IBOutlet weak var meetupLocLabel: UILabel!
+    @IBOutlet weak var destLocLabel: UILabel!
+    
+    var helpRequest:HelpRequest? = nil
+    
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        guard let helpReq = helpRequest else {
+            return
+        }
+        
+        completedTimeLabel.text = helpReq.completionTime
+        helperNameLabel.text = helpReq.acceptedBy
+        teamNameLabel.text = helpReq.teamName
+        requestTypeLabel.text = helpReq.teamName
+        meetupLocLabel.text = helpReq.meetupLoc
+        destLocLabel.text = helpReq.dropoffLoc
     }
     
-
-    /*
-    // MARK: - Navigation
-
-    // In a storyboard-based application, you will often want to do a little preparation before navigation
-    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
-        // Get the new view controller using segue.destination.
-        // Pass the selected object to the new view controller.
+    override func viewDidLoad() {
+        super.viewDidLoad()
     }
-    */
 
 }
