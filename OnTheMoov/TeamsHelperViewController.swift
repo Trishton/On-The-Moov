@@ -10,7 +10,7 @@ import FirebaseAuth
 import FirebaseFirestore
 import FirebaseFirestoreSwift
 
-var teamList: [Team] = []
+
 class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var availableTeams: UITableView!
@@ -18,6 +18,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     
     let textCellIdentifier2 = "TextCell2"
     var myTeamId = ""
+    var teamList: [Team] = []
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -70,7 +71,6 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     func getAllTeams(){
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
-        let userRef = firestore.collection("disabled").document(uid)
         // Get all available teams
         firestore.collection("disabled").getDocuments() { (querySnapshot, err) in
             if let err = err {
@@ -83,7 +83,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
                     teamRef.getDocument(as: Team.self) { result in
                          switch result {
                             case .success(let team):
-                                teamList.append(team)
+                                self.teamList.append(team)
                                 self.availableTeams.reloadData()
                             case .failure(let error):
                                 print("Error decoding team: \(error)")
@@ -116,7 +116,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "TeamDetailedSegue",
             let nextVC = segue.destination as? SelectedTeamDetailViewController,
-           let idx = availableTeams.indexPathForSelectedRow?.row {
+            let idx = availableTeams.indexPathForSelectedRow?.row {
             nextVC.teamUID = teamList[idx].uid
         } else if segue.identifier == "MyTeamSegue",
                   let nextVC = segue.destination as? SelectedTeamDetailViewController{

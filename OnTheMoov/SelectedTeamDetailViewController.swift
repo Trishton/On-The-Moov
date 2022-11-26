@@ -42,7 +42,6 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         }
         memberList = []
         getMembers()
-        self.teamMembers.reloadData()
     }
     
     
@@ -50,7 +49,6 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         super.viewDidLoad()
         teamMembers.delegate = self
         teamMembers.dataSource = self
-        // Do any additional setup after loading the view.
     }
     
     func getMembers(){
@@ -100,6 +98,18 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
                 print("Error decoding team: \(error)")
             }
         }
+        
+        userRef.getDocument(as: HelperStudent.self) { result in
+         switch result {
+            case .success(let user):
+             self.memberList.append(user)
+             self.teamMembers.reloadData()
+             self.joinTeamButton.isHidden = true
+             
+            case .failure(let error):
+                print("Error decoding user: \(error)")
+            }
+        }
     }
     
     // Count
@@ -124,11 +134,11 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "HelperProfileSegue",
             let nextVC = segue.destination as? ProfileHelperViewController,
-           let idx = teamMembers.indexPathForSelectedRow?.row {
-            nextVC.userUID = memberList[idx].uid
+            let idx = teamMembers.indexPathForSelectedRow?.row {
+                nextVC.userUID = memberList[idx].uid
         } else if segue.identifier == "DisabledProfileSegue",
-                  let nextVC = segue.destination as? ProfileDisabledViewController{
-                  nextVC.teamUID = teamUID
+              let nextVC = segue.destination as? ProfileDisabledViewController {
+              nextVC.teamUID = teamUID
         }
     }
     

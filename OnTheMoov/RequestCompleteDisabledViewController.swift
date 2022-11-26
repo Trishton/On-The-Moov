@@ -31,6 +31,7 @@ class RequestCompleteDisabledViewController: UIViewController {
         requestTypeLabel.text = helpReq.teamName
         meetupLocLabel.text = helpReq.meetupLoc
         destLocLabel.text = helpReq.dropoffLoc
+        statusLabel.text = "Status: " + helpReq.status
     }
     
     override func viewDidLoad() {

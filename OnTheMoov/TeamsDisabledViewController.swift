@@ -16,8 +16,6 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     @IBOutlet weak var teamMembers: UITableView!
     @IBOutlet weak var profilePic: UIImageView!
     
-    let textCellIdentifier = "TextCell"
-    
     var memberList: [HelperStudent] = []
     
     override func viewWillAppear(_ animated: Bool) {
@@ -33,10 +31,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
             }
         }
         memberList = []
-        if memberList.isEmpty{
-            getMembers()
-        }
-        teamMembers.reloadData()
+        getMembers()
     }
     
     override func viewDidLoad() {
@@ -64,6 +59,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
                          for document in querySnapshot!.documents {
                              let member = HelperStudent(snapshot: document)
                              self.memberList.append(member)
+                             self.teamMembers.reloadData()
                          }
                      }
                  }
@@ -83,7 +79,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     
     // Cell selection
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = teamMembers.dequeueReusableCell(withIdentifier: textCellIdentifier, for: indexPath as IndexPath)
+        let cell = teamMembers.dequeueReusableCell(withIdentifier: "MemberCell", for: indexPath as IndexPath)
         let row = indexPath.row
         let name = memberList[row].name
         cell.textLabel?.text = name
@@ -93,6 +89,14 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     // Post selection animation
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         teamMembers.deselectRow(at: indexPath, animated: true)
+    }
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        if segue.identifier == "MemberProfileSegue",
+           let nextVC = segue.destination as? ProfileHelperViewController,
+           let idx = teamMembers.indexPathForSelectedRow?.row {
+            nextVC.userUID = memberList[idx].uid
+        }
     }
     
 }

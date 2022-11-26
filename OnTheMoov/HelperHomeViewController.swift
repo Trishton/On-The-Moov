@@ -10,12 +10,12 @@ import FirebaseAuth
 import FirebaseFirestore
 import FirebaseFirestoreSwift
 
-class HelperHomeViewController: UIViewController {
+class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
     @IBOutlet weak var recentRequests: UITableView!
     @IBOutlet weak var activeRequestButton: UIButton!
     var request_uid: String? = nil
-    
+    var requestList: [HelpRequest] = []
     let firestore = Firestore.firestore()
     
     override func viewWillAppear(_ animated: Bool) {
@@ -34,14 +34,53 @@ class HelperHomeViewController: UIViewController {
                     print("Error decoding team: \(error)")
             }
         }
+        requestList = []
+        getRecentRequests()
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        // Do any additional setup after loading the view.
+        recentRequests.delegate = self
+        recentRequests.dataSource = self
     }
     
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        return requestList.count
+    }
+    
+    func getRecentRequests() {
+        print("GETTING RECENT REQUESTS")
+        guard let uid = Auth.auth().currentUser?.uid else { return }
+        let requestQuery = firestore.collection("requests").whereField("acceptedUID", in: [uid])
+        requestQuery.getDocuments() { (querySnapshot, err) in
+            if let err = err {
+                print("Error getting documents: \(err)")
+            } else {
+                for document in querySnapshot!.documents {
+                    print("APPENDING REQUEST")
+                    let request = HelpRequest(snapshot: document)
+                    self.requestList.append(request)
+                    self.recentRequests.reloadData()
+                }
+            }
+        }
+    }
+    
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let cell = recentRequests.dequeueReusableCell(withIdentifier: "RecentRequestCell", for: indexPath as IndexPath)
+        let row = indexPath.row
+        let meetup = requestList[row].meetupLoc
+        let dest = requestList[row].dropoffLoc
+        let completeTime = requestList[row].completionTime!
+        cell.textLabel?.text = "\(meetup) to \(dest) at \(completeTime)"
+        return cell
+    }
+    
+    
+    // Post selection animation
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        recentRequests.deselectRow(at: indexPath, animated: true)
+    }
 
     @IBAction func viewActiveRequest(_ sender: Any) {
         if request_uid == nil {
@@ -80,6 +119,11 @@ class HelperHomeViewController: UIViewController {
             let nextVC = segue.destination as! ActiveRequestDetailViewController
             let request = sender as! HelpRequest
             nextVC.helpRequest = request
+        } else if segue.identifier == "RecentRequestSegue",
+            let nextVC = segue.destination as? RequestSummaryViewController,
+            let requestIdx = recentRequests.indexPathForSelectedRow?.row {
+            let selectedReq = requestList[requestIdx]
+            nextVC.helpRequest = selectedReq
         }
     }
 
