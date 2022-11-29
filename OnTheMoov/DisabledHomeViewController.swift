@@ -62,8 +62,10 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
                 for document in querySnapshot!.documents {
                     print("APPENDING REQUEST")
                     let request = HelpRequest(snapshot: document)
-                    self.requestList.append(request)
-                    self.recentRequests.reloadData()
+                    if request.status == "Complete" {
+                        self.requestList.append(request)
+                        self.recentRequests.reloadData()
+                    }
                 }
             }
         }

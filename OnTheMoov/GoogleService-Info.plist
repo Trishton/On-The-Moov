@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>DATABASE_URL</key>
+	<string>https://on-the-moov-e54d8.firebaseio.com</string>
 	<key>CLIENT_ID</key>
 	<string>304646016759-iova06udgld9v1648sk5su4eda0bn6qk.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
