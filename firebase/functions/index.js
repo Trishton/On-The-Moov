@@ -1,43 +1,48 @@
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
-const serviceAccount = require(
-    "./on-the-moov-serviceAccountKey.json");
+admin.initializeApp();
 
-admin.initializeApp({messagingSenderId: "304646016759",
-  credential: admin.credential.cert(serviceAccount)});
-
-
-// //http request method
-// exports.sendHttpPushNotification = functions.https.onRequest((req, res) => {
-// const userId = req.body.userId; //get params like this
-// ...
+/**
+ *  Performs an asynchronous request to retrieve a team member from Firestore
+ * @param {String=} memberRef
+ * @return {any} data of the retrieved team member
+ */
+async function getMember(memberRef) {
+  const memberResponse = await memberRef.get();
+  console.log("MEMBER RETRIEVED:", memberResponse);
+  return memberResponse.data();
+}
 
 // listener method
 exports.sendListenerPushNotification =
     functions.firestore.document(
-        "/disabled/{userId}").onWrite((snapshot, context) => {
-    //   const userId = context.params.userId; // get params like this
+        "/disabled/{userId}").onWrite( (snapshot, context) => {
+      const beforeTeam = snapshot.before.data();
       const changedTeam = snapshot.after.data();
-      const FCMToken = changedTeam.fcm_token;
-      console.log("FCM TOKEN:", FCMToken);
-      const payload = {
-        notification: {
-          title: "cloud function demo",
-          body: "test demo message",
-        },
-        data: {
-          body: "test message",
-        },
-      };
-      console.log("FCM TOKEN2:", FCMToken);
-      return admin.messaging().sendToDevice(FCMToken, payload).then(
-          (response) => {
-            console.log("Successfully sent message:", response);
-            return {success: true};
-          }).catch((error) => {
-        console.log("ERROR WHOLE", error);
-        console.log("ERROR ENCOUNTERED:", error.code);
-        console.log("ERROR", error.body);
-        return {error: error.code};
-      });
+      if (changedTeam.team.length > beforeTeam.team.length) {
+        const newMemberId = changedTeam.team[changedTeam.team.length - 1];
+        const memberRef = admin.firestore().collection("helper")
+            .doc(`${newMemberId}`);
+        return getMember(memberRef).then( (member) => {
+          const FCMToken = changedTeam.fcm_token;
+          console.log("FCM TOKEN:", FCMToken);
+          const payload = {
+            notification: {
+              title: "Someone has joined your team!",
+              body: `${member.name} has joined your team.`,
+            },
+          };
+          return admin.messaging().sendToDevice(FCMToken, payload).then(
+              (response) => {
+                console.log("Successfully sent message:", response);
+                return {success: true};
+              }).catch((error) => {
+            console.log("ERROR ENCOUNTERED:", error);
+            return {error: error.code};
+          });
+        });
+      }
+
+      console.log("No message sent, no change detected.");
+      return {success: true};
     });
