@@ -38,6 +38,8 @@
 	<string>Please allow access to select a photo for your profile</string>
 	<key>FirebaseAppDelegateProxyEnabled</key>
 	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Please allow to see current location.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

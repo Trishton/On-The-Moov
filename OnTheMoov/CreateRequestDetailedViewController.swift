@@ -5,20 +5,52 @@
 //  Created by alisha rawal on 10/31/22.
 //
 
+import CoreLocation
+import MapKit
 import UIKit
 import FirebaseFirestore
 import FirebaseAuth
 
-class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate {
+class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate, CLLocationManagerDelegate {
 
     @IBOutlet weak var requestTypeSeg: UISegmentedControl!
     @IBOutlet weak var dropoffTime: UITextField!
     @IBOutlet weak var dropoffLoc: UITextField!
     @IBOutlet weak var meetupLoc: UITextField!
-    @IBOutlet weak var currentLoc: UIImageView!
+    @IBOutlet weak var currLocation: MKMapView!
     
     var requestType = "Escort"
     let firestore = Firestore.firestore()
+    let manager = CLLocationManager()
+    
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        manager.desiredAccuracy = kCLLocationAccuracyBest
+        manager.delegate = self
+        manager.requestWhenInUseAuthorization()
+        manager.startUpdatingLocation()
+    }
+    
+    func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        if let location = locations.first{
+            manager.stopUpdatingLocation()
+            render(location)
+        }
+    }
+    
+    func render(_ location: CLLocation){
+        let coordinate = CLLocationCoordinate2D(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)
+        
+        let span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+        
+        let region = MKCoordinateRegion(center: coordinate, span: span)
+        currLocation.setRegion(region,
+                               animated: true)
+        
+        let pin = MKPointAnnotation()
+        pin.coordinate = coordinate
+        currLocation.addAnnotation(pin)
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
