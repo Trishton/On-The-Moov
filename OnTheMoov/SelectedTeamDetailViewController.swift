@@ -126,30 +126,65 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         let userRef = firestore.collection("helper").document(uid)
         let teamRef = firestore.collection("disabled").document(teamUID)
 
-        teamRef.getDocument(as: Team.self) { result in
-         switch result {
-            case .success(let team):
-             print("Team: \(team)")
-             teamRef.updateData(["team": FieldValue.arrayUnion([uid])])
-             userRef.updateData(["my_team": self.teamUID])
-
-             
-            case .failure(let error):
-                print("Error decoding team: \(error)")
-            }
-        }
-        
         userRef.getDocument(as: HelperStudent.self) { result in
          switch result {
             case .success(let user):
-             self.memberList.append(user)
-             self.teamMembers.reloadData()
-             self.joinTeamButton.isHidden = true
-             
+             if user.my_team != nil {
+                 let controller = UIAlertController(
+                     title: "You are already in a team!",
+                     message: "Are you sure you would like to leave your current team to join this one?",
+                     preferredStyle: .alert)
+                 
+                 controller.addAction(UIAlertAction(title: "Yes", style: .default, handler: {
+                     (action: UIAlertAction!) in
+                     let oldTeamRef = firestore.collection("disabled").document(user.my_team!)
+                     oldTeamRef.updateData(["team": FieldValue.arrayRemove([uid])])
+                     self.memberList.append(user)
+                     self.teamMembers.reloadData()
+                     self.joinTeamButton.isHidden = true
+                     
+                     teamRef.getDocument(as: Team.self) { result in
+                      switch result {
+                         case .success(let team):
+                          print("Team: \(team)")
+                          teamRef.updateData(["team": FieldValue.arrayUnion([uid])])
+                          userRef.updateData(["my_team": self.teamUID])
+                          userRef.updateData(["active_request": FieldValue.delete()])
+
+                          
+                         case .failure(let error):
+                             print("Error decoding team: \(error)")
+                         }
+                     }
+                 }))
+                 controller.addAction(UIAlertAction(title: "Cancel", style: .cancel, handler: {
+                     (action: UIAlertAction!) in
+                     return
+                 }))
+                 self.present(controller, animated: true)
+             } else {
+                 self.memberList.append(user)
+                 self.teamMembers.reloadData()
+                 self.joinTeamButton.isHidden = true
+                 
+                 teamRef.getDocument(as: Team.self) { result in
+                  switch result {
+                     case .success(let team):
+                      print("Team: \(team)")
+                      teamRef.updateData(["team": FieldValue.arrayUnion([uid])])
+                      userRef.updateData(["my_team": self.teamUID])
+
+                      
+                     case .failure(let error):
+                         print("Error decoding team: \(error)")
+                     }
+                 }
+             }
             case .failure(let error):
                 print("Error decoding user: \(error)")
             }
         }
+        
     }
     
     // Count

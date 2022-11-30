@@ -18,11 +18,10 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     
     var memberList: [HelperStudent] = []
     // firebase database
-    let database = Firestore.firestore()
+    let firestore = Firestore.firestore()
     
     override func viewWillAppear(_ animated: Bool) {
         guard let uid = Auth.auth().currentUser?.uid else { return }
-        let firestore = Firestore.firestore()
         let userRef = firestore.collection("disabled").document(uid)
         userRef.getDocument(as: Team.self) { result in
          switch result {
@@ -53,7 +52,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     // add profile photo for display
     func propogateProfilePhoto(userUID: String) {
         // get the photo url of this user
-        let docRef = database.collection("disabled").document(userUID)
+        let docRef = firestore.collection("disabled").document(userUID)
         let field = "profilePhotoURL"
         
         docRef.getDocument(source: .cache) {
@@ -82,7 +81,6 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     }
     
     func getMembers(){
-        let firestore = Firestore.firestore()
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let teamRef = firestore.collection("disabled").document(uid)
 
@@ -91,7 +89,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
             case .success(let team):
              print("Team: \(team)")
              if(!team.team.isEmpty) {
-                 let teamQuery = firestore.collection("helper").whereField("uid", in: team.team)
+                 let teamQuery = self.firestore.collection("helper").whereField("uid", in: team.team)
                  teamQuery.getDocuments() { (querySnapshot, err) in
                      if let err = err {
                          print("Error getting documents: \(err)")
@@ -129,6 +127,23 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     // Post selection animation
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         teamMembers.deselectRow(at: indexPath, animated: true)
+    }
+    
+    func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
+        if editingStyle == .delete {
+            let memberUid = memberList[indexPath.row].uid
+            guard let teamUid = Auth.auth().currentUser?.uid else { return }
+            let teamRef = firestore.collection("disabled").document(teamUid)
+            let memberRef = firestore.collection("helper").document(memberUid)
+            teamRef.updateData(["team": FieldValue.arrayRemove([memberUid])])
+            memberRef.updateData(["my_team": FieldValue.delete(), "active_request": FieldValue.delete()])
+            
+            
+            
+            memberList.remove(at: indexPath.row)
+            teamMembers.deleteRows(at: [indexPath], with: .fade)
+            
+        }
     }
     
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
