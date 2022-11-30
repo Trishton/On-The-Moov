@@ -35,13 +35,14 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         if let location = locations.first{
             manager.stopUpdatingLocation()
             render(location)
+            getAddress(location)
         }
     }
     
     func render(_ location: CLLocation){
         let coordinate = CLLocationCoordinate2D(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)
         
-        let span = MKCoordinateSpan(latitudeDelta: 0.1, longitudeDelta: 0.1)
+        let span = MKCoordinateSpan(latitudeDelta: 0.01, longitudeDelta: 0.01)
         
         let region = MKCoordinateRegion(center: coordinate, span: span)
         currLocation.setRegion(region,
@@ -50,6 +51,24 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         let pin = MKPointAnnotation()
         pin.coordinate = coordinate
         currLocation.addAnnotation(pin)
+    }
+    
+    func getAddress(_ location: CLLocation){
+        let geocoder = CLGeocoder()
+        geocoder.reverseGeocodeLocation(location) { (placemarks, error) in
+            if let error = error {
+                return
+            }
+            else if let placemark = placemarks?.first {
+                let address = [placemark.name,
+                               placemark.subThoroughfare,
+                               placemark.thoroughfare,
+                               placemark.locality,
+                               placemark.subAdministrativeArea,
+                               placemark.administrativeArea].compactMap({$0}).joined(separator: ", ")
+                self.meetupLoc.text = address
+            }
+        }
     }
     
     override func viewDidLoad() {
