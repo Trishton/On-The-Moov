@@ -196,7 +196,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
             if error == nil {
                 // update data in firestore
                 self.database.collection("disabled").document(uid).updateData([
-                        "mame": self.nameField.text!,
+                        "name": self.nameField.text!,
                         "pronouns": self.pronounsField.text!,
                         "year": self.yearField.text!,
                         "bio": self.bioField.text!,
