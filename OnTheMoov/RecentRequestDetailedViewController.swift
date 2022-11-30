@@ -21,6 +21,8 @@ class RecentRequestDetailedViewController: UIViewController {
     @IBOutlet weak var dropoffTimeLabel: UILabel!
     
     var helpRequest:HelpRequest? = nil
+    // firebase database
+    let database = Firestore.firestore()
     
     override func viewWillAppear(_ animated: Bool) {
         guard let helpReq = helpRequest else {
@@ -34,6 +36,8 @@ class RecentRequestDetailedViewController: UIViewController {
         studentName.text = helpReq.requestedBy
         requestType.text = helpReq.requestType
         dropoffTimeLabel.text = helpReq.dropoffTime
+        
+        propogateProfilePhoto(helpReqUid: helpReq.requestedUID)
     }
     
     
@@ -41,6 +45,37 @@ class RecentRequestDetailedViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+    }
+    
+    // add profile photo for display
+    func propogateProfilePhoto(helpReqUid: String) {
+        // get the photo url of this user
+        let docRef = database.collection("disabled").document(helpReqUid)
+        let field = "profilePhotoURL"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                // get the photo url from firestore
+                let profilePhotoURL = document.get(field) as! String
+                print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
+                guard let url = URL(string: profilePhotoURL) else { return }
+                
+                // download profile photo from firestorage and display to image view
+                let task = URLSession.shared.dataTask(with: url) {
+                    data, _, err in
+                    guard let data = data, err == nil else { return }
+                    
+                    DispatchQueue.main.async {
+                        let image = UIImage(data: data)
+                        self.picture.image = image
+                    }
+                }
+                task.resume()
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
     }
     
     @IBAction func noButton(_ sender: Any) {

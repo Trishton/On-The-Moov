@@ -189,22 +189,19 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
     
     func storeUserInformation(profilePhotoURL:String){
         let uid = getCurrentUserUID()
-        let fcmtoken = Messaging.messaging().fcmToken
         let docRef = database.collection("disabled").document(getCurrentUserUID())
         
         docRef.getDocument(source: .cache) {
             (document, error) in
-            if let document = document {
-                let teamName = document.get("team_name") as! String
-                let email = document.get("email") as! String
-                
-                let userData = Team(teamName: teamName, name: self.nameField.text!, pronouns: self.pronounsField.text!, year: self.yearField.text!, bio: self.bioField.text!, email: email, uid: uid, fcmToken: fcmtoken!, profilePhotoURL: profilePhotoURL)
-                
-                do {
-                    try self.database.collection("disabled").document(uid).setData(from:userData)
-                } catch let error {
-                    print("\n\n\n\nError writing user data to Firestore: \(error)\n\n\n\n")
-                }
+            if error == nil {
+                // update data in firestore
+                self.database.collection("disabled").document(uid).updateData([
+                        "mame": self.nameField.text!,
+                        "pronouns": self.pronounsField.text!,
+                        "year": self.yearField.text!,
+                        "bio": self.bioField.text!,
+                        "profilePhotoURL": profilePhotoURL
+                ])
             } else {
                 print("Document does not exist in cache")
             }

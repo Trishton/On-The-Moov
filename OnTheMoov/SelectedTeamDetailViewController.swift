@@ -20,6 +20,8 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     
     var teamUID:String = ""
     var memberList: [HelperStudent] = []
+    // firebase database
+    let database = Firestore.firestore()
     
     override func viewWillAppear(_ animated: Bool) {
         let firestore = Firestore.firestore()
@@ -42,6 +44,7 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         }
         memberList = []
         getMembers()
+        propogateProfilePhoto()
     }
     
     
@@ -49,6 +52,43 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         super.viewDidLoad()
         teamMembers.delegate = self
         teamMembers.dataSource = self
+        
+        // make profile pics circular
+        teamImage.layer.masksToBounds = true
+        teamImage.layer.borderWidth = 2
+        teamImage.layer.borderColor = UIColor.lightGray.cgColor
+        teamImage.layer.cornerRadius = (teamImage.image?.size.width)! / 2.0
+    }
+    
+    // add profile photo for display
+    func propogateProfilePhoto() {
+        // get the photo url of this user
+        let docRef = database.collection("disabled").document(teamUID)
+        let field = "profilePhotoURL"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                // get the photo url from firestore
+                let profilePhotoURL = document.get(field) as! String
+                print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
+                guard let url = URL(string: profilePhotoURL) else { return }
+                
+                // download profile photo from firestorage and display to image view
+                let task = URLSession.shared.dataTask(with: url) {
+                    data, _, err in
+                    guard let data = data, err == nil else { return }
+                    
+                    DispatchQueue.main.async {
+                        let image = UIImage(data: data)
+                        self.teamImage.image = image
+                    }
+                }
+                task.resume()
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
     }
     
     func getMembers(){
