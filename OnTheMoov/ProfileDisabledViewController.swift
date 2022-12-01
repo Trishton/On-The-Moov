@@ -18,8 +18,12 @@ class ProfileDisabledViewController: UIViewController {
     @IBOutlet weak var yearLabel: UILabel!
     @IBOutlet weak var pronounsLabel: UILabel!
     @IBOutlet weak var nameLabel: UILabel!
+
+    // firebase database
+    let database = Firestore.firestore()
     
-<<<<<<< HEAD
+    var teamUID:String = ""
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -30,14 +34,9 @@ class ProfileDisabledViewController: UIViewController {
                     overrideUserInterfaceStyle = .light
                     self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
                 }
-
+        propogateProfilePhoto()
     }
-=======
-    // firebase database
-    let database = Firestore.firestore()
->>>>>>> a0e4573c6eef27f5455eb10d285d72f993e76a87
     
-    var teamUID:String = ""
     override func viewDidLoad() {
         super.viewDidLoad()
         getUserInfo()
@@ -47,10 +46,6 @@ class ProfileDisabledViewController: UIViewController {
         profilePic.layer.borderWidth = 2
         profilePic.layer.borderColor = UIColor.lightGray.cgColor
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
-    }
-    
-    override func viewWillAppear(_ animated: Bool) {
-        propogateProfilePhoto()
     }
     
     func getUserInfo(){

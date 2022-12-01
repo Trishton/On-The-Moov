@@ -33,7 +33,7 @@ class ProfileHelperViewController: UIViewController {
                     overrideUserInterfaceStyle = .light
                     self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
                 }
-
+        propogateProfilePhoto()
     }
     
     override func viewDidLoad() {
@@ -48,9 +48,6 @@ class ProfileHelperViewController: UIViewController {
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
     
-    override func viewWillAppear(_ animated: Bool) {
-        propogateProfilePhoto()
-    }
     
     func getUserInfo(){
         let firestore = Firestore.firestore()
