@@ -189,7 +189,7 @@ class SettingsHelperViewController: UIViewController {
             userDefaults.set(ON, forKey: COLOR_BLIND)
             self.viewWillAppear(true)
         default:
-            userDefaults.set(ON, forKey: COLOR_BLIND)
+            userDefaults.set(OFF, forKey: COLOR_BLIND)
         }
         // update storyboard with right setting
         updateColorBlind()

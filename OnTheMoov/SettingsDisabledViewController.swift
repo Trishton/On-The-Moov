@@ -112,10 +112,10 @@ class SettingsDisabledViewController: UIViewController {
     // update the color blind segment control
     private func updateColorBlind() {
         let colorBlind = userDefaults.string(forKey: COLOR_BLIND)
-        if colorBlind == ON {
+        if colorBlind == OFF {
             colorBlindSegmentControl.selectedSegmentIndex = 0
             // do work here for notifs
-        } else if colorBlind == OFF {
+        } else if colorBlind == ON {
             colorBlindSegmentControl.selectedSegmentIndex = 1
         }
     }
@@ -175,11 +175,13 @@ class SettingsDisabledViewController: UIViewController {
     @IBAction func colorBlindSegmentChanged(_ sender: Any) {
         switch colorBlindSegmentControl.selectedSegmentIndex {
         case 0:
-            userDefaults.set(ON, forKey: COLOR_BLIND)
-        case 1:
             userDefaults.set(OFF, forKey: COLOR_BLIND)
-        default:
+            self.viewWillAppear(true)
+        case 1:
             userDefaults.set(ON, forKey: COLOR_BLIND)
+            self.viewWillAppear(true)
+        default:
+            userDefaults.set(OFF, forKey: COLOR_BLIND)
         }
         // update storyboard with right setting
         updateColorBlind()
