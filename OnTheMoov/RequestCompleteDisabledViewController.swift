@@ -40,7 +40,7 @@ class RequestCompleteDisabledViewController: UIViewController {
         completedTimeLabel.text = helpReq.completionTime
         helperNameLabel.text = helpReq.acceptedBy
         teamNameLabel.text = helpReq.teamName
-        requestTypeLabel.text = helpReq.teamName
+        requestTypeLabel.text = helpReq.requestType
         meetupLocLabel.text = helpReq.meetupLoc
         destLocLabel.text = helpReq.dropoffLoc
         statusLabel.text = "Status: " + helpReq.status
