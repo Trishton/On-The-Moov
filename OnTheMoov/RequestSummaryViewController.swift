@@ -54,10 +54,11 @@ class RequestSummaryViewController: UIViewController {
     // add profile photo for display
     func propogateProfilePhoto(helpReqUid: String) {
         // get the photo url of this user
+        print("Helper requested by uid: \(helpReqUid)")
         let docRef = database.collection("disabled").document(helpReqUid)
         let field = "profilePhotoURL"
         
-        docRef.getDocument(source: .cache) {
+        docRef.getDocument(source: .server) {
             (document, error) in
             if let document = document {
                 // get the photo url from firestore

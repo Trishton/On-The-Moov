@@ -62,6 +62,7 @@ class SettingsDisabledViewController: UIViewController {
     
     private func updateProfilePhoto() {
         // get the photo url of this user
+        print(getCurrentUserUID())
         let docRef = database.collection("disabled").document(getCurrentUserUID())
         let field = "profilePhotoURL"
         

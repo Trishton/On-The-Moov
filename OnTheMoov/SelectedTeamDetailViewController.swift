@@ -150,10 +150,19 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
                           teamRef.updateData(["team": FieldValue.arrayUnion([uid])])
                           userRef.updateData(["my_team": self.teamUID])
                           userRef.updateData(["active_request": FieldValue.delete()])
-
-                          
                          case .failure(let error):
                              print("Error decoding team: \(error)")
+                         }
+                     }
+                     
+                     // check if potential active request needed to add back in
+                     teamRef.getDocument(source: .server) {
+                         (document, error) in
+                         if let document = document {
+                             if let active_request = document.get("active_request") as? String {
+                                 // update data in firestore
+                                 userRef.updateData(["active_request": active_request])
+                             }
                          }
                      }
                  }))
@@ -179,6 +188,18 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
                          print("Error decoding team: \(error)")
                      }
                  }
+                 
+                 // check if potential active request needed to add back in
+                 teamRef.getDocument(source: .server) {
+                     (document, error) in
+                     if let document = document {
+                         if let active_request = document.get("active_request") as? String {
+                             // update data in firestore
+                             userRef.updateData(["active_request": active_request])
+                         }
+                     }
+                 }
+
              }
             case .failure(let error):
                 print("Error decoding user: \(error)")

@@ -45,6 +45,11 @@ class RecentRequestDetailedViewController: UIViewController {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        // make profile pics circular
+        picture.layer.masksToBounds = true
+        picture.layer.borderWidth = 2
+        picture.layer.borderColor = UIColor.lightGray.cgColor
+        picture.layer.cornerRadius = (picture.image?.size.width)! / 2.0
     }
     
     // add profile photo for display
