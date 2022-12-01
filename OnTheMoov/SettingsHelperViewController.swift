@@ -57,6 +57,14 @@ class SettingsHelperViewController: UIViewController {
     }
     
     override func viewWillAppear(_ animated: Bool) {
+        let userDefaults = UserDefaults.standard
+                if userDefaults.string(forKey: COLOR_BLIND) == ON {
+                    overrideUserInterfaceStyle = .dark
+                    self.view.backgroundColor = .darkGray
+                } else {
+                    overrideUserInterfaceStyle = .light
+                    self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
+                } 
         updateProfilePhoto()
     }
     
@@ -112,10 +120,10 @@ class SettingsHelperViewController: UIViewController {
     // update the color blind segment control
     private func updateColorBlind() {
         let colorBlind = userDefaults.string(forKey: COLOR_BLIND)
-        if colorBlind == ON {
+        if colorBlind == OFF {
             colorBlindSegmentControl.selectedSegmentIndex = 0
             // do work here for notifs
-        } else if colorBlind == OFF {
+        } else if colorBlind == ON {
             colorBlindSegmentControl.selectedSegmentIndex = 1
         }
     }
@@ -175,9 +183,11 @@ class SettingsHelperViewController: UIViewController {
     @IBAction func colorBlindSegmentChanged(_ sender: Any) {
         switch colorBlindSegmentControl.selectedSegmentIndex {
         case 0:
-            userDefaults.set(ON, forKey: COLOR_BLIND)
-        case 1:
             userDefaults.set(OFF, forKey: COLOR_BLIND)
+            self.viewWillAppear(true)
+        case 1:
+            userDefaults.set(ON, forKey: COLOR_BLIND)
+            self.viewWillAppear(true)
         default:
             userDefaults.set(ON, forKey: COLOR_BLIND)
         }

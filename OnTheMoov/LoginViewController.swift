@@ -22,11 +22,25 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
     
     @IBOutlet weak var errorMessage: UILabel!
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        let userDefaults = UserDefaults.standard
+                if userDefaults.string(forKey: COLOR_BLIND) == ON {
+                    overrideUserInterfaceStyle = .dark
+                    self.view.backgroundColor = .darkGray
+                } else {
+                    overrideUserInterfaceStyle = .light
+                    self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
+                }
+
+    }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
         emailField.delegate = self
         passwordField.delegate = self
+        
 
         Auth.auth().addStateDidChangeListener() {
             auth, user in

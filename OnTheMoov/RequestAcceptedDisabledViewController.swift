@@ -25,6 +25,15 @@ class RequestAcceptedDisabledViewController: UIViewController {
         guard let helpReq = helpRequest else {
             return
         }
+        let userDefaults = UserDefaults.standard
+                if userDefaults.string(forKey: COLOR_BLIND) == ON {
+                    overrideUserInterfaceStyle = .dark
+                    self.view.backgroundColor = .darkGray
+                } else {
+                    overrideUserInterfaceStyle = .light
+                    self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
+                }
+
         
         helperNameLabel.text = helpReq.acceptedBy
         helperPronounsLabel.text = helpReq.accPronouns

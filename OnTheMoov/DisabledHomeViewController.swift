@@ -21,6 +21,15 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        let userDefaults = UserDefaults.standard
+                if userDefaults.string(forKey: COLOR_BLIND) == ON {
+                    overrideUserInterfaceStyle = .dark
+                    self.view.backgroundColor = .darkGray
+                } else {
+                    overrideUserInterfaceStyle = .light
+                    self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
+                }
+
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let userRef = firestore.collection("disabled").document(uid)
         userRef.getDocument(as: Team.self) { result in
