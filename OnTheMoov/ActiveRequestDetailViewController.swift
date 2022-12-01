@@ -5,13 +5,15 @@
 //  Created by alisha rawal on 10/31/22.
 //
 
+import MapKit
+import CoreLocation
 import UIKit
 import FirebaseAuth
 import FirebaseFirestore
 
-class ActiveRequestDetailViewController: UIViewController {
+class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDelegate, MKMapViewDelegate {
     @IBOutlet weak var photo: UIImageView!
-    @IBOutlet weak var directionsView: UIImageView!
+    @IBOutlet weak var mapView: MKMapView!
     @IBOutlet weak var nameLabel: UILabel!
     @IBOutlet weak var pronounsLabel: UILabel!
     @IBOutlet weak var typeLabel: UILabel!
@@ -19,6 +21,7 @@ class ActiveRequestDetailViewController: UIViewController {
     @IBOutlet weak var toLabel: UILabel!
     @IBOutlet weak var dropoffLabel: UILabel!
     
+    var locationManager = CLLocationManager()
     var helpRequest: HelpRequest? = nil
     // firebase database
     let database = Firestore.firestore()
@@ -45,6 +48,13 @@ class ActiveRequestDetailViewController: UIViewController {
         toLabel.text = helpReq.dropoffLoc
         dropoffLabel.text = helpReq.dropoffTime
         
+        locationManager.delegate = self
+        locationManager.desiredAccuracy = kCLLocationAccuracyBest
+        locationManager.requestWhenInUseAuthorization()
+        locationManager.startUpdatingLocation()
+        mapView.delegate = self
+        
+        getAddress()
         propogateProfilePhoto(helpReqUid: helpReq.requestedUID)
     }
     
@@ -58,6 +68,54 @@ class ActiveRequestDetailViewController: UIViewController {
         photo.layer.cornerRadius = (photo.image?.size.width)! / 2.0
     }
     
+    //obtain meetup location
+    func getAddress() {
+        let geoCoder = CLGeocoder()
+        
+        geoCoder.geocodeAddressString(fromLabel.text!){ (placemarks, error) in
+            guard let placemarks = placemarks, let location = placemarks.first?.location
+            else {
+                print("No location found")
+                return
+            }
+            self.mapThis(destinationCoord: location.coordinate)
+        }
+    }
+    
+    func mapThis(destinationCoord: CLLocationCoordinate2D){
+        let sourceCoordinate = (locationManager.location?.coordinate)!
+        
+        let sourcePlacemark = MKPlacemark(coordinate: sourceCoordinate)
+        let destPlacemark = MKPlacemark(coordinate: destinationCoord)
+        
+        let sourceItem = MKMapItem(placemark: sourcePlacemark)
+        let destItem = MKMapItem(placemark: destPlacemark)
+        
+        let destinationRequest = MKDirections.Request()
+        destinationRequest.source = sourceItem
+        destinationRequest.destination = destItem
+        destinationRequest.transportType = .walking
+        destinationRequest.requestsAlternateRoutes = true
+        
+        let directions = MKDirections(request: destinationRequest)
+        directions.calculate { (response, error) in
+            guard let response = response else {
+                if let error = error {
+                    print("Error")
+                }
+                return
+            }
+            let route = response.routes[0]
+            self.mapView.addOverlay(route.polyline)
+            self.mapView.setVisibleMapRect(route.polyline.boundingMapRect, animated: true)
+        }
+    }
+    
+    func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
+        let render = MKPolylineRenderer(overlay: overlay as! MKPolyline)
+        render.strokeColor = .blue
+        return render
+    }
     // add profile photo for display
     func propogateProfilePhoto(helpReqUid: String) {
         // get the photo url of this user

@@ -2596,10 +2596,6 @@
                                 <color key="textColor" red="0.70980393890000004" green="0.40392160420000001" blue="0.1411764771" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="temp_map" translatesAutoresizingMaskIntoConstraints="NO" id="yNq-n7-Am1">
-                                <rect key="frame" x="105" y="104" width="180" height="180"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                            </imageView>
                             <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="qKl-Ab-g9N">
                                 <rect key="frame" x="115" y="457" width="166" height="35"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -2638,15 +2634,25 @@
                                 <rect key="frame" x="134" y="321" width="128" height="128"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                             </imageView>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="NXM-pF-jTB">
+                                <rect key="frame" x="16" y="104" width="358" height="180"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <standardMapConfiguration key="preferredConfiguration"/>
+                            </mapView>
+                            <mapView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ueD-LZ-szv">
+                                <rect key="frame" x="14" y="104" width="358" height="180"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <standardMapConfiguration key="preferredConfiguration"/>
+                            </mapView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="gwm-xo-PRz"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                     </view>
                     <navigationItem key="navigationItem" id="CSE-em-1AP"/>
                     <connections>
-                        <outlet property="directionsView" destination="yNq-n7-Am1" id="yRQ-ZX-SdP"/>
                         <outlet property="dropoffLabel" destination="chK-Fl-xVM" id="Nqi-0g-BVT"/>
                         <outlet property="fromLabel" destination="OZm-ZG-8SW" id="K6G-6e-Zik"/>
+                        <outlet property="mapView" destination="ueD-LZ-szv" id="Ptg-qJ-zWu"/>
                         <outlet property="nameLabel" destination="cX3-lt-7G1" id="aNh-Dc-h4O"/>
                         <outlet property="photo" destination="EYd-Wk-miE" id="Izm-uy-get"/>
                         <outlet property="pronounsLabel" destination="olC-OR-ZYa" id="hGr-FI-7G7"/>
@@ -3296,10 +3302,10 @@
     <inferredMetricsTieBreakers>
         <segue reference="92K-lS-3uk"/>
         <segue reference="30m-dF-2Q4"/>
-        <segue reference="IFi-fX-NA0"/>
-        <segue reference="Q6c-Ao-Ng6"/>
+        <segue reference="sdR-9g-Fns"/>
+        <segue reference="NQz-SO-kJW"/>
         <segue reference="iZb-s9-XXK"/>
-        <segue reference="5LS-xm-Tjd"/>
+        <segue reference="DxB-1f-80p"/>
         <segue reference="Hjc-a4-vnh"/>
         <segue reference="Ez2-3b-TQk"/>
         <segue reference="Tln-ev-xYm"/>
@@ -3312,7 +3318,6 @@
         <image name="figure.2.arms.open" catalog="system" width="128" height="105"/>
         <image name="gearshape.fill" catalog="system" width="128" height="123"/>
         <image name="house.fill" catalog="system" width="128" height="104"/>
-        <image name="temp_map" width="268" height="240"/>
         <systemColor name="systemBackgroundColor">
             <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
         </systemColor>

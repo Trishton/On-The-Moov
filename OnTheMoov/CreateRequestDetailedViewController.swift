@@ -62,10 +62,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
             else if let placemark = placemarks?.first {
                 let address = [placemark.name,
                                placemark.subThoroughfare,
-                               placemark.thoroughfare,
-                               placemark.locality,
-                               placemark.subAdministrativeArea,
-                               placemark.administrativeArea].compactMap({$0}).joined(separator: ", ")
+                               placemark.thoroughfare].compactMap({$0}).joined(separator: ", ")
                 self.meetupLoc.text = address
             }
         }
