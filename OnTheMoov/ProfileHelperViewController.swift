@@ -17,6 +17,10 @@ class ProfileHelperViewController: UIViewController {
     @IBOutlet weak var yearLabel: UILabel!
     @IBOutlet weak var orgLabel: UILabel!
     @IBOutlet weak var bioLabel: UILabel!
+    @IBOutlet weak var profilePic: UIImageView!
+    
+    // firebase database
+    let database = Firestore.firestore()
     var userUID:String = ""
     
     override func viewWillAppear(_ animated: Bool) {
@@ -36,9 +40,18 @@ class ProfileHelperViewController: UIViewController {
         super.viewDidLoad()
         getUserInfo()
         // Do any additional setup after loading the view.
+        
+        // make profile pics circular
+        profilePic.layer.masksToBounds = true
+        profilePic.layer.borderWidth = 2
+        profilePic.layer.borderColor = UIColor.lightGray.cgColor
+        profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
     
-
+    override func viewWillAppear(_ animated: Bool) {
+        propogateProfilePhoto()
+    }
+    
     func getUserInfo(){
         let firestore = Firestore.firestore()
         let userRef = firestore.collection("helper").document(userUID)
@@ -55,5 +68,35 @@ class ProfileHelperViewController: UIViewController {
             }
         }
     }
-
+    
+    // add profile photo for display
+    func propogateProfilePhoto() {
+        // get the photo url of this user
+        let docRef = database.collection("helper").document(userUID)
+        let field = "profilePhotoURL"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                // get the photo url from firestore
+                let profilePhotoURL = document.get(field) as! String
+                print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
+                guard let url = URL(string: profilePhotoURL) else { return }
+                
+                // download profile photo from firestorage and display to image view
+                let task = URLSession.shared.dataTask(with: url) {
+                    data, _, err in
+                    guard let data = data, err == nil else { return }
+                    
+                    DispatchQueue.main.async {
+                        let image = UIImage(data: data)
+                        self.profilePic.image = image
+                    }
+                }
+                task.resume()
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
 }

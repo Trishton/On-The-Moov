@@ -77,7 +77,6 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     }
     
     func getAllTeams(){
-        guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
         // Get all available teams
         firestore.collection("disabled").getDocuments() { (querySnapshot, err) in

@@ -19,6 +19,7 @@ class ProfileDisabledViewController: UIViewController {
     @IBOutlet weak var pronounsLabel: UILabel!
     @IBOutlet weak var nameLabel: UILabel!
     
+<<<<<<< HEAD
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -31,15 +32,27 @@ class ProfileDisabledViewController: UIViewController {
                 }
 
     }
+=======
+    // firebase database
+    let database = Firestore.firestore()
+>>>>>>> a0e4573c6eef27f5455eb10d285d72f993e76a87
     
     var teamUID:String = ""
     override func viewDidLoad() {
         super.viewDidLoad()
         getUserInfo()
-        // Do any additional setup after loading the view.
+        
+        // make profile pics circular
+        profilePic.layer.masksToBounds = true
+        profilePic.layer.borderWidth = 2
+        profilePic.layer.borderColor = UIColor.lightGray.cgColor
+        profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
     
-
+    override func viewWillAppear(_ animated: Bool) {
+        propogateProfilePhoto()
+    }
+    
     func getUserInfo(){
         let firestore = Firestore.firestore()
         let teamRef = firestore.collection("disabled").document(teamUID)
@@ -52,6 +65,37 @@ class ProfileDisabledViewController: UIViewController {
                 self.bioLabel.text = user.bio
             case .failure(let error):
                 print("Error decoding user: \(error)")
+            }
+        }
+    }
+    
+    // add profile photo for display
+    func propogateProfilePhoto() {
+        // get the photo url of this user
+        let docRef = database.collection("disabled").document(teamUID)
+        let field = "profilePhotoURL"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                // get the photo url from firestore
+                let profilePhotoURL = document.get(field) as! String
+                print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
+                guard let url = URL(string: profilePhotoURL) else { return }
+                
+                // download profile photo from firestorage and display to image view
+                let task = URLSession.shared.dataTask(with: url) {
+                    data, _, err in
+                    guard let data = data, err == nil else { return }
+                    
+                    DispatchQueue.main.async {
+                        let image = UIImage(data: data)
+                        self.profilePic.image = image
+                    }
+                }
+                task.resume()
+            } else {
+                print("Document does not exist in cache")
             }
         }
     }

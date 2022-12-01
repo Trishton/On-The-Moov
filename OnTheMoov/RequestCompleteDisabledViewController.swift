@@ -6,6 +6,7 @@
 //
 
 import UIKit
+import FirebaseFirestore
 
 class RequestCompleteDisabledViewController: UIViewController {
 
@@ -16,8 +17,11 @@ class RequestCompleteDisabledViewController: UIViewController {
     @IBOutlet weak var requestTypeLabel: UILabel!
     @IBOutlet weak var meetupLocLabel: UILabel!
     @IBOutlet weak var destLocLabel: UILabel!
+    @IBOutlet weak var profilePic: UIImageView!
     
     var helpRequest:HelpRequest? = nil
+    // firebase database
+    let database = Firestore.firestore()
     
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
@@ -40,10 +44,48 @@ class RequestCompleteDisabledViewController: UIViewController {
         meetupLocLabel.text = helpReq.meetupLoc
         destLocLabel.text = helpReq.dropoffLoc
         statusLabel.text = "Status: " + helpReq.status
+        
+        propogateProfilePhoto(helpReqUid: helpReq.acceptedUID!)
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        // make profile pics circular
+        profilePic.layer.masksToBounds = true
+        profilePic.layer.borderWidth = 2
+        profilePic.layer.borderColor = UIColor.lightGray.cgColor
+        profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
 
+    // add profile photo for display
+    func propogateProfilePhoto(helpReqUid: String) {
+        // get the photo url of this user
+        let docRef = database.collection("helper").document(helpReqUid)
+        let field = "profilePhotoURL"
+        
+        docRef.getDocument(source: .cache) {
+            (document, error) in
+            if let document = document {
+                // get the photo url from firestore
+                let profilePhotoURL = document.get(field) as! String
+                print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
+                guard let url = URL(string: profilePhotoURL) else { return }
+                
+                // download profile photo from firestorage and display to image view
+                let task = URLSession.shared.dataTask(with: url) {
+                    data, _, err in
+                    guard let data = data, err == nil else { return }
+                    
+                    DispatchQueue.main.async {
+                        let image = UIImage(data: data)
+                        self.profilePic.image = image
+                    }
+                }
+                task.resume()
+            } else {
+                print("Document does not exist in cache")
+            }
+        }
+    }
 }

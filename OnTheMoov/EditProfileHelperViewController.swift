@@ -239,21 +239,20 @@ class EditProfileHelperViewController: UIViewController, UITextFieldDelegate {
     
     func storeUserInformation(profilePhotoURL:String){
         let uid = getCurrentUserUID()
-        let fcmtoken = Messaging.messaging().fcmToken
         let docRef = database.collection("helper").document(getCurrentUserUID())
         
         docRef.getDocument(source: .cache) {
             (document, error) in
-            if let document = document {
-                let email = document.get("email") as! String
-                
-                let userData = HelperStudent(name: self.nameField.text!, org: self.orgField.text!, pronouns: self.pronounsField.text!, year: self.yearField.text!, bio: self.bioField.text!, email: email, uid: uid, fcmToken: fcmtoken!, profilePhotoURL: profilePhotoURL)
-                
-                do {
-                    try self.database.collection("helper").document(uid).setData(from:userData)
-                } catch let error {
-                    print("\n\n\nError writing user data to Firestore: \(error)\n\n\n\n")
-                }
+            if error == nil {
+                // update data in firestore
+                self.database.collection("helper").document(uid).updateData([
+                        "name": self.nameField.text!,
+                        "pronouns": self.pronounsField.text!,
+                        "year": self.yearField.text!,
+                        "bio": self.bioField.text!,
+                        "organization": self.orgField.text!,
+                        "profilePhotoURL": profilePhotoURL
+                ])
             } else {
                 print("Document does not exist in cache")
             }
