@@ -33,6 +33,10 @@ class ProfileDisabledViewController: UIViewController {
                     self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
                 }
         propogateProfilePhoto()
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     override func viewDidLoad() {
@@ -44,6 +48,13 @@ class ProfileDisabledViewController: UIViewController {
         profilePic.layer.borderWidth = 2
         profilePic.layer.borderColor = UIColor.lightGray.cgColor
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
+    }
+    
+    func updateLabelFontSize(fontSize: Double) {
+        nameLabel.font = nameLabel.font.withSize(fontSize)
+        pronounsLabel.font = pronounsLabel.font.withSize(fontSize)
+        yearLabel.font = yearLabel.font.withSize(fontSize)
+        bioLabel.font = bioLabel.font.withSize(fontSize)
     }
     
     func getUserInfo(){

@@ -35,6 +35,10 @@ class ProfileHelperViewController: UIViewController {
                     self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
                 }
         propogateProfilePhoto()
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     override func viewDidLoad() {
@@ -49,6 +53,13 @@ class ProfileHelperViewController: UIViewController {
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
     
+    func updateLabelFontSize(fontSize: Double) {
+        nameField.font = nameField.font.withSize(fontSize)
+        pronounsField.font = pronounsField.font.withSize(fontSize)
+        yearLabel.font = yearLabel.font.withSize(fontSize)
+        bioLabel.font = bioLabel.font.withSize(fontSize)
+        orgLabel.font = orgLabel.font.withSize(fontSize)
+    }
     
     func getUserInfo(){
         let firestore = Firestore.firestore()

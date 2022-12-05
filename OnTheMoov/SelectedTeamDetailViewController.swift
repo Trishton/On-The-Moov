@@ -16,7 +16,6 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     @IBOutlet weak var teamImage: UIImageView!
     @IBOutlet weak var teamLabel: UILabel!
     @IBOutlet weak var joinTeamButton: UIButton!
-    
     @IBOutlet weak var teamMembersLabel: UILabel!
     @IBOutlet weak var viewProfileLabel: UIButton!
     let textCellIdentifier = "TextCell"
@@ -56,6 +55,10 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         memberList = []
         getMembers()
         propogateProfilePhoto()
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     
@@ -69,6 +72,10 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         teamImage.layer.borderWidth = 2
         teamImage.layer.borderColor = UIColor.lightGray.cgColor
         teamImage.layer.cornerRadius = (teamImage.image?.size.width)! / 2.0
+    }
+    
+    func updateLabelFontSize(fontSize: Double) {
+       // teamMembersLabel.font = teamMembersLabel.font.withSize(fontSize)
     }
     
     // add profile photo for display
