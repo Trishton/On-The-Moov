@@ -14,8 +14,43 @@ import UIKit
 
 class RegistrationViewController: UIViewController {
     
+    @IBOutlet weak var createDisabledProfile: UIButton!
+    
+    @IBOutlet weak var createStudentProfile: UIButton!
+    
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        // Format buttons
+        let font1 = UIFont(name: "Helvetica Neue Bold", size: 30.0)
+        let font2 = UIFont(name: "Helvetica Neue", size: 15.0)
+        let darkOrange = UIColor(red: CGFloat(181.0/255.0), green: CGFloat(103.0/255), blue: CGFloat(36.0/255), alpha: 1)
+
+        // Create attributes for large and small text
+        let attributesLarge: [NSAttributedString.Key: Any] = [
+            .font: font1!,
+            .foregroundColor: darkOrange,
+        ]
+        let attributesSmall: [NSAttributedString.Key: Any] = [
+            .font: font2!,
+            .foregroundColor: UIColor.white,
+        ]
+        
+        // Set disabled button text
+        let attributedDisabled1 = NSMutableAttributedString(string: "I am a disabled student and want to", attributes: attributesSmall)
+        let attributedDisabled2 = NSAttributedString(string: "\nCREATE A TEAM", attributes: attributesLarge)
+        attributedDisabled1.append(attributedDisabled2)
+        
+        createDisabledProfile.setAttributedTitle(attributedDisabled1, for: .normal)
+        createDisabledProfile.titleLabel?.textAlignment = .center
+        
+        // Set student helper button text
+        let attributedHelper1 = NSMutableAttributedString(string: "I am a student helper and want to", attributes: attributesSmall)
+        let attributedHelper2 = NSAttributedString(string: "\nJOIN A TEAM", attributes: attributesLarge)
+        attributedHelper1.append(attributedHelper2)
+        
+        createStudentProfile.setAttributedTitle(attributedHelper1, for: .normal)
+        createStudentProfile.titleLabel?.textAlignment = .center
     }
     
     override func viewWillAppear(_ animated: Bool) {
