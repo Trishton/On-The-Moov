@@ -12,8 +12,9 @@ import FirebaseFirestoreSwift
 
 class ProfileHelperViewController: UIViewController {
 
-    @IBOutlet weak var nameLabel: UILabel!
-    @IBOutlet weak var pronounsLabel: UILabel!
+    
+    @IBOutlet weak var nameField: UILabel!
+    @IBOutlet weak var pronounsField: UILabel!
     @IBOutlet weak var yearLabel: UILabel!
     @IBOutlet weak var orgLabel: UILabel!
     @IBOutlet weak var bioLabel: UILabel!
@@ -55,8 +56,8 @@ class ProfileHelperViewController: UIViewController {
         userRef.getDocument(as: HelperStudent.self) { result in
          switch result {
             case .success(let user):
-                self.nameLabel.text = user.name
-                self.pronounsLabel.text = user.pronouns
+                self.nameField.text = user.name
+                self.pronounsField.text = user.pronouns
                 self.yearLabel.text = user.year
                 self.orgLabel.text = user.organization
                 self.bioLabel.text = user.bio

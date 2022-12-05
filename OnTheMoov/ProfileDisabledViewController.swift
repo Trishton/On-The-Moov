@@ -12,13 +12,11 @@ import FirebaseFirestoreSwift
 
 class ProfileDisabledViewController: UIViewController {
 
-    
     @IBOutlet weak var profilePic: UIImageView!
-    @IBOutlet weak var bioLabel: UILabel!
-    @IBOutlet weak var yearLabel: UILabel!
-    @IBOutlet weak var pronounsLabel: UILabel!
     @IBOutlet weak var nameLabel: UILabel!
-
+    @IBOutlet weak var pronounsLabel: UILabel!
+    @IBOutlet weak var yearLabel: UILabel!
+    @IBOutlet weak var bioLabel: UILabel!
     // firebase database
     let database = Firestore.firestore()
     

@@ -19,12 +19,12 @@ let LOCATION_SHARING = "locationSharing"
 let PUSH_NOTIFICATIONS = "pushNotifications"
 let ON = "On"
 let OFF = "Off"
-let PX_16 = "16px"
-let PX_20 = "20px"
-let PX_24 = "24px"
+let PX_16 = "16.0"
+let PX_20 = "20.0"
+let PX_24 = "24.0"
 
 
-class SettingsHelperViewController: UIViewController {
+class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDelegate {
 
     @IBOutlet weak var pushNotificationsSegmentControl: UISegmentedControl!
     @IBOutlet weak var colorBlindSegmentControl: UISegmentedControl!
@@ -111,9 +111,22 @@ class SettingsHelperViewController: UIViewController {
         let pushNotifications = userDefaults.string(forKey: PUSH_NOTIFICATIONS)
         if pushNotifications == ON {
             pushNotificationsSegmentControl.selectedSegmentIndex = 0
-            // do work here for notifs
+            
+            // enable notifs
+            let center  = UNUserNotificationCenter.current()
+               center.delegate = self
+               center.requestAuthorization(options: [.sound, .alert, .badge]) { (granted, error) in
+                    if error == nil{
+                       DispatchQueue.main.async(execute: {
+                             UIApplication.shared.registerForRemoteNotifications()
+                       })
+                    }
+               }
         } else if pushNotifications == OFF {
             pushNotificationsSegmentControl.selectedSegmentIndex = 1
+            
+            // disable notifs
+            UIApplication.shared.unregisterForRemoteNotifications()
         }
     }
     

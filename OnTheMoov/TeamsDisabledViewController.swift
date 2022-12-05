@@ -16,6 +16,8 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     @IBOutlet weak var teamMembers: UITableView!
     @IBOutlet weak var profilePic: UIImageView!
     
+    @IBOutlet weak var teamMemberLabel: UILabel!
+    
     var memberList: [HelperStudent] = []
     // firebase database
     let firestore = Firestore.firestore()

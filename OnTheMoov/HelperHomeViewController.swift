@@ -14,6 +14,10 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
 
     @IBOutlet weak var recentRequests: UITableView!
     @IBOutlet weak var activeRequestButton: UIButton!
+    
+    @IBOutlet weak var recentRequestsLabel: UILabel!
+    
+    @IBOutlet weak var activeRequestsLabel: UILabel!
     var request_uid: String? = nil
     var requestList: [HelpRequest] = []
     let firestore = Firestore.firestore()

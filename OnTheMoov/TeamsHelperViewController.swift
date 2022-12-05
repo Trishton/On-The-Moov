@@ -15,6 +15,8 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
 
     @IBOutlet weak var availableTeams: UITableView!
     @IBOutlet weak var myTeam: UIButton!
+    @IBOutlet weak var myTeamLabel: UILabel!
+    @IBOutlet weak var availableTeamsLabel: UILabel!
     
     let textCellIdentifier2 = "TextCell2"
     var myTeamId = ""
@@ -31,6 +33,10 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
                     self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
                 }
         getMyTeam()
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     override func viewDidLoad() {
@@ -40,6 +46,11 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         self.myTeam.setTitle("No team yet, join a team below", for: .normal)
         teamList = []
         getAllTeams()
+    }
+    
+    func updateLabelFontSize(fontSize: Double) {
+        myTeamLabel.font = myTeamLabel.font.withSize(fontSize)
+        availableTeamsLabel.font = availableTeamsLabel.font.withSize(fontSize)
     }
     
     @IBAction func teamButton(_ sender: Any) {

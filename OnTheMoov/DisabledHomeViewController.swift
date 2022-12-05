@@ -14,6 +14,8 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
     @IBOutlet weak var recentRequests: UITableView!
     @IBOutlet weak var activeRequestButton: UIButton!
     
+    @IBOutlet weak var recentRequestLabel: UILabel!
+    
     var request_uid: String? = nil
     var requestList: [HelpRequest] = []
     

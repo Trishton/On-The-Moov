@@ -16,6 +16,9 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     @IBOutlet weak var teamImage: UIImageView!
     @IBOutlet weak var teamLabel: UILabel!
     @IBOutlet weak var joinTeamButton: UIButton!
+    
+    @IBOutlet weak var teamMembersLabel: UILabel!
+    @IBOutlet weak var viewProfileLabel: UIButton!
     let textCellIdentifier = "TextCell"
     
     var teamUID:String = ""
