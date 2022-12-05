@@ -15,6 +15,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     @IBOutlet weak var teamLabel: UILabel!
     @IBOutlet weak var teamMembers: UITableView!
     @IBOutlet weak var profilePic: UIImageView!
+    @IBOutlet weak var teamMemberLabel: UILabel!
     
     var memberList: [HelperStudent] = []
     // firebase database
@@ -42,6 +43,10 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
         memberList = []
         getMembers()
         propogateProfilePhoto(userUID: uid)
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     override func viewDidLoad() {
@@ -55,6 +60,10 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
         profilePic.layer.borderWidth = 2
         profilePic.layer.borderColor = UIColor.lightGray.cgColor
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
+    }
+    
+    func updateLabelFontSize(fontSize: Double) {
+        teamMemberLabel.font = teamMemberLabel.font.withSize(fontSize)
     }
     
     // add profile photo for display

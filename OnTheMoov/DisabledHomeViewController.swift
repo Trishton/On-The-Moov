@@ -13,6 +13,7 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
 
     @IBOutlet weak var recentRequests: UITableView!
     @IBOutlet weak var activeRequestButton: UIButton!
+    @IBOutlet weak var recentRequestLabel: UILabel!
     
     var request_uid: String? = nil
     var requestList: [HelpRequest] = []
@@ -47,6 +48,10 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         }
         requestList = []
         getRecentRequests()
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     
@@ -54,6 +59,10 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         super.viewDidLoad()
         recentRequests.delegate = self
         recentRequests.dataSource = self
+    }
+    
+    func updateLabelFontSize(fontSize: Double) {
+        recentRequestLabel.font = recentRequestLabel.font.withSize(fontSize)
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

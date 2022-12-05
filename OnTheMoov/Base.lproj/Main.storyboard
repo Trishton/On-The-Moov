@@ -1779,11 +1779,11 @@
                     <navigationItem key="navigationItem" id="5af-Jm-t2z"/>
                     <connections>
                         <outlet property="bioLabel" destination="EFi-k3-coq" id="wNG-mV-qU9"/>
-                        <outlet property="nameLabel" destination="cVl-KY-At9" id="lLR-K7-ae5"/>
+                        <outlet property="nameField" destination="cVl-KY-At9" id="viQ-j6-rB8"/>
                         <outlet property="orgLabel" destination="msN-fk-VDn" id="Itt-Pn-5PQ"/>
                         <outlet property="profilePic" destination="I6f-mC-BCR" id="0Wu-jf-7tz"/>
-                        <outlet property="pronounsLabel" destination="3CL-Vo-hjS" id="F1w-Ql-cgc"/>
-                        <outlet property="yearLabel" destination="cQv-Wf-ctQ" id="HGb-tM-wz8"/>
+                        <outlet property="pronounsField" destination="3CL-Vo-hjS" id="4Xe-75-HYS"/>
+                        <outlet property="yearLabel" destination="cQv-Wf-ctQ" id="ViE-9M-Ayg"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="zMe-Pu-Mne" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2159,11 +2159,11 @@
                     </view>
                     <navigationItem key="navigationItem" id="NLm-eY-qBj"/>
                     <connections>
-                        <outlet property="bioLabel" destination="Yje-VY-KfF" id="Pg3-W5-X6x"/>
-                        <outlet property="nameLabel" destination="zS7-ah-zLw" id="owo-cw-qFW"/>
+                        <outlet property="bioLabel" destination="Yje-VY-KfF" id="Kdl-7f-33n"/>
+                        <outlet property="nameLabel" destination="zS7-ah-zLw" id="Qk3-qC-1L1"/>
                         <outlet property="profilePic" destination="gkM-RF-MQK" id="mnq-Or-8cx"/>
-                        <outlet property="pronounsLabel" destination="4b0-2N-x8n" id="zoQ-Hc-o9d"/>
-                        <outlet property="yearLabel" destination="RGF-no-eeb" id="inq-pK-Irm"/>
+                        <outlet property="pronounsLabel" destination="4b0-2N-x8n" id="giT-CY-cGT"/>
+                        <outlet property="yearLabel" destination="RGF-no-eeb" id="eHV-tG-QJ7"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="eBC-qa-vRc" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2237,7 +2237,9 @@
                     <navigationItem key="navigationItem" id="scf-fL-k42"/>
                     <connections>
                         <outlet property="activeRequestButton" destination="ANy-IA-kmd" id="VJW-nj-zvi"/>
+                        <outlet property="activeRequestsLabel" destination="Xfs-wd-Jn4" id="gE3-Uf-nXm"/>
                         <outlet property="recentRequests" destination="4tF-wd-KGJ" id="Jbd-ar-RdK"/>
+                        <outlet property="recentRequestsLabel" destination="qWm-Ra-Iha" id="zOH-aJ-14Y"/>
                         <segue destination="3k7-2r-Mfn" kind="show" identifier="RequestDetailedSegue" id="6yE-18-2cQ"/>
                         <segue destination="bKi-H8-AeC" kind="presentation" identifier="AcceptedRequestSegue" modalPresentationStyle="fullScreen" id="Q6c-Ao-Ng6"/>
                     </connections>
@@ -2324,6 +2326,8 @@
                         <outlet property="teamImage" destination="Kpc-7B-wGm" id="LgF-5r-pp7"/>
                         <outlet property="teamLabel" destination="JvG-6c-JYa" id="VY3-oN-lgk"/>
                         <outlet property="teamMembers" destination="41l-Xb-qU4" id="gdq-sd-P6W"/>
+                        <outlet property="teamMembersLabel" destination="336-5H-pFv" id="cv5-07-XZq"/>
+                        <outlet property="viewProfileLabel" destination="2K6-j9-h91" id="OYQ-TI-eXX"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="BYr-sm-aie" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -2932,6 +2936,7 @@
                     <navigationItem key="navigationItem" id="3X0-Ka-9uC"/>
                     <connections>
                         <outlet property="activeRequestButton" destination="P0w-02-MXj" id="cRl-jt-FMe"/>
+                        <outlet property="recentRequestLabel" destination="Mwf-6Q-j9T" id="NRh-zm-Cr8"/>
                         <outlet property="recentRequests" destination="QGg-PT-WwD" id="tdv-i1-z3n"/>
                         <segue destination="wRD-jL-A1N" kind="show" identifier="CreateRequestSegue" id="T0K-Tj-iHR"/>
                         <segue destination="16L-gX-87L" kind="presentation" identifier="DetailedRequestSegue" modalPresentationStyle="fullScreen" id="pzs-hN-E1V"/>
@@ -3003,7 +3008,9 @@
                     <navigationItem key="navigationItem" id="9K7-Yr-59q"/>
                     <connections>
                         <outlet property="availableTeams" destination="vAY-vT-K2N" id="jWT-n1-mIZ"/>
+                        <outlet property="availableTeamsLabel" destination="mhT-Fj-SjH" id="iDl-vf-Kw4"/>
                         <outlet property="myTeam" destination="Vbg-hT-31J" id="MCg-hc-WeS"/>
+                        <outlet property="myTeamLabel" destination="T8m-Mo-XGz" id="b8q-Kw-D5F"/>
                         <segue destination="EAu-Y2-Qk3" kind="show" identifier="MyTeamSegue" id="92K-lS-3uk"/>
                     </connections>
                 </viewController>
@@ -3272,6 +3279,7 @@
                     <connections>
                         <outlet property="profilePic" destination="5tU-10-wmK" id="8k9-JX-biv"/>
                         <outlet property="teamLabel" destination="QyU-qG-Yky" id="25f-lt-npI"/>
+                        <outlet property="teamMemberLabel" destination="1GU-sA-GIU" id="xZu-CM-kZL"/>
                         <outlet property="teamMembers" destination="M1C-Rt-Bxo" id="cwG-22-9GS"/>
                     </connections>
                 </viewController>
@@ -3302,14 +3310,14 @@
     <inferredMetricsTieBreakers>
         <segue reference="92K-lS-3uk"/>
         <segue reference="30m-dF-2Q4"/>
-        <segue reference="sdR-9g-Fns"/>
-        <segue reference="NQz-SO-kJW"/>
-        <segue reference="iZb-s9-XXK"/>
+        <segue reference="IFi-fX-NA0"/>
+        <segue reference="Q6c-Ao-Ng6"/>
+        <segue reference="b08-qe-AOl"/>
         <segue reference="DxB-1f-80p"/>
         <segue reference="Hjc-a4-vnh"/>
         <segue reference="Ez2-3b-TQk"/>
-        <segue reference="Tln-ev-xYm"/>
-        <segue reference="KfE-qK-kDC"/>
+        <segue reference="pzs-hN-E1V"/>
+        <segue reference="TcL-FH-b2T"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="OnTheMoovLogo" width="568" height="523"/>

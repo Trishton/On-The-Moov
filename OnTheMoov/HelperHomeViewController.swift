@@ -14,6 +14,8 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
 
     @IBOutlet weak var recentRequests: UITableView!
     @IBOutlet weak var activeRequestButton: UIButton!
+    @IBOutlet weak var recentRequestsLabel: UILabel!
+    @IBOutlet weak var activeRequestsLabel: UILabel!
     var request_uid: String? = nil
     var requestList: [HelpRequest] = []
     let firestore = Firestore.firestore()
@@ -45,12 +47,21 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
         }
         requestList = []
         getRecentRequests()
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         recentRequests.delegate = self
         recentRequests.dataSource = self
+    }
+    
+    func updateLabelFontSize(fontSize: Double) {
+        recentRequestsLabel.font = recentRequestsLabel.font.withSize(fontSize)
+        activeRequestsLabel.font = activeRequestsLabel.font.withSize(fontSize)
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {

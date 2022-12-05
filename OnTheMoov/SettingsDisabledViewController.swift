@@ -15,7 +15,7 @@ import FirebaseAuth
 import FirebaseFirestore
 
 
-class SettingsDisabledViewController: UIViewController {
+class SettingsDisabledViewController: UIViewController, UNUserNotificationCenterDelegate {
     
     @IBOutlet weak var pushNotificationsSegmentControl: UISegmentedControl!
     @IBOutlet weak var colorBlindSegmentControl: UISegmentedControl!
@@ -23,6 +23,7 @@ class SettingsDisabledViewController: UIViewController {
     @IBOutlet weak var anyoneCanFindTeamSegmentControl: UISegmentedControl!
     @IBOutlet weak var locationSharingSegmentControl: UISegmentedControl!
     @IBOutlet weak var profilePhoto: UIImageView!
+    
     
     // user defaults reference
     let userDefaults = UserDefaults.standard
@@ -56,6 +57,7 @@ class SettingsDisabledViewController: UIViewController {
                     overrideUserInterfaceStyle = .light
                     self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
                 }
+                
         updateProfilePhoto()
     }
     
@@ -103,9 +105,22 @@ class SettingsDisabledViewController: UIViewController {
         let pushNotifications = userDefaults.string(forKey: PUSH_NOTIFICATIONS)
         if pushNotifications == ON {
             pushNotificationsSegmentControl.selectedSegmentIndex = 0
-            // do work here for notifs
+            
+            // enable notifs
+            let center  = UNUserNotificationCenter.current()
+               center.delegate = self
+               center.requestAuthorization(options: [.sound, .alert, .badge]) { (granted, error) in
+                    if error == nil{
+                       DispatchQueue.main.async(execute: {
+                             UIApplication.shared.registerForRemoteNotifications()
+                       })
+                    }
+               }
         } else if pushNotifications == OFF {
             pushNotificationsSegmentControl.selectedSegmentIndex = 1
+            
+            // disable notifs
+            UIApplication.shared.unregisterForRemoteNotifications()
         }
     }
     
@@ -125,6 +140,8 @@ class SettingsDisabledViewController: UIViewController {
         let fontSize = userDefaults.string(forKey: FONT_SIZE)
         if fontSize == PX_16 {
             fontSizeSegmentControl.selectedSegmentIndex = 0
+            
+            
             // do work here for notifs
         } else if fontSize == PX_20 {
             fontSizeSegmentControl.selectedSegmentIndex = 1
