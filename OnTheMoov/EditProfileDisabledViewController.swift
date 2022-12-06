@@ -17,7 +17,6 @@ import FirebaseMessaging
 class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
     
     @IBOutlet weak var yearField: UITextField!
-    @IBOutlet weak var accomField: UITextField!
     @IBOutlet weak var bioField: UITextField!
     @IBOutlet weak var pronounsField: UITextField!
     @IBOutlet weak var nameField: UITextField!
@@ -44,7 +43,6 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
 
         // Do any additional setup after loading the view.
         yearField.delegate = self
-        accomField.delegate = self
         bioField.delegate = self
         pronounsField.delegate = self
         nameField.delegate = self
