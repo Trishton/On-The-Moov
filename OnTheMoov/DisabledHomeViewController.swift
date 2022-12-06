@@ -68,15 +68,15 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         // Create attributes for large and small text
         let attributesLarge: [NSAttributedString.Key: Any] = [
             .font: font1!,
-            .foregroundColor: UIColor.black,
+            .foregroundColor: UIColor.white,
         ]
         let attributesSmall: [NSAttributedString.Key: Any] = [
             .font: font2!,
             .foregroundColor: UIColor.white,
         ]
         // Create strings
-        let attributedRequest1 = NSMutableAttributedString(string: "Request help to", attributes: attributesSmall)
-        let attributedRequest2 = NSAttributedString(string: "\nget on the moov!", attributes: attributesLarge)
+        let attributedRequest1 = NSMutableAttributedString(string: "Request help to get", attributes: attributesSmall)
+        let attributedRequest2 = NSAttributedString(string: "\nOn the Moov!", attributes: attributesLarge)
         // Append Strings
         attributedRequest1.append(attributedRequest2)
         
