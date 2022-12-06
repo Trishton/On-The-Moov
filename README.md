@@ -6,7 +6,7 @@
 
 **Name of Project:** OnTheMoov
 
-**Dependencies:** Xcode 14.0.1, Swift 5, FirebaseAuth, FirebaseFirestore, FirebastStorage, FirebaseMessaging
+**Dependencies:** Xcode 14.0.1, Swift 5, FirebaseAuth, FirebaseFirestore, FirebaseStorage, FirebaseMessaging
 
 
 **Special Instructions:**
