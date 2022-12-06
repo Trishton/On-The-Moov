@@ -19,7 +19,7 @@
         * Password: something
 
     * Helper Example
-        * Email: testjosh@gmail.com
+        * Email: testbrian@gmail.com
         * Password: something
 
 | Feature                         | Description                                                                                                                                                                   | Release Planned | Release Actual                                                  | Deviations (if any)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Percentage Worked On                               |
