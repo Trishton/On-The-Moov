@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  DisabledHomeViewController.swift
 //  OnTheMoov
 //
@@ -21,6 +26,7 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
     
     let firestore = Firestore.firestore()
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -85,14 +91,17 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         requestHelpButton.titleLabel?.textAlignment = .center
     }
     
+    // Updatse font size of label
     func updateLabelFontSize(fontSize: Double) {
         recentRequestLabel.font = recentRequestLabel.font.withSize(fontSize)
     }
     
+    // Returns number of requests in table
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return requestList.count
     }
     
+    // Retrieves requests from Firestore
     func getRecentRequests() {
         print("GETTING RECENT REQUESTS")
         guard let uid = Auth.auth().currentUser?.uid else { return }
@@ -113,6 +122,7 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         }
     }
     
+    // Creates cell in tableView for each request retrieved
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = recentRequests.dequeueReusableCell(withIdentifier: "RecentRequestCell", for: indexPath as IndexPath)
         let row = indexPath.row
@@ -123,15 +133,17 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         return cell
     }
     
-    // Post selection animation
+    // Deselects row after selection animation
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         recentRequests.deselectRow(at: indexPath, animated: true)
     }
     
+    // Segues to RequestCreationVC
     @IBAction func requestHelpPressed(_ sender: Any) {
         performSegue(withIdentifier: "CreateRequestSegue", sender: nil)
     }
     
+    // Shows active request or alert if no request currently active
     @IBAction func activeRequestPressed(_ sender: Any) {
         if request_uid == nil {
             let controller = UIAlertController(
@@ -161,6 +173,7 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         }
     }
     
+    // Passes help request to appropriate VC
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "DetailedRequestSegue" {
             let nextVC = segue.destination as! RequestDisabledViewController

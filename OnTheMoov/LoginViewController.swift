@@ -24,6 +24,7 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
     
     @IBOutlet weak var registerButton: UIButton!
     
+    // Shows dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -68,7 +69,6 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
                         self.performSegue(withIdentifier: "HelperLoginSegue", sender: nil)
                     }
                 }
-//                self.performSegue(withIdentifier: "LoginSegue", sender: nil)
                 self.emailField.text = nil
                 self.passwordField.text = nil
             }
@@ -80,6 +80,7 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
         return true
     }
     
+    // Dismisses keyboard
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         self.view.endEditing(true)
     }

@@ -12,6 +12,7 @@
 
 import FirebaseFirestore
 
+// Represents a helper student, aligns with Collection on Firestore
 struct HelperStudent: Codable {
     var name: String
     var my_team: String?

@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  SettingsHelperViewController.swift
 //  OnTheMoov
 //
@@ -28,10 +33,10 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
     @IBOutlet weak var darkModeLabel: UILabel!
     @IBOutlet weak var fontSizeLabel: UILabel!
     
-    // user defaults reference
+    // User defaults reference
     let userDefaults = UserDefaults.standard
     
-    // firestore
+    // Firestore database
     let database = Firestore.firestore()
     
     override func viewDidLoad() {
@@ -48,6 +53,7 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         updateFontSize()
     }
     
+    // Propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         let userDefaults = UserDefaults.standard
                 if userDefaults.string(forKey: COLOR_BLIND) == ON {
@@ -59,16 +65,18 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
                 } 
         updateProfilePhoto()
         
-        // update font size
+        // Update font size
         guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
         updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
+    // Updates font on screen
     func updateLabelFontSize(fontSize: Double) {
         darkModeLabel.font = darkModeLabel.font.withSize(fontSize)
         fontSizeLabel.font = fontSizeLabel.font.withSize(fontSize)
     }
     
+    // Retrieves current user UID
     private func getCurrentUserUID() -> String {
         guard let uid = Auth.auth().currentUser?.uid else {
             print("\n\n\nCOULD NOT RETREIVE USER ID\n\n")
@@ -77,6 +85,7 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         return uid
     }
     
+    // Updates user profile photos
     private func updateProfilePhoto() {
         // get the photo url of this user
         let docRef = database.collection("helper").document(getCurrentUserUID())
@@ -107,7 +116,7 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         }
     }
     
-    // update the color blind segment control
+    // Update the color blind segment control
     private func updateColorBlind() {
         let colorBlind = userDefaults.string(forKey: COLOR_BLIND)
         if colorBlind == OFF {
@@ -118,7 +127,7 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         }
     }
     
-    // update the font size segment control
+    // Update the font size segment control
     private func updateFontSize() {
         let fontSize = userDefaults.string(forKey: FONT_SIZE)
         if fontSize == PX_16 {
@@ -139,6 +148,7 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         }
     }
     
+    // Updates colorblind segment control depending on selected segment
     @IBAction func colorBlindSegmentChanged(_ sender: Any) {
         switch colorBlindSegmentControl.selectedSegmentIndex {
         case 0:
@@ -154,6 +164,7 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         updateColorBlind()
     }
     
+    // Updates font size segment control depending on selected segment
     @IBAction func fontSizeSegmentChanged(_ sender: Any) {
         switch fontSizeSegmentControl.selectedSegmentIndex {
         case 0:
@@ -169,6 +180,7 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         updateFontSize()
     }
     
+    // Logs out user
     @IBAction func logoutButtonPressed(_ sender: Any) {
         do {
             try Auth.auth().signOut()

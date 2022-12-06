@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  CreateRequestDetailedViewController.swift
 //  OnTheMoov
 //
@@ -19,10 +24,12 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
     @IBOutlet weak var meetupLoc: UITextField!
     @IBOutlet weak var currLocation: MKMapView!
     
+    @IBOutlet weak var errorMessage: UILabel!
     var requestType = "Escort"
     let firestore = Firestore.firestore()
     let manager = CLLocationManager()
     
+    // Propagates location of the user
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         manager.desiredAccuracy = kCLLocationAccuracyBest
@@ -31,6 +38,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         manager.startUpdatingLocation()
     }
     
+    // Freezes first location and renders
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         if let location = locations.first{
             manager.stopUpdatingLocation()
@@ -39,6 +47,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         }
     }
     
+    // Renders current location on map
     func render(_ location: CLLocation){
         let coordinate = CLLocationCoordinate2D(latitude: location.coordinate.latitude, longitude: location.coordinate.longitude)
         
@@ -53,6 +62,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         currLocation.addAnnotation(pin)
     }
     
+    // Converts location to address
     func getAddress(_ location: CLLocation){
         let geocoder = CLGeocoder()
         geocoder.reverseGeocodeLocation(location) { (placemarks, error) in
@@ -71,6 +81,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         }
     }
     
+    // Applies night mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -84,6 +95,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
 
     }
     
+    // Enables date picker for time on request creation
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -104,6 +116,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         dropoffTime.text = formatTime(date: timePicker.date)
     }
     
+    // Helper function to format time into short format
     func formatTime(date: Date) -> String {
         let formatter = DateFormatter()
         formatter.timeStyle = .short
@@ -116,10 +129,12 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         return true
     }
     
+    // Ends editing on textfield
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         self.view.endEditing(true)
     }
     
+    // Changes requestType based on selected segment
     @IBAction func onReqSegmentChanged(_ sender:Any) {
         switch requestTypeSeg.selectedSegmentIndex {
         case 0: requestType = "Escort"
@@ -130,20 +145,20 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         }
     }
     
-
+    // Creates request if all fields are filled out, updates all involved users
     @IBAction func confirmButton(_ sender: Any) {
         guard let dTime = dropoffTime.text,
               let dLoc = dropoffLoc.text,
               let mLoc = meetupLoc.text,
               !dTime.isEmpty && !dLoc.isEmpty &&
               !mLoc.isEmpty else {
-//            errorMessage.text = "Please fill out all fields above!"
+            errorMessage.text = "Please fill out all fields above!"
             return
         }
         
         
         
-        // add request
+        // Add request
         guard let uid = Auth.auth().currentUser?.uid else { return }
         
         let batch = firestore.batch()
@@ -184,6 +199,7 @@ class CreateRequestDetailedViewController: UIViewController, UITextFieldDelegate
         }
     }
     
+    // Passes active request to RequestDisabledViewController
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "CreateRequestSegue" {
             let nextVC = segue.destination as! RequestDisabledViewController

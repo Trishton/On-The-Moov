@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  TeamsHelperViewController.swift
 //  OnTheMoov
 //
@@ -22,6 +27,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
     var myTeamId = ""
     var teamList: [Team] = []
     
+    // Sets dark mode if active and font size
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -39,6 +45,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
+    // Retrieves team from Firestore
     override func viewDidLoad() {
         super.viewDidLoad()
         availableTeams.delegate = self
@@ -48,11 +55,13 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         getAllTeams()
     }
     
+    // Updates text field font size
     func updateLabelFontSize(fontSize: Double) {
         myTeamLabel.font = myTeamLabel.font.withSize(fontSize)
         availableTeamsLabel.font = availableTeamsLabel.font.withSize(fontSize)
     }
     
+    // Segues to team detailed view or shows alert if no team joined
     @IBAction func teamButton(_ sender: Any) {
         if myTeam.titleLabel?.text == "No team yet, join a team below" {
             let controller = UIAlertController(
@@ -67,6 +76,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         }
     }
     
+    // Retrieves users part of this team, sets button title accordingly
     func getMyTeam(){
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
@@ -87,6 +97,7 @@ class TeamsHelperViewController: UIViewController, UITableViewDelegate, UITableV
         }
     }
     
+    // Retrieves all available teams from Firestore
     func getAllTeams(){
         let firestore = Firestore.firestore()
         // Get all available teams

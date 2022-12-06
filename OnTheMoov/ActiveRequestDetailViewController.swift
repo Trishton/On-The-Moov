@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  ActiveRequestDetailViewController.swift
 //  OnTheMoov
 //
@@ -23,9 +28,10 @@ class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDele
     
     var locationManager = CLLocationManager()
     var helpRequest: HelpRequest? = nil
-    // firebase database
+    // Firebase database
     let database = Firestore.firestore()
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         guard let helpReq = helpRequest else {
@@ -68,7 +74,7 @@ class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDele
         photo.layer.cornerRadius = (photo.image?.size.width)! / 2.0
     }
     
-    //obtain meetup location
+    // Obtain meetup location
     func getAddress() {
         let geoCoder = CLGeocoder()
         
@@ -82,6 +88,7 @@ class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDele
         }
     }
     
+    // Maps current coordinates on map
     func mapThis(destinationCoord: CLLocationCoordinate2D){
         let sourceCoordinate = (locationManager.location?.coordinate)!
         
@@ -111,26 +118,28 @@ class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDele
         }
     }
     
+    // Renders the path on map
     func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
         let render = MKPolylineRenderer(overlay: overlay as! MKPolyline)
         render.strokeColor = .blue
         return render
     }
-    // add profile photo for display
+    
+    // Add profile photo for display
     func propogateProfilePhoto(helpReqUid: String) {
-        // get the photo url of this user
+        // Get the photo url of this user
         let docRef = database.collection("disabled").document(helpReqUid)
         let field = "profilePhotoURL"
         
         docRef.getDocument(source: .cache) {
             (document, error) in
             if let document = document {
-                // get the photo url from firestore
+                // Get the photo url from firestore
                 let profilePhotoURL = document.get(field) as! String
                 print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
                 guard let url = URL(string: profilePhotoURL) else { return }
                 
-                // download profile photo from firestorage and display to image view
+                // Download profile photo from firestorage and display to image view
                 let task = URLSession.shared.dataTask(with: url) {
                     data, _, err in
                     guard let data = data, err == nil else { return }
@@ -147,6 +156,7 @@ class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDele
         }
     }
     
+    // Formats time into short format
     func formatTime(date: Date) -> String {
         let formatter = DateFormatter()
         formatter.timeStyle = .short
@@ -154,6 +164,7 @@ class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDele
         return formatter.string(from: date)
     }
     
+    // Logs completed request and updates all involved user profiles
     @IBAction func completeButton(_ sender: Any) {
         guard let helpReq = helpRequest else {
             return
@@ -190,6 +201,7 @@ class ActiveRequestDetailViewController: UIViewController, CLLocationManagerDele
         performSegue(withIdentifier: "CompleteRequestSegue", sender: helpReq)
     }
     
+    // Passes current active request to RequestSummaryViewController
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "CompleteRequestSegue" {
             let nextVC = segue.destination as! RequestSummaryViewController

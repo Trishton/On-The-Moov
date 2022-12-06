@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  RequestSummaryViewController.swift
 //  OnTheMoov
 //
@@ -20,9 +25,10 @@ class RequestSummaryViewController: UIViewController {
     @IBOutlet weak var photo: UIImageView!
     
     var helpRequest: HelpRequest? = nil
-    // firebase database
+    // Firebase database
     let database = Firestore.firestore()
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         guard let helpReq = helpRequest else {
             return
@@ -48,7 +54,6 @@ class RequestSummaryViewController: UIViewController {
         propogateProfilePhoto(helpReqUid: helpReq.requestedUID)
     }
     
-    
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -60,9 +65,9 @@ class RequestSummaryViewController: UIViewController {
         photo.layer.cornerRadius = (photo.image?.size.width)! / 2.0
     }
     
-    // add profile photo for display
+    // Add profile photo for display
     func propogateProfilePhoto(helpReqUid: String) {
-        // get the photo url of this user
+        // Get the photo url of this user
         print("Helper requested by uid: \(helpReqUid)")
         let docRef = database.collection("disabled").document(helpReqUid)
         let field = "profilePhotoURL"

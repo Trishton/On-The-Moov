@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  RequestCompleteDisabledViewController.swift
 //  OnTheMoov
 //
@@ -20,9 +25,10 @@ class RequestCompleteDisabledViewController: UIViewController {
     @IBOutlet weak var profilePic: UIImageView!
     
     var helpRequest:HelpRequest? = nil
-    // firebase database
+    // Firebase database
     let database = Firestore.firestore()
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         guard let helpReq = helpRequest else {
@@ -51,28 +57,28 @@ class RequestCompleteDisabledViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        // make profile pics circular
+        // Make profile pics circular
         profilePic.layer.masksToBounds = true
         profilePic.layer.borderWidth = 2
         profilePic.layer.borderColor = UIColor.lightGray.cgColor
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
 
-    // add profile photo for display
+    // Add profile photo for display
     func propogateProfilePhoto(helpReqUid: String) {
-        // get the photo url of this user
+        // Get the photo url of this user
         let docRef = database.collection("helper").document(helpReqUid)
         let field = "profilePhotoURL"
         
         docRef.getDocument(source: .cache) {
             (document, error) in
             if let document = document {
-                // get the photo url from firestore
+                // Get the photo url from firestore
                 let profilePhotoURL = document.get(field) as! String
                 print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
                 guard let url = URL(string: profilePhotoURL) else { return }
                 
-                // download profile photo from firestorage and display to image view
+                // Download profile photo from firestorage and display to image view
                 let task = URLSession.shared.dataTask(with: url) {
                     data, _, err in
                     guard let data = data, err == nil else { return }

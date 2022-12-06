@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  HelperHomeViewController.swift
 //  OnTheMoov
 //
@@ -20,6 +25,7 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
     var requestList: [HelpRequest] = []
     let firestore = Firestore.firestore()
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         let userDefaults = UserDefaults.standard
                 if userDefaults.string(forKey: COLOR_BLIND) == ON {
@@ -48,7 +54,7 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
         requestList = []
         getRecentRequests()
         
-        // update font size
+        // Update font size
         guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
         updateLabelFontSize(fontSize: Double(fontSize)!)
     }
@@ -59,15 +65,18 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
         recentRequests.dataSource = self
     }
     
+    // Updates font size of labels on page
     func updateLabelFontSize(fontSize: Double) {
         recentRequestsLabel.font = recentRequestsLabel.font.withSize(fontSize)
         activeRequestsLabel.font = activeRequestsLabel.font.withSize(fontSize)
     }
     
+    // Returns number of requests in tableView
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return requestList.count
     }
     
+    // fills requestList with recently completed requests
     func getRecentRequests() {
         print("GETTING RECENT REQUESTS")
         guard let uid = Auth.auth().currentUser?.uid else { return }
@@ -88,6 +97,7 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
         }
     }
     
+    // Creates cells for recentRequests
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = recentRequests.dequeueReusableCell(withIdentifier: "RecentRequestCell", for: indexPath as IndexPath)
         let row = indexPath.row
@@ -99,11 +109,12 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
     }
     
     
-    // Post selection animation
+    // Deselects row after selection animation
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         recentRequests.deselectRow(at: indexPath, animated: true)
     }
 
+    // Segues to active request or shows alert indicating no current requests active
     @IBAction func viewActiveRequest(_ sender: Any) {
         if request_uid == nil {
             let controller = UIAlertController(
@@ -132,6 +143,7 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
         }
     }
     
+    // Passes request to appropriate view controllers
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "RequestDetailedSegue" {
             let nextVC = segue.destination as! RecentRequestDetailedViewController

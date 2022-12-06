@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  EditProfileDisabledViewController.swift
 //  OnTheMoov
 //
@@ -22,9 +27,10 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var nameField: UITextField!
     @IBOutlet weak var profilePic: UIImageView!
     
-    // firebase database
+    // Firebase database
     let database = Firestore.firestore()
  
+    // Sets dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -38,6 +44,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
 
     }
     
+    // Propagates textfields with user settings
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -66,10 +73,12 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         return true
     }
     
+    // removes keyboard
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         self.view.endEditing(true)
     }
     
+    // Gets current UID
     private func getCurrentUserUID() -> String {
         guard let uid = Auth.auth().currentUser?.uid else {
             print("\n\n\nCOULD NOT RETREIVE USER ID\n\n")
@@ -78,9 +87,9 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         return uid
     }
     
-    // update the profile photo with user photo in cloud storage (or keep default)
+    // Update the profile photo with user photo in cloud storage (or keep default)
     private func updateProfilePhoto(uid:String) {
-        // get the photo url of this user
+        // Get the photo url of this user
         let docRef = database.collection("disabled").document(getCurrentUserUID())
         let field = "profilePhotoURL"
         
@@ -109,6 +118,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
+    // Updates name of user in Firestore
     func updateName() {
         let docRef = database.collection("disabled").document(getCurrentUserUID())
         let field = "name"
@@ -127,6 +137,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
+    // Updates pronouns of user in Firestore
     func updatePronouns() {
         let docRef = database.collection("disabled").document(getCurrentUserUID())
         let field = "pronouns"
@@ -145,6 +156,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
+    // Updates year of user in Firestore
     func updateYear() {
         let docRef = database.collection("disabled").document(getCurrentUserUID())
         let field = "year"
@@ -163,6 +175,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
+    // Updates bio of users in Firestore
     func updateBio() {
         let docRef = database.collection("disabled").document(getCurrentUserUID())
         let field = "bio"
@@ -181,11 +194,12 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
-    
+    // Photo selection
     @IBAction func changePhoto(_ sender: Any) {
         presentPhotoActionSheet()
     }
     
+    // Saves user changes
     @IBAction func saveButtonPressed(_ sender: Any) {
         persistImageToStorage()
         let controller = UIAlertController(
@@ -198,6 +212,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         present(controller, animated: true)
     }
     
+    // Stores user info into firestore
     func storeUserInformation(profilePhotoURL:String){
         let uid = getCurrentUserUID()
         let docRef = database.collection("disabled").document(getCurrentUserUID())
@@ -220,7 +235,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
     }
 }
 
-// extension for profile photo capability
+// Extension for profile photo capability
 extension EditProfileDisabledViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     func presentPhotoActionSheet() {
         let actionSheet = UIAlertController(title: "Profile Picture",
@@ -273,7 +288,7 @@ extension EditProfileDisabledViewController: UIImagePickerControllerDelegate, UI
         self.profilePic.image = selectedImage
     }
     
-    // store image into firebase storage
+    // Store image into firebase storage
     func persistImageToStorage() {
         guard let uid = Auth.auth().currentUser?.uid else {
             return

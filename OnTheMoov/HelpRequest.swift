@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  HelpRequest.swift
 //  OnTheMoov
 //
@@ -7,6 +12,7 @@
 
 import FirebaseFirestore
 
+// Represents a Help Request, aligns with Collection on Firestore
 class HelpRequest: Codable {
     var requestType: String
     var dropoffTime: String

@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  RequestDisabledViewController.swift
 //  OnTheMoov
 //
@@ -21,6 +26,7 @@ class RequestDisabledViewController: UIViewController {
 
     var helpRequest: HelpRequest? = nil
     
+    // Sets text labels in view, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         guard let helpReq = helpRequest else {
@@ -48,6 +54,7 @@ class RequestDisabledViewController: UIViewController {
         super.viewDidLoad()
     }
     
+    // Segues if request status has changed
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         guard let helpReq = helpRequest else {
@@ -73,6 +80,7 @@ class RequestDisabledViewController: UIViewController {
         }
     }
     
+    // Passes current request to RequestAcceptedDisabledViewController
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "AcceptedRequestSegue" {
             let nextVC = segue.destination as! RequestAcceptedDisabledViewController

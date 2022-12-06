@@ -12,6 +12,7 @@
 
 import FirebaseFirestore
 
+// Represents a disabled student, aligns with Collection on Firestore
 struct Team: Codable{
     var team_name: String
     var name: String

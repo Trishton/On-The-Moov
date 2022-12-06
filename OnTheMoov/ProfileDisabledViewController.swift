@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  ProfileDisabledViewController.swift
 //  OnTheMoov
 //
@@ -17,11 +22,12 @@ class ProfileDisabledViewController: UIViewController {
     @IBOutlet weak var pronounsLabel: UILabel!
     @IBOutlet weak var yearLabel: UILabel!
     @IBOutlet weak var bioLabel: UILabel!
-    // firebase database
+    // Firebase database
     let database = Firestore.firestore()
     
     var teamUID:String = ""
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -50,6 +56,7 @@ class ProfileDisabledViewController: UIViewController {
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
     
+    // Updates text field labels
     func updateLabelFontSize(fontSize: Double) {
         nameLabel.font = nameLabel.font.withSize(fontSize)
         pronounsLabel.font = pronounsLabel.font.withSize(fontSize)
@@ -57,6 +64,7 @@ class ProfileDisabledViewController: UIViewController {
         bioLabel.font = bioLabel.font.withSize(fontSize)
     }
     
+    // Retrieves user info from Firestore
     func getUserInfo(){
         let firestore = Firestore.firestore()
         let teamRef = firestore.collection("disabled").document(teamUID)
@@ -73,21 +81,21 @@ class ProfileDisabledViewController: UIViewController {
         }
     }
     
-    // add profile photo for display
+    // Add profile photo for display
     func propogateProfilePhoto() {
-        // get the photo url of this user
+        // Get the photo url of this user
         let docRef = database.collection("disabled").document(teamUID)
         let field = "profilePhotoURL"
         
         docRef.getDocument(source: .cache) {
             (document, error) in
             if let document = document {
-                // get the photo url from firestore
+                // Get the photo url from firestore
                 let profilePhotoURL = document.get(field) as! String
                 print("\n\n\n\nFetched profile photo url for this user: \(profilePhotoURL)\n\n\n\n")
                 guard let url = URL(string: profilePhotoURL) else { return }
                 
-                // download profile photo from firestorage and display to image view
+                // Download profile photo from firestorage and display to image view
                 let task = URLSession.shared.dataTask(with: url) {
                     data, _, err in
                     guard let data = data, err == nil else { return }

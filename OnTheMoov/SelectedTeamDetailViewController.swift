@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  SelectedTeamDetailViewController.swift
 //  OnTheMoov
 //
@@ -22,9 +27,10 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
     
     var teamUID:String = ""
     var memberList: [HelperStudent] = []
-    // firebase database
+    // Firebase database
     let database = Firestore.firestore()
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         let userDefaults = UserDefaults.standard
                 if userDefaults.string(forKey: COLOR_BLIND) == ON {
@@ -46,7 +52,6 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
              if team.team.contains(uid) {
                  self.joinTeamButton.isHidden = true
              }
-//             teamImage.setImage(team.)
              
             case .failure(let error):
                 print("Error decoding team: \(error)")
@@ -138,6 +143,7 @@ class SelectedTeamDetailViewController: UIViewController, UITableViewDelegate, U
         }
     }
     
+    // Joins team, updating member list, or shows warning alert if already part of team
     @IBAction func joinTeam(_ sender: Any) {
         let firestore = Firestore.firestore()
         guard let uid = Auth.auth().currentUser?.uid else { return }

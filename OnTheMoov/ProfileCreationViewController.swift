@@ -34,7 +34,7 @@ class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
     @IBOutlet weak var errorMessage: UILabel!
     @IBOutlet weak var profilePhoto: UIImageView!
     
-    
+    // Shows dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -49,6 +49,7 @@ class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
             associationLabel.text = "Team Name:"
         }
     }
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         
@@ -72,7 +73,7 @@ class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
             }
         }
         
-        // make profile pics circular
+        // Make profile pics circular
         profilePhoto.layer.masksToBounds = true
         profilePhoto.layer.borderWidth = 2
         profilePhoto.layer.borderColor = UIColor.lightGray.cgColor
@@ -84,6 +85,7 @@ class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
         return true
     }
     
+    // Dismisses keyboard
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         self.view.endEditing(true)
     }
@@ -116,7 +118,7 @@ class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
         }
         
         
-        // create auth user now
+        // Create auth user now
         Auth.auth().createUser(withEmail: emailField.text!, password: passwordField.text!) {
             authResult, error in
             if let error = error as NSError? {
@@ -129,6 +131,7 @@ class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
         }
     }
     
+    // Saves user info into Firestore
     func storeUserInformation(profilePhotoURL:String){
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let firestore = Firestore.firestore()
@@ -159,7 +162,7 @@ class ProfileCreationViewController: UIViewController, UITextFieldDelegate {
 
 
 
-// extension for profile photo capability
+// Extension for profile photo capability
 extension ProfileCreationViewController: UIImagePickerControllerDelegate, UINavigationControllerDelegate {
     func presentPhotoActionSheet() {
         let actionSheet = UIAlertController(title: "Profile Picture",

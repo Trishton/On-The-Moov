@@ -23,10 +23,10 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
     @IBOutlet weak var darkModeLabel: UILabel!
     @IBOutlet weak var fontSizeLabel: UILabel!
     
-    // user defaults reference
+    // User defaults reference
     let userDefaults = UserDefaults.standard
     
-    // firestore
+    // Firestore database
     let database = Firestore.firestore()
     
     override func viewDidLoad() {
@@ -43,6 +43,7 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         updateFontSize()
     }
     
+    // Propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         let userDefaults = UserDefaults.standard
                 if userDefaults.string(forKey: COLOR_BLIND) == ON {
@@ -60,11 +61,13 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
+    // Sets font size of labels
     func updateLabelFontSize(fontSize: Double) {
         darkModeLabel.font = darkModeLabel.font.withSize(fontSize)
         fontSizeLabel.font = fontSizeLabel.font.withSize(fontSize)
     }
     
+    // Retrieves current user UID
     private func getCurrentUserUID() -> String {
         guard let uid = Auth.auth().currentUser?.uid else {
             print("\n\n\nCOULD NOT RETREIVE USER ID\n\n")
@@ -73,6 +76,7 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         return uid
     }
     
+    // Updats profile photo of user
     private func updateProfilePhoto() {
         // get the photo url of this user
         print(getCurrentUserUID())
@@ -104,7 +108,7 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         }
     }
     
-    // update the color blind segment control
+    // Update the color blind segment control
     private func updateColorBlind() {
         let colorBlind = userDefaults.string(forKey: COLOR_BLIND)
         if colorBlind == OFF {
@@ -115,7 +119,7 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         }
     }
     
-    // update the font size segment control
+    // Update the font size segment control
     private func updateFontSize() {
         let fontSize = userDefaults.string(forKey: FONT_SIZE)
         if fontSize == PX_16 {
@@ -136,6 +140,7 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         }
     }
     
+    // Updates colorblind segment control depending on selected segment
     @IBAction func colorBlindSegmentChanged(_ sender: Any) {
         switch colorBlindSegmentControl.selectedSegmentIndex {
         case 0:
@@ -151,6 +156,7 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         updateColorBlind()
     }
     
+    // Updates font size segment control depending on selected segment
     @IBAction func fontSizeSegmentChanged(_ sender: Any) {
         switch fontSizeSegmentControl.selectedSegmentIndex {
         case 0:
@@ -166,6 +172,7 @@ class SettingsDisabledViewController: UIViewController, UNUserNotificationCenter
         updateFontSize()
     }
     
+    // Logs out user
     @IBAction func logoutButtonPressed(_ sender: Any) {
         do {
             try Auth.auth().signOut()

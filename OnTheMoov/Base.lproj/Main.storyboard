@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="5Zh-aA-KB2">
     <device id="retina6_0" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
         <capability name="Map view configurations" minToolsVersion="14.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -445,10 +445,11 @@
                                     <action selector="createProfilePressed:" destination="VtI-Zt-xuh" eventType="touchUpInside" id="Wkh-bE-Fes"/>
                                 </connections>
                             </button>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" ambiguous="YES" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1yO-gY-34o">
-                                <rect key="frame" x="45" y="647.33333333333337" width="300" height="0.0"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="1yO-gY-34o">
+                                <rect key="frame" x="45" y="673.33333333333337" width="300" height="20"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="300" id="XbU-pz-xTm"/>
+                                    <constraint firstAttribute="height" constant="20" id="iTf-SS-ybb"/>
                                 </constraints>
                                 <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="textColor"/>
@@ -485,6 +486,7 @@
                         <viewLayoutGuide key="safeArea" id="jKC-ni-Iy8"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
+                            <constraint firstItem="1yO-gY-34o" firstAttribute="top" secondItem="sBQ-aA-RrD" secondAttribute="bottom" constant="12" id="0fI-fH-yOr"/>
                             <constraint firstItem="jKC-ni-Iy8" firstAttribute="top" secondItem="kzt-OH-ict" secondAttribute="top" constant="-20" id="1eJ-OU-bFk"/>
                             <constraint firstItem="Gby-g7-uhA" firstAttribute="top" secondItem="80S-Sa-b38" secondAttribute="bottom" constant="38" id="4M1-NS-EFT"/>
                             <constraint firstItem="JP3-k0-sLk" firstAttribute="top" secondItem="ML9-Jg-8w6" secondAttribute="bottom" constant="23.333333333333343" id="5Rk-1u-kkS"/>
@@ -497,6 +499,7 @@
                             <constraint firstItem="K90-po-x0D" firstAttribute="centerX" secondItem="bbq-30-eWU" secondAttribute="centerX" constant="75" id="G2s-ob-Hzd"/>
                             <constraint firstItem="Nxn-bV-2c5" firstAttribute="centerX" secondItem="bbq-30-eWU" secondAttribute="centerX" constant="75" id="IdD-GJ-Djq"/>
                             <constraint firstItem="K90-po-x0D" firstAttribute="top" secondItem="r70-R4-WB0" secondAttribute="bottom" constant="20" id="J0P-9T-0z1"/>
+                            <constraint firstItem="1yO-gY-34o" firstAttribute="centerX" secondItem="bbq-30-eWU" secondAttribute="centerX" id="QUH-oL-xAP"/>
                             <constraint firstItem="HbJ-E5-qKB" firstAttribute="centerX" secondItem="bbq-30-eWU" secondAttribute="centerX" constant="-120" id="VF1-9F-VG9"/>
                             <constraint firstItem="r4Z-v1-mvO" firstAttribute="top" secondItem="r70-R4-WB0" secondAttribute="bottom" constant="43.666666666666686" id="W4i-tX-5qS"/>
                             <constraint firstItem="HbJ-E5-qKB" firstAttribute="top" secondItem="ML9-Jg-8w6" secondAttribute="bottom" constant="29" id="WzM-Ng-AO6"/>
@@ -664,10 +667,21 @@
                                 </constraints>
                                 <standardMapConfiguration key="preferredConfiguration"/>
                             </mapView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="drB-La-hHu">
+                                <rect key="frame" x="45" y="726" width="300" height="21"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" constant="300" id="QhC-pf-2Xi"/>
+                                    <constraint firstAttribute="height" constant="21" id="hZR-Pw-uoN"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="kCI-IL-tZ8"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                         <constraints>
+                            <constraint firstItem="drB-La-hHu" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="0Jr-lp-gZ5"/>
                             <constraint firstItem="E7t-Fg-KMn" firstAttribute="top" secondItem="kCI-IL-tZ8" secondAttribute="top" id="0bx-0M-iSD"/>
                             <constraint firstItem="4uY-3N-qLT" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" constant="-75" id="365-y1-ceh"/>
                             <constraint firstItem="yDN-sV-V3i" firstAttribute="top" secondItem="75j-fb-wH9" secondAttribute="bottom" constant="8" symbolic="YES" id="3IP-gN-NXY"/>
@@ -677,6 +691,7 @@
                             <constraint firstItem="75j-fb-wH9" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="Jl7-qD-aQC"/>
                             <constraint firstItem="yDN-sV-V3i" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" constant="-75" id="L5f-P5-G0r"/>
                             <constraint firstItem="Otj-Tj-xmP" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="NLf-mK-VdT"/>
+                            <constraint firstItem="drB-La-hHu" firstAttribute="top" secondItem="6Gd-xD-NYj" secondAttribute="bottom" constant="10" id="QnY-XD-5xT"/>
                             <constraint firstItem="4uY-3N-qLT" firstAttribute="top" secondItem="vEH-jJ-S6o" secondAttribute="bottom" constant="8" symbolic="YES" id="WpD-Ic-KMI"/>
                             <constraint firstItem="vEH-jJ-S6o" firstAttribute="centerX" secondItem="gox-iF-Oo8" secondAttribute="centerX" id="XWU-Qg-X2j"/>
                             <constraint firstItem="Otj-Tj-xmP" firstAttribute="top" secondItem="5j6-Nt-gfa" secondAttribute="bottom" constant="15" id="Z3y-jP-Q8t"/>
@@ -701,6 +716,7 @@
                         <outlet property="currLocation" destination="75j-fb-wH9" id="eSS-q8-KYQ"/>
                         <outlet property="dropoffLoc" destination="KSd-jd-LjQ" id="D1V-8C-6Xt"/>
                         <outlet property="dropoffTime" destination="vEH-jJ-S6o" id="jpY-1e-o6f"/>
+                        <outlet property="errorMessage" destination="drB-La-hHu" id="mge-Yq-QuU"/>
                         <outlet property="meetupLoc" destination="flq-wU-6yf" id="vzH-1Q-2QZ"/>
                         <outlet property="requestTypeSeg" destination="6Gd-xD-NYj" id="igo-Tn-qfX"/>
                         <segue destination="16L-gX-87L" kind="presentation" identifier="CreateRequestSegue" modalPresentationStyle="fullScreen" id="Tln-ev-xYm"/>
@@ -3158,10 +3174,10 @@
         <segue reference="IFi-fX-NA0"/>
         <segue reference="Q6c-Ao-Ng6"/>
         <segue reference="b08-qe-AOl"/>
-        <segue reference="SQT-kI-fmG"/>
+        <segue reference="55j-OF-dHR"/>
         <segue reference="Hjc-a4-vnh"/>
-        <segue reference="Ez2-3b-TQk"/>
-        <segue reference="pzs-hN-E1V"/>
+        <segue reference="OBy-Pc-Gs5"/>
+        <segue reference="Tln-ev-xYm"/>
         <segue reference="KfE-qK-kDC"/>
     </inferredMetricsTieBreakers>
     <resources>

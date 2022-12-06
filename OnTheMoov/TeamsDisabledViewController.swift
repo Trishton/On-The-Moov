@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  SelectedTeamDetailViewController.swift
 //  OnTheMoov
 //
@@ -18,9 +23,10 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
     @IBOutlet weak var teamMemberLabel: UILabel!
     
     var memberList: [HelperStudent] = []
-    // firebase database
+    // Firebase database
     let firestore = Firestore.firestore()
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         let userDefaults = UserDefaults.standard
                 if userDefaults.string(forKey: COLOR_BLIND) == ON {
@@ -62,11 +68,12 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
     
+    // Updates font size of textfield
     func updateLabelFontSize(fontSize: Double) {
         teamMemberLabel.font = teamMemberLabel.font.withSize(fontSize)
     }
     
-    // add profile photo for display
+    // Add profile photo for display
     func propogateProfilePhoto(userUID: String) {
         // get the photo url of this user
         let docRef = firestore.collection("disabled").document(userUID)
@@ -97,6 +104,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
         }
     }
     
+    // Retrieves team members from Firestore
     func getMembers(){
         guard let uid = Auth.auth().currentUser?.uid else { return }
         let teamRef = firestore.collection("disabled").document(uid)
@@ -146,6 +154,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
         teamMembers.deselectRow(at: indexPath, animated: true)
     }
     
+    // Allows swipe to delete users from team
     func tableView(_ tableView: UITableView, commit editingStyle: UITableViewCell.EditingStyle, forRowAt indexPath: IndexPath) {
         if editingStyle == .delete {
             let memberUid = memberList[indexPath.row].uid
@@ -163,6 +172,7 @@ class TeamsDisabledViewController: UIViewController, UITableViewDelegate, UITabl
         }
     }
     
+    // Passes UID of selected user to ProfileHelperViewController
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
         if segue.identifier == "MemberProfileSegue",
            let nextVC = segue.destination as? ProfileHelperViewController,

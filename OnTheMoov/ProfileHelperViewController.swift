@@ -1,4 +1,9 @@
 //
+//  Project: OnTheMoov
+//  Names: David Tang, Alisha Rawal, Trishton Chang, Josh Cho
+//  EID: dwt572, ar85943, tbc657, jkc2796
+//  Course: CS371L
+//
 //  ProfileHelperViewController.swift
 //  OnTheMoov
 //
@@ -20,10 +25,11 @@ class ProfileHelperViewController: UIViewController {
     @IBOutlet weak var bioLabel: UILabel!
     @IBOutlet weak var profilePic: UIImageView!
     
-    // firebase database
+    // Firebase database
     let database = Firestore.firestore()
     var userUID:String = ""
     
+    // Sets text labels in view and propagates profile photo, setting dark mode if active
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -53,6 +59,7 @@ class ProfileHelperViewController: UIViewController {
         profilePic.layer.cornerRadius = (profilePic.image?.size.width)! / 2.0
     }
     
+    // Update font size of labels
     func updateLabelFontSize(fontSize: Double) {
         nameField.font = nameField.font.withSize(fontSize)
         pronounsField.font = pronounsField.font.withSize(fontSize)
@@ -61,6 +68,7 @@ class ProfileHelperViewController: UIViewController {
         orgLabel.font = orgLabel.font.withSize(fontSize)
     }
     
+    // Retrieves user info from Firestore
     func getUserInfo(){
         let firestore = Firestore.firestore()
         let userRef = firestore.collection("helper").document(userUID)
@@ -78,7 +86,7 @@ class ProfileHelperViewController: UIViewController {
         }
     }
     
-    // add profile photo for display
+    // Add profile photo for display
     func propogateProfilePhoto() {
         // get the photo url of this user
         let docRef = database.collection("helper").document(userUID)
