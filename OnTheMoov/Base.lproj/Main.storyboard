@@ -108,7 +108,6 @@
                                     <attributedString key="attributedTitle">
                                         <fragment content="GET ON THE MOOV!">
                                             <attributes>
-                                                <color key="NSColor" red="0.71127635239999998" green="0.40374830369999998" blue="0.14107072349999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
                                                 <font key="NSFont" size="17" name="Helvetica"/>
                                             </attributes>
                                         </fragment>
@@ -155,6 +154,7 @@
                         <outlet property="emailField" destination="rs4-yH-gTp" id="Fii-iP-1Uv"/>
                         <outlet property="errorMessage" destination="1nC-VS-X7z" id="Jx3-3F-O4a"/>
                         <outlet property="passwordField" destination="r2I-qd-zfd" id="qvB-ZU-bZg"/>
+                        <outlet property="registerButton" destination="sAz-aB-JzE" id="vXI-9J-Rd6"/>
                         <segue destination="eg6-qI-xn5" kind="presentation" identifier="HelperLoginSegue" modalPresentationStyle="fullScreen" id="5LS-xm-Tjd"/>
                         <segue destination="NUD-3f-vnX" kind="presentation" identifier="DisabledLoginSegue" modalPresentationStyle="fullScreen" id="30m-dF-2Q4"/>
                     </connections>
@@ -3316,7 +3316,7 @@
         <segue reference="IFi-fX-NA0"/>
         <segue reference="Q6c-Ao-Ng6"/>
         <segue reference="b08-qe-AOl"/>
-        <segue reference="DxB-1f-80p"/>
+        <segue reference="5LS-xm-Tjd"/>
         <segue reference="Hjc-a4-vnh"/>
         <segue reference="Ez2-3b-TQk"/>
         <segue reference="pzs-hN-E1V"/>

@@ -22,6 +22,8 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
     
     @IBOutlet weak var errorMessage: UILabel!
     
+    @IBOutlet weak var registerButton: UIButton!
+    
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         let userDefaults = UserDefaults.standard
@@ -40,6 +42,17 @@ class LoginViewController: UIViewController, UITextFieldDelegate {
         
         emailField.delegate = self
         passwordField.delegate = self
+        
+        // Set color for button
+        let darkOrange = UIColor(red: CGFloat(181.0/255.0), green: CGFloat(103.0/255), blue: CGFloat(36.0/255), alpha: 1)
+        let font = UIFont(name: "Helvetica Neue Bold", size: 15.0)
+        let attributes: [NSAttributedString.Key: Any] = [
+            .font: font!,
+            .foregroundColor: darkOrange,
+        ]
+        let attributedString = NSAttributedString(string: "GET ON THE MOOV!", attributes: attributes)
+        registerButton.setAttributedTitle(attributedString, for: .normal)
+        registerButton.titleLabel?.textAlignment = .center
         
 
         Auth.auth().addStateDidChangeListener() {
