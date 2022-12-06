@@ -21,11 +21,12 @@ import FirebaseMessaging
 
 class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
     
-    @IBOutlet weak var yearField: UITextField!
     @IBOutlet weak var bioField: UITextField!
     @IBOutlet weak var pronounsField: UITextField!
     @IBOutlet weak var nameField: UITextField!
     @IBOutlet weak var profilePic: UIImageView!
+    @IBOutlet weak var yearCtrl: UISegmentedControl!
+    var year:String = "First"
     
     // Firebase database
     let database = Firestore.firestore()
@@ -49,7 +50,6 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
-        yearField.delegate = self
         bioField.delegate = self
         pronounsField.delegate = self
         nameField.delegate = self
@@ -167,11 +167,40 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
                 let property = document.get(field) as! String
                 
                 DispatchQueue.main.async {
-                    self.yearField.text = property
+                    self.year = property
+                    if property == "First" {
+                        self.yearCtrl.selectedSegmentIndex = 0
+                    } else if property == "Second" {
+                        self.yearCtrl.selectedSegmentIndex = 1
+                    } else if property == "Third" {
+                        self.yearCtrl.selectedSegmentIndex = 2
+                    } else if property == "Fourth" {
+                        self.yearCtrl.selectedSegmentIndex = 3
+                    } else {
+                        self.yearCtrl.selectedSegmentIndex = 4
+                    }
                 }
             } else {
                 print("Document does not exist in cache")
             }
+        }
+    }
+    
+    // Updates year if segment changed
+    @IBAction func onYearSegmentChanged(_ sender: Any) {
+        switch yearCtrl.selectedSegmentIndex {
+        case 0:
+            year = "First"
+        case 1:
+            year = "Second"
+        case 2:
+            year = "Third"
+        case 3:
+            year = "Fourth"
+        case 4:
+            year = "Other"
+        default:
+            year = "Invalid"
         }
     }
     
@@ -224,7 +253,7 @@ class EditProfileDisabledViewController: UIViewController, UITextFieldDelegate {
                 self.database.collection("disabled").document(uid).updateData([
                         "name": self.nameField.text!,
                         "pronouns": self.pronounsField.text!,
-                        "year": self.yearField.text!,
+                        "year": self.year,
                         "bio": self.bioField.text!,
                         "profilePhotoURL": profilePhotoURL
                 ])

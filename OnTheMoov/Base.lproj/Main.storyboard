@@ -1553,12 +1553,6 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="fhI-M0-mYG">
-                                <rect key="frame" x="16" y="474" width="352" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
-                            </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="p9Q-Sx-bbC">
                                 <rect key="frame" x="16" y="554" width="352" height="34"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -1618,6 +1612,22 @@
                                     <action selector="saveButtonPressed:" destination="5on-nc-UGV" eventType="touchUpInside" id="7aT-NF-THi"/>
                                 </connections>
                             </button>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="ztd-a9-dsV">
+                                <rect key="frame" x="45" y="474" width="300" height="32"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.94509804249999996" green="0.74901962280000001" blue="0.50196081400000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <segments>
+                                    <segment title="First"/>
+                                    <segment title="Second"/>
+                                    <segment title="Third"/>
+                                    <segment title="Fourth"/>
+                                    <segment title="Other"/>
+                                </segments>
+                                <connections>
+                                    <action selector="onYearSegmentChanged:" destination="5on-nc-UGV" eventType="valueChanged" id="4Jb-G7-sl0"/>
+                                    <action selector="onYearSegmentChanged:" destination="VtI-Zt-xuh" eventType="valueChanged" id="Y4J-i9-ueq"/>
+                                </connections>
+                            </segmentedControl>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="iz1-Er-soT"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
@@ -1629,7 +1639,7 @@
                         <outlet property="orgField" destination="p9Q-Sx-bbC" id="a8F-1A-c1Y"/>
                         <outlet property="profilePic" destination="7pP-da-fqc" id="c6j-ya-3dt"/>
                         <outlet property="pronounsField" destination="EoO-hX-svQ" id="aAu-rq-TQR"/>
-                        <outlet property="yearField" destination="fhI-M0-mYG" id="ZSI-aJ-Puy"/>
+                        <outlet property="yearCtrl" destination="ztd-a9-dsV" id="1OH-3m-V0s"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="qhZ-rD-pZQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -1876,12 +1886,6 @@
                                 <fontDescription key="fontDescription" type="system" pointSize="14"/>
                                 <textInputTraits key="textInputTraits"/>
                             </textField>
-                            <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="NsX-je-C3l">
-                                <rect key="frame" x="16" y="474" width="352" height="34"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <fontDescription key="fontDescription" type="system" pointSize="14"/>
-                                <textInputTraits key="textInputTraits"/>
-                            </textField>
                             <textField opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="248" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="PmC-XT-ORo">
                                 <rect key="frame" x="16" y="554" width="352" height="34"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -1928,6 +1932,22 @@
                                     <action selector="saveButtonPressed:" destination="z7L-Pt-j9g" eventType="touchUpInside" id="7ar-mA-YQg"/>
                                 </connections>
                             </button>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="ggb-10-6BZ">
+                                <rect key="frame" x="45" y="474" width="300" height="32"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" red="0.94509804249999996" green="0.74901962280000001" blue="0.50196081400000003" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                                <segments>
+                                    <segment title="First"/>
+                                    <segment title="Second"/>
+                                    <segment title="Third"/>
+                                    <segment title="Fourth"/>
+                                    <segment title="Other"/>
+                                </segments>
+                                <connections>
+                                    <action selector="onYearSegmentChanged:" destination="z7L-Pt-j9g" eventType="valueChanged" id="A80-9O-pZD"/>
+                                    <action selector="onYearSegmentChanged:" destination="VtI-Zt-xuh" eventType="valueChanged" id="hVi-aT-MLi"/>
+                                </connections>
+                            </segmentedControl>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="x1C-JL-zOl"/>
                         <color key="backgroundColor" red="0.99215686319999996" green="0.95686274770000002" blue="0.89803922179999995" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
@@ -1938,7 +1958,7 @@
                         <outlet property="nameField" destination="5GR-3F-EiF" id="c1f-4h-Bwu"/>
                         <outlet property="profilePic" destination="aBE-0b-dyi" id="WDk-we-Af6"/>
                         <outlet property="pronounsField" destination="aGl-81-m08" id="npk-tA-O23"/>
-                        <outlet property="yearField" destination="NsX-je-C3l" id="0a2-gz-N8k"/>
+                        <outlet property="yearCtrl" destination="ggb-10-6BZ" id="zpj-0S-nZt"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="X9i-aJ-nJB" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
@@ -3178,7 +3198,7 @@
         <segue reference="Hjc-a4-vnh"/>
         <segue reference="OBy-Pc-Gs5"/>
         <segue reference="Tln-ev-xYm"/>
-        <segue reference="KfE-qK-kDC"/>
+        <segue reference="TcL-FH-b2T"/>
     </inferredMetricsTieBreakers>
     <resources>
         <image name="OnTheMoovLogo" width="568" height="523"/>
