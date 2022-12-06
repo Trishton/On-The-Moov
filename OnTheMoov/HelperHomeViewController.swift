@@ -49,8 +49,8 @@ class HelperHomeViewController: UIViewController, UITableViewDelegate, UITableVi
         getRecentRequests()
         
         // update font size
-        //guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
-        //updateLabelFontSize(fontSize: Double(fontSize)!)
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
     }
     
     override func viewDidLoad() {

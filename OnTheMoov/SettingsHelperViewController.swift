@@ -11,12 +11,8 @@ import FirebaseFirestore
 
 
 // settings constants
-let ALLOW_TEAM_JOIN_REQUESTS = "allowTeamJoinRequests"
-let ANYONE_CAN_FIND_TEAM = "anyoneCanFindTeam"
 let COLOR_BLIND = "colorBlind"
 let FONT_SIZE = "fontSize"
-let LOCATION_SHARING = "locationSharing"
-let PUSH_NOTIFICATIONS = "pushNotifications"
 let ON = "On"
 let OFF = "Off"
 let PX_16 = "16.0"
@@ -26,12 +22,11 @@ let PX_24 = "24.0"
 
 class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDelegate {
 
-    @IBOutlet weak var pushNotificationsSegmentControl: UISegmentedControl!
     @IBOutlet weak var colorBlindSegmentControl: UISegmentedControl!
     @IBOutlet weak var fontSizeSegmentControl: UISegmentedControl!
-    @IBOutlet weak var allowTeamJoinRequestsSegmentControl: UISegmentedControl!
-    @IBOutlet weak var locationSharingSegmentControl: UISegmentedControl!
     @IBOutlet weak var profilePhoto: UIImageView!
+    @IBOutlet weak var darkModeLabel: UILabel!
+    @IBOutlet weak var fontSizeLabel: UILabel!
     
     // user defaults reference
     let userDefaults = UserDefaults.standard
@@ -49,11 +44,8 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         profilePhoto.layer.cornerRadius = (profilePhoto.image?.size.width)! / 2.0
         
         // update storyboard with the right settings
-        updatePushNotifications()
         updateColorBlind()
         updateFontSize()
-        updateAllowTeamJoinRequests()
-        updateLocationSharing()
     }
     
     override func viewWillAppear(_ animated: Bool) {
@@ -66,6 +58,15 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
                     self.view.backgroundColor = UIColor(red: CGFloat(255.0/255.0), green: CGFloat(243.0/255.0), blue: CGFloat(226.0/255.0), alpha: 1)
                 } 
         updateProfilePhoto()
+        
+        // update font size
+        guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+        updateLabelFontSize(fontSize: Double(fontSize)!)
+    }
+    
+    func updateLabelFontSize(fontSize: Double) {
+        darkModeLabel.font = darkModeLabel.font.withSize(fontSize)
+        fontSizeLabel.font = fontSizeLabel.font.withSize(fontSize)
     }
     
     private func getCurrentUserUID() -> String {
@@ -106,30 +107,6 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         }
     }
     
-    // update the push notif segment control
-    private func updatePushNotifications() {
-        let pushNotifications = userDefaults.string(forKey: PUSH_NOTIFICATIONS)
-        if pushNotifications == ON {
-            pushNotificationsSegmentControl.selectedSegmentIndex = 0
-            
-            // enable notifs
-            let center  = UNUserNotificationCenter.current()
-               center.delegate = self
-               center.requestAuthorization(options: [.sound, .alert, .badge]) { (granted, error) in
-                    if error == nil{
-                       DispatchQueue.main.async(execute: {
-                             UIApplication.shared.registerForRemoteNotifications()
-                       })
-                    }
-               }
-        } else if pushNotifications == OFF {
-            pushNotificationsSegmentControl.selectedSegmentIndex = 1
-            
-            // disable notifs
-            UIApplication.shared.unregisterForRemoteNotifications()
-        }
-    }
-    
     // update the color blind segment control
     private func updateColorBlind() {
         let colorBlind = userDefaults.string(forKey: COLOR_BLIND)
@@ -146,51 +123,20 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         let fontSize = userDefaults.string(forKey: FONT_SIZE)
         if fontSize == PX_16 {
             fontSizeSegmentControl.selectedSegmentIndex = 0
-            // do work here for notifs
+            // update font size
+            guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+            updateLabelFontSize(fontSize: Double(fontSize)!)
         } else if fontSize == PX_20 {
             fontSizeSegmentControl.selectedSegmentIndex = 1
+            // update font size
+            guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+            updateLabelFontSize(fontSize: Double(fontSize)!)
         } else if fontSize == PX_24 {
             fontSizeSegmentControl.selectedSegmentIndex = 2
+            // update font size
+            guard let fontSize = userDefaults.string(forKey: FONT_SIZE) else { return }
+            updateLabelFontSize(fontSize: Double(fontSize)!)
         }
-    }
-    
-    // update the allow team join requests segment control
-    private func updateAllowTeamJoinRequests() {
-        let allowTeamJoinRequests = userDefaults.string(forKey: ALLOW_TEAM_JOIN_REQUESTS)
-        if allowTeamJoinRequests == ON {
-            allowTeamJoinRequestsSegmentControl.selectedSegmentIndex = 0
-            // do work here for notifs
-        } else if allowTeamJoinRequests == OFF {
-            allowTeamJoinRequestsSegmentControl.selectedSegmentIndex = 1
-        }
-    }
-    
-    // update the locating sharing segment control
-    private func updateLocationSharing() {
-        let locationSharing = userDefaults.string(forKey: LOCATION_SHARING)
-        if locationSharing == ON {
-            locationSharingSegmentControl.selectedSegmentIndex = 0
-            // do work here for notifs
-        } else if locationSharing == OFF {
-            locationSharingSegmentControl.selectedSegmentIndex = 1
-        }
-    }
-    
-    
-    @IBAction func profileSettingsButtonPressed(_ sender: Any) {
-    }
-    
-    @IBAction func pushNotificationsSegmentChanged(_ sender: Any) {
-        switch pushNotificationsSegmentControl.selectedSegmentIndex {
-        case 0:
-            userDefaults.set(ON, forKey: PUSH_NOTIFICATIONS)
-        case 1:
-            userDefaults.set(OFF, forKey: PUSH_NOTIFICATIONS)
-        default:
-            userDefaults.set(ON, forKey: PUSH_NOTIFICATIONS)
-        }
-        // update storyboard with right setting
-        updatePushNotifications()
     }
     
     @IBAction func colorBlindSegmentChanged(_ sender: Any) {
@@ -221,32 +167,6 @@ class SettingsHelperViewController: UIViewController, UNUserNotificationCenterDe
         }
         // update storyboard with right setting
         updateFontSize()
-    }
-    
-    @IBAction func allowTeamJoinRequestsSegmentChanged(_ sender: Any) {
-        switch allowTeamJoinRequestsSegmentControl.selectedSegmentIndex {
-        case 0:
-            userDefaults.set(ON, forKey: ALLOW_TEAM_JOIN_REQUESTS)
-        case 1:
-            userDefaults.set(OFF, forKey: ALLOW_TEAM_JOIN_REQUESTS)
-        default:
-            userDefaults.set(ON, forKey: ALLOW_TEAM_JOIN_REQUESTS)
-        }
-        // update storyboard with right setting
-        updateAllowTeamJoinRequests()
-    }
-    
-    @IBAction func locationSharingSegmentChanged(_ sender: Any) {
-        switch locationSharingSegmentControl.selectedSegmentIndex {
-        case 0:
-            userDefaults.set(ON, forKey: LOCATION_SHARING)
-        case 1:
-            userDefaults.set(OFF, forKey: LOCATION_SHARING)
-        default:
-            userDefaults.set(ON, forKey: LOCATION_SHARING)
-        }
-        // update storyboard with right setting
-        updateLocationSharing()
     }
     
     @IBAction func logoutButtonPressed(_ sender: Any) {
