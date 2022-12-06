@@ -2940,6 +2940,7 @@
                         <outlet property="activeRequestButton" destination="P0w-02-MXj" id="cRl-jt-FMe"/>
                         <outlet property="recentRequestLabel" destination="Mwf-6Q-j9T" id="NRh-zm-Cr8"/>
                         <outlet property="recentRequests" destination="QGg-PT-WwD" id="tdv-i1-z3n"/>
+                        <outlet property="requestHelpButton" destination="eSs-vZ-fka" id="aH2-4R-Unp"/>
                         <segue destination="wRD-jL-A1N" kind="show" identifier="CreateRequestSegue" id="T0K-Tj-iHR"/>
                         <segue destination="16L-gX-87L" kind="presentation" identifier="DetailedRequestSegue" modalPresentationStyle="fullScreen" id="pzs-hN-E1V"/>
                         <segue destination="YmN-Bq-6io" kind="presentation" identifier="AcceptedRequestSegue" modalPresentationStyle="fullScreen" id="Ez2-3b-TQk"/>

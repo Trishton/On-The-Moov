@@ -11,6 +11,7 @@ import FirebaseFirestore
 
 class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
 
+    @IBOutlet weak var requestHelpButton: UIButton!
     @IBOutlet weak var recentRequests: UITableView!
     @IBOutlet weak var activeRequestButton: UIButton!
     @IBOutlet weak var recentRequestLabel: UILabel!
@@ -59,6 +60,29 @@ class DisabledHomeViewController: UIViewController, UITableViewDelegate, UITable
         super.viewDidLoad()
         recentRequests.delegate = self
         recentRequests.dataSource = self
+        
+        // Update style of request help button
+        let font1 = UIFont(name: "Helvetica Neue Bold", size: 35.0)
+        let font2 = UIFont(name: "Helvetica Neue", size: 30.0)
+        
+        // Create attributes for large and small text
+        let attributesLarge: [NSAttributedString.Key: Any] = [
+            .font: font1!,
+            .foregroundColor: UIColor.black,
+        ]
+        let attributesSmall: [NSAttributedString.Key: Any] = [
+            .font: font2!,
+            .foregroundColor: UIColor.white,
+        ]
+        // Create strings
+        let attributedRequest1 = NSMutableAttributedString(string: "Request help to", attributes: attributesSmall)
+        let attributedRequest2 = NSAttributedString(string: "\nget on the moov!", attributes: attributesLarge)
+        // Append Strings
+        attributedRequest1.append(attributedRequest2)
+        
+        // Set request help button text
+        requestHelpButton.setAttributedTitle(attributedRequest1, for: .normal)
+        requestHelpButton.titleLabel?.textAlignment = .center
     }
     
     func updateLabelFontSize(fontSize: Double) {
